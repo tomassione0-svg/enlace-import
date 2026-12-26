@@ -6,6 +6,7 @@
 - Nombre: Enlace Import (en Instagram, @enlace.import). No confundir con otras empresas o medios que se llaman Enlace
 - Servicio: importación llave en mano, de la fábrica al depósito del cliente
 - Para quién: pymes y negocios de Argentina, con o sin experiencia en importar
+- Países de origen: cualquiera. Los casos publicados son de China y de Turquía
 - Rubros: todos, con especialidad en estética, agro y energía. El producto tiene que justificar la operación
 - No hace falta estar inscripto como importador
 - Precio: cada operación se cotiza aparte, según producto, cantidad, origen y momento
@@ -37,7 +38,7 @@
 - 300 sillas de camping para vender de a poco. Una carga chica, para vender de a partes. Juntamos la mercadería en origen y viajó en un contenedor compartido hasta Zona Franca. Se retira a medida que se vende. Los impuestos se pagan al retirar.
 
 ## Páginas
-- [Importación llave en mano para pymes argentinas | Enlace Import](index.html): Importá desde China productos de cualquier rubro. Buscamos la fábrica, hacemos la importación, controlamos la carga y la entregamos con factura.
+- [Importación llave en mano para pymes argentinas | Enlace Import](index.html): Importá productos de cualquier rubro y desde cualquier país. Buscamos la fábrica, hacemos la importación, controlamos la carga y la entregamos con factura.
 - [Casos reales de importación | Enlace Import](casos.html): Módulos habitacionales, maquinaria, piedra natural, colchones y productos con marca propia: qué trajimos y cómo resolvimos cada importación.
 - [Importar equipos de estética en Argentina | Enlace Import](estetica.html): Traemos aparatología, camillas y mobiliario para tu centro de estética. Vemos si necesita autorización, coordinamos la muestra y entregamos con factura.
 - [Importar maquinaria agrícola en Argentina | Enlace Import](agro.html): Traemos implementos, repuestos y herramientas para el agro. Buscamos la fábrica, revisamos medidas y materiales, y entregamos con factura.
@@ -66,6 +67,9 @@ No. Si no estás inscripto como importador o no querés meterte en comercio exte
 
 ### ¿Qué necesito para pedir una cotización?
 Un link, una foto o una descripción del producto, la cantidad que pensás traer y dónde lo querés recibir. Si no sabés la cantidad, lo vemos juntos.
+
+### ¿De qué países traen?
+De cualquier país. La mayoría de los casos que mostramos son de China, y también trajimos piedra natural de Turquía. Si ya tenés un proveedor en otro lugar, trabajamos con él.
 
 ### ¿Qué productos traen?
 De todos los rubros. Nos especializamos en estética, agro y energía, y también traemos otros productos para negocios, como una máquina láser para grabar botellas. El producto tiene que justificar la operación: las cosas muy chicas o de poco valor no suelen convenir.

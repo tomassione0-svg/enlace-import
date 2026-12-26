@@ -1,0 +1,104 @@
+# Enlace Import
+
+> Servicio de importación llave en mano para pymes argentinas de estética, agro y energía. Busca la fábrica, coordina la muestra, hace la importación, controla la carga y la entrega con factura.
+
+## Datos
+- Nombre: Enlace Import (en Instagram, @enlace.import). No confundir con otras empresas o medios que se llaman Enlace
+- Servicio: importación llave en mano, de la fábrica al depósito del cliente
+- Para quién: pymes y negocios de Argentina, con o sin experiencia en importar
+- Rubros principales: estética, agro y energía. Evalúa otros productos si justifican la operación
+- No hace falta estar inscripto como importador
+- Precio: cada operación se cotiza aparte, según producto, cantidad, origen y momento
+- Ubicación: Avenida Belgrano 615, piso 8 F, CABA, Argentina
+- Horario: Lunes a viernes de 8 a 18
+- Instagram: https://www.instagram.com/enlace.import/
+
+## Cómo trabaja
+1. Analizamos tu producto: Nos pasás un link, una foto o una descripción. Vemos si conviene traerlo, qué exige para entrar al país y qué cantidad tiene sentido.
+2. Elegimos la fábrica: Buscamos al proveedor o revisamos el que ya tenés. Pedimos los datos que después evitan sorpresas: materiales, medidas y embalaje.
+3. Vemos la muestra: Coordinamos la muestra para que confirmes el producto antes de comprar la cantidad completa.
+4. Lo traemos: Nos ocupamos del flete, la documentación y la aduana. No tenés que ser importador.
+5. Verificamos la carga: Controlamos que haya llegado lo que se pidió antes de entregártela.
+6. Lo recibís con factura: La mercadería llega a tu depósito, lista para usar o vender.
+
+## Casos reales
+- Módulos habitacionales: 5 contenedores, una sola operación. Mover cinco contenedores a la vez y que todo llegara junto hasta el terreno. Visitamos la fábrica, elegimos al proveedor, resolvimos las certificaciones en origen y coordinamos el viaje, la aduana y la grúa. Los módulos se descargaron y se entregaron en destino.
+- Botas de presoterapia: de una idea a una marca propia. Un cliente que arrancaba de cero y quería vender con su propia marca. Encontramos la fábrica, desarrollamos la marca con el proveedor y resolvimos los permisos locales antes de vender. Hoy importa todos los meses, por avión y por barco.
+- Una máquina vial usada, de China a la obra. La maquinaria usada tiene reglas propias para entrar al país. Hicimos el registro como importador, buscamos el proveedor, verificamos la máquina en el lugar y nos ocupamos del viaje y la aduana. Se entregó en la obra. El cliente no tuvo que ocuparse de nada.
+- Un contenedor lleno de colchones comprimidos. Aprovechar todo el espacio del contenedor. Buscamos el proveedor y coordinamos la carga: los colchones viajan enrollados, en cajas. Entró a Zona Franca, se retiró en partes y ya está en el depósito del cliente.
+- Piedra natural desde Turquía. Un material delicado, que viaja en cajones de madera con embalaje especial. Nos ocupamos del contacto con el proveedor, el viaje y la aduana. La importadora repite la compra todos los meses.
+- Equipos para minería: tres proveedores, una importación. Tres fábricas con tiempos distintos, y equipos que tenían que funcionar juntos. Juntamos toda la carga y la importamos con un solo despacho. Menos costos de logística, menos tiempo y una sola coordinación.
+- Mochilas térmicas con marca propia. Lo difícil no era traerlas: era desarrollarlas. Trabajamos el diseño, la marca y los colores, y el registro del cliente como importador. Hoy importa de forma habitual.
+- Bicicletas de spinning con la marca del cliente. Adaptar el producto a su marca, además de traerlo. Desarrollamos el proveedor, verificamos en origen, revisamos muestras y negociamos el precio. Entrega local, pagos al exterior y cierre de costos incluidos.
+- Neumáticos para una empresa con gran flota. Los neumáticos eran uno de los costos más altos de la empresa. Comparamos proveedores y costos, y armamos la importación directa. Bajó el costo por vehículo.
+- Pérgolas bioclimáticas: del cajón a la terraza. Llegan desarmadas: perfiles de aluminio, motor y lamas que se orientan. Hicimos la importación del sistema completo. Se instaló en obra, con control de luz y ventilación.
+- Sillones que viajan comprimidos. Los sillones ocupan mucho lugar y eso encarece el flete. Elegimos con el cliente los modelos y las telas. Se embolsan y se comprimen hasta quedar planos. Entran muchos más por contenedor. El cliente los importa de forma habitual.
+- Pisos, lana de vidrio y aberturas en un solo pedido. Varios productos y varios proveedores para un mismo cliente. Elegimos proveedores, revisamos muestras y coordinamos tiempos, pagos, viaje y aduana. Entrega en la planta del cliente.
+- 300 sillas de camping para vender de a poco. Una carga chica, para vender de a partes. Juntamos la mercadería en origen y viajó en un contenedor compartido hasta Zona Franca. Se retira a medida que se vende. Los impuestos se pagan al retirar.
+
+## Páginas
+- [Importación llave en mano para pymes argentinas | Enlace Import](index.html): Importamos para pymes de estética, agro y energía. Buscamos la fábrica, hacemos la importación, controlamos la carga y te la entregamos con factura.
+- [Casos reales de importación | Enlace Import](casos.html): Módulos habitacionales, maquinaria, piedra natural, colchones y productos con marca propia: qué trajimos y cómo resolvimos cada importación.
+- [Importar equipos de estética en Argentina | Enlace Import](estetica.html): Traemos aparatología, camillas y mobiliario para tu centro de estética. Vemos si necesita autorización, coordinamos la muestra y entregamos con factura.
+- [Importar maquinaria agrícola en Argentina | Enlace Import](agro.html): Traemos implementos, repuestos y herramientas para el agro. Buscamos la fábrica, revisamos medidas y materiales, y entregamos con factura.
+- [Importar paneles solares e inversores en Argentina | Enlace](energia.html): Traemos paneles solares, baterías, inversores y accesorios para tu empresa. Revisamos fichas técnicas y certificados, y entregamos con factura.
+- [Cuánto cuesta importar un producto a Argentina | Enlace](cuanto-cuesta-importar.html): Qué compone el costo de importar a Argentina: producto, flete, aduana, impuestos, gastos locales y entrega. Y qué datos hacen falta para calcularlo.
+- [Calculadora de costos de importación en Argentina | Enlace](calculadora.html): Calculá cuánto te sale cada unidad importada, puesta en tu depósito: flete, derechos, tasa e IVA. Comparalo con lo que pagás hoy. Gratis y sin dejar datos.
+- [Cómo importar sin ser importador en Argentina | Enlace](importar-sin-ser-importador.html): Si no estás inscripto como importador, una empresa puede hacer la importación por vos. Compará las dos opciones y mirá cuándo conviene cada una.
+- [Preguntas frecuentes sobre importar | Enlace Import](preguntas.html): Respuestas claras sobre importar a Argentina: qué hace falta, cuánto cuesta, contenedor compartido, etiquetado, Zona Franca y factura.
+
+## Preguntas frecuentes
+
+### ¿Qué es Enlace Import y dónde está?
+Enlace Import es un servicio de importación llave en mano para pymes argentinas, con oficina en Avenida Belgrano 615, piso 8 F, CABA. Busca la fábrica, coordina la muestra, hace la importación, controla la carga y la entrega con factura. Se especializa en estética, agro y energía.
+
+### ¿Qué importaciones hicieron?
+Entre otras: módulos habitacionales en cinco contenedores, botas de presoterapia con marca propia, una máquina vial usada, colchones comprimidos, piedra natural de Turquía y equipos para minería de tres proveedores. Están contadas una por una en casos reales.
+
+### ¿En qué se diferencia de un despachante de aduana?
+El despachante se ocupa del trámite ante la aduana. Enlace se ocupa de toda la operación: buscar la fábrica, ver la muestra, organizar el viaje, coordinar la aduana y entregarte la mercadería.
+
+### ¿Qué incluye el servicio?
+Toda la operación: búsqueda y verificación del proveedor, muestra, seguimiento de la producción, control de calidad, flete y seguro, certificaciones, aduana y entrega en tu depósito. Tratás con un solo equipo de principio a fin.
+
+### ¿Tengo que ser importador para trabajar con ustedes?
+No. Si no estás inscripto como importador o no querés meterte en comercio exterior, la importación la hacemos nosotros y vos recibís la mercadería con factura.
+
+### ¿Qué necesito para pedir una cotización?
+Un link, una foto o una descripción del producto, la cantidad que pensás traer y dónde lo querés recibir. Si no sabés la cantidad, lo vemos juntos.
+
+### ¿Qué productos traen?
+Nos especializamos en estética, agro y energía, y también evaluamos otros productos para negocios, como una máquina láser para grabar botellas. El producto tiene que justificar la operación: las cosas muy chicas o de poco valor no suelen convenir.
+
+### ¿Tengo que tener el proveedor elegido?
+No. Si ya tenés uno, lo revisamos. Si no, lo buscamos nosotros a partir de lo que necesitás.
+
+### ¿Cómo controlan al proveedor en China?
+Trabajamos con gente nuestra en origen. Verificamos la fábrica y su capacidad de producción, seguimos el pedido y controlamos la calidad antes del embarque.
+
+### ¿Cuánto cuesta importar un producto?
+Depende del producto, el origen, la cantidad y el momento, por eso cada operación se cotiza aparte. El costo real suma el producto, el flete y el seguro, los derechos de aduana, los impuestos, los gastos en Argentina y la entrega.
+
+### ¿El precio que veo en Alibaba es el precio final?
+No. Ese precio suele ser solo el del producto, y a veces cambia con la cantidad. Faltan el viaje, la aduana, los impuestos y la entrega. Para comparar bien, mirá siempre el precio puesto en tu depósito.
+
+### ¿Por qué el mismo producto puede tener dos costos distintos?
+Porque cambian la cantidad, el tipo de flete, el embalaje y el origen. Un mismo artículo puede salir muy distinto si viaja solo o si comparte contenedor con otras cargas.
+
+### ¿Conviene contenedor compartido o completo?
+El compartido sirve cuando tu carga no llena un contenedor: pagás el espacio que ocupás. El completo empieza a convenir cuando el volumen crece. Lo comparamos con las medidas reales de tu carga.
+
+### ¿Cuánto tarda en llegar?
+Depende de si el producto está en stock o hay que fabricarlo, de si viaja en barco o en avión y de los trámites de ese producto. El plazo estimado se define en la cotización de cada operación.
+
+### ¿Se puede ver el producto antes de comprar?
+Sí. Coordinamos una muestra para que la revises antes de avanzar con la cantidad completa.
+
+### ¿Qué tiene que decir la etiqueta para vender en Argentina?
+Como base, rotulado en español, país de origen y datos del importador. Según el rubro se pide más: en textiles, la composición; en eléctricos, la marca de seguridad. Conviene pedírselo a la fábrica antes de producir.
+
+### ¿Qué es una Zona Franca y cuándo sirve?
+Es un lugar donde la mercadería puede quedar guardada antes de ingresar formalmente al país. Permite retirarla de a partes y pagar los impuestos de cada parte al retirarla. Sirve si vendés de a poco. Nuestro equipo opera con depósito en la Zona Franca La Plata.
+
+### ¿La mercadería viene con factura?
+Sí. Recibís la mercadería facturada.

@@ -1,0 +1,3 @@
+# Versión de prueba: todavía sin dominio
+User-agent: *
+Disallow: /

@@ -100,9 +100,14 @@ const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),suave=t=>t*t*(3-2*t),mez=(a,b,t
 const D=uni([.62,.86,.5]),S=por(plana(5.2,1,22),mirar(D.map((v,i)=>v*11+[.4,1,0][i]),[.4,1,0]));
 let x=0,meta=0,gx=0,vel=0,corre=0,visto=false,ancho=0;
 const pintar=()=>{if(muerto)return;const w=cv.clientWidth,h=cv.clientHeight,r=Math.min(devicePixelRatio||1,2),W=Math.round(w*r),K=Math.round(h*r);if(!W)return;if(cv.width!==W||cv.height!==K){cv.width=W;cv.height=K}
- const ab=suave(lim((x-.3)/.5)),gi=suave(lim(x/.85)),sal=suave(lim((x-.62)/.38)),an=mez(.5,1.06,gi)+gx,al=mez(.2,.24,gi);
+ const ab=suave(lim((x-.3)/.5)),gi=suave(lim(x/.85)),sal=suave(lim((x-.62)/.38));
  const M=[giro(0,0,0,0),giro(-ab*2.2,L,0,A-.02),giro(ab*2.25,L,0,-A+.02)];for(let i=0;i<4;i++)M.push(giro(0,2.86+sal*[.0,.2,.34,.12][i],.18+(i<2?1.06:0),i%2?-.555:.555));M.push(M[0]);
- const c=[mez(0,1.3,gi*(1-Math.min(1,Math.abs(gx)))),mez(1.12,1.2,gi),0],fv=.42,asp=w/h,dis=Math.max(mez(3.72,3.85,gi)/asp,2.35)/Math.tan(fv/2)*(1+.3*suave(Math.min(1,Math.abs(gx)))),e=[c[0]+Math.sin(an)*Math.cos(al)*dis,c[1]+Math.sin(al)*dis,Math.cos(an)*Math.cos(al)*dis],V=por(lente(fv,asp,1,60),mirar(e,c));
+ // tamaño fijo: la cámara compensa el giro para que el contenedor cerrado ocupe siempre lo mismo que abierto
+ const fv=.42,asp=w/h,ag=Math.min(1,Math.abs(gx)),base=Math.max(3.85/asp,2.35)/Math.tan(fv/2);
+ const cam=(g,q,k,dis)=>{const n=mez(.68,1.06,g)+q,l=mez(.2,.24,g),c=[mez(0,1.3,g*(1-k)),mez(1.12,1.2,g),0],e=[c[0]+Math.sin(n)*Math.cos(l)*dis,c[1]+Math.sin(l)*dis,Math.cos(n)*Math.cos(l)*dis];return{e,V:por(lente(fv,asp,1,60),mirar(e,c))}};
+ const talla=V=>{let a=9,b=-9,c=9,d=-9;for(const X of[-L,L])for(const Y of[0,H])for(const Z of[-A,A]){const f=i=>V[i]*X+V[i+4]*Y+V[i+8]*Z+V[i+12],q=f(3),u=f(0)/q,v=f(1)/q;a=Math.min(a,u);b=Math.max(b,u);c=Math.min(c,v);d=Math.max(d,v)}return Math.sqrt((b-a)*(d-c))};
+ const fin=talla(cam(1,0,0,base).V);let dis=base;for(let i=0;i<4;i++)dis*=talla(cam(gi,0,0,dis).V)/fin;
+ const{e,V}=cam(gi,gx,ag,dis*(1+.3*suave(ag)));
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,1024,1024);gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);gl.useProgram(pS.p);gl.uniformMatrix4fv(pS.u.S,false,S);
  mallas.forEach((m,i)=>{if(i===7)return;gl.uniformMatrix4fv(pS.u.M,false,M[i]);gl.bindVertexArray(m.a);gl.drawArrays(gl.TRIANGLES,0,m.n)});
  gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,K);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.CULL_FACE);

@@ -13,6 +13,7 @@
 - Ubicación: Avenida Belgrano 615, piso 8 F, CABA, Argentina
 - Horario: Lunes a viernes de 8 a 18
 - Instagram: https://www.instagram.com/enlace.import/
+- Mail: info@enlace.com.ar
 
 ## Cómo trabaja
 1. Analizamos tu producto: Nos pasás un link, una foto o una descripción. Vemos si conviene traerlo, qué exige para entrar al país y qué cantidad tiene sentido.
@@ -39,6 +40,7 @@
 
 ## Páginas
 - [Importación llave en mano para pymes argentinas | Enlace Import](index.html): Importá productos de cualquier rubro y desde cualquier país. Buscamos la fábrica, hacemos la importación, controlamos la carga y la entregamos con factura.
+- [Cómo trabajamos | Enlace Import](como-trabajamos.html): Los seis pasos de una importación con Enlace, cómo cuidamos tu compra, un ejemplo de costo y cuándo conviene importar.
 - [Casos reales de importación | Enlace Import](casos.html): Módulos habitacionales, maquinaria, piedra natural, colchones y productos con marca propia: qué trajimos y cómo resolvimos cada importación.
 - [Importar equipos de estética en Argentina | Enlace Import](estetica.html): Traemos aparatología, camillas y mobiliario para tu centro de estética. Vemos si necesita autorización, coordinamos la muestra y entregamos con factura.
 - [Importar maquinaria agrícola en Argentina | Enlace Import](agro.html): Traemos implementos, repuestos y herramientas para el agro. Buscamos la fábrica, revisamos medidas y materiales, y entregamos con factura.

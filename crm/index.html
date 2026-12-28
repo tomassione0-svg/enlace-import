@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CRM Enlace Import</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Enlace Import">
+<meta name="application-name" content="Enlace Import">
+<meta name="theme-color" content="#B44418">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="icon" type="image/png" href="icono.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --marca:       #B44418;
+  --marca-mid:   #8F3512;
+  --marca-light: #FDF3EA;
+  --marca-badge: #F8DFCF;
+  --teal:        #0D9E8C;
+  --teal-light:  #E6F9F5;
+  --azul:        #185FA5;
+  --azul-light:  #EAF3FB;
+  --amber:       #c07a00;
+  --amber-light: #FFF3CD;
+  --rojo:        #991f1f;
+  --rojo-light:  #FDECEA;
+  --gris:        #f4f4f4;
+  --gris-borde:  #e0e0e0;
+  --texto:       #1a1a1a;
+  --muted:       #666;
+  --bg:          #FAF4E8;
+  --card-bg:     #ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--texto);min-height:100vh;}
+
+/* ── LOGIN SCREEN ─────────────────────────────────────────────────────── */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  background: #3B2A20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 24px;
+}
+#login-screen.hidden { display: none; }
+
+.login-card {
+  background: rgba(255,255,255,0.97);
+  border-radius: 20px;
+  padding: 36px 32px 32px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  text-align: center;
+}
+.login-logo {
+  font-size: 42px;
+  margin-bottom: 8px;
+  display: block;
+}
+.login-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--marca);
+  margin-bottom: 4px;
+}
+.login-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.login-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.login-pw-wrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+.login-input {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 10px;
+  padding: 13px 46px 13px 16px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--texto);
+  letter-spacing: 2px;
+  transition: border-color .2s;
+  outline: none;
+}
+.login-input::placeholder { color: #aaa; letter-spacing: 1px; }
+.login-input:focus { border-color: var(--marca); }
+.login-input.error { border-color: var(--rojo); animation: shake .3s; }
+.login-eye {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #bbb;
+  font-size: 18px;
+  padding: 2px;
+  line-height: 1;
+  transition: color .2s;
+}
+.login-eye:hover { color: var(--marca); }
+@keyframes shake {
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+.login-btn {
+  width: 100%;
+  background: var(--marca);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+}
+.login-btn:hover { background: var(--marca-mid); }
+.login-error {
+  color: var(--rojo);
+  font-size: 12px;
+  margin-top: 10px;
+  min-height: 18px;
+}
+
+/* ── APP (hidden until login) ─────────────────────────────────────────── */
+#app { display: none; }
+#app.visible { display: block; }
+
+/* Header */
+.header{background:#3B2A20;color:#fff;padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.header h1{font-size:16px;font-weight:700;line-height:1.3;}
+.header-sub{font-size:11px;color:#fff;opacity:.85;margin-top:2px;}
+.header-right{display:flex;flex-direction:row;align-items:center;gap:10px;flex-shrink:0;}
+.sync-badge{font-size:11px;background:rgba(255,255,255,.15);padding:5px 10px;border-radius:20px;white-space:nowrap;display:flex;align-items:center;gap:5px;}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;}
+.sync-dot.offline{background:#f87171;}
+.sync-dot.loading{background:#fbbf24;animation:pulse 1s infinite;}
+.salir-btn{font-size:11px;font-weight:600;background:transparent;border:1.5px solid rgba(239,68,68,.6);color:#fca5a5;border-radius:20px;padding:4px 10px;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap;transition:background .15s,border-color .15s;}
+.salir-btn:hover{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.9);}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.main{max-width:700px;margin:0 auto;padding:16px 12px;width:100%;}
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--gris-borde);overflow-x:auto;-webkit-overflow-scrolling:touch;position:sticky;top:0;z-index:40}
+.tabs button{padding:11px 14px;font-family:inherit;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;background:none;border:0;border-bottom:2px solid transparent;white-space:nowrap;flex-shrink:0}
+.tabs button.on{color:var(--marca);border-bottom-color:var(--marca)}
+#page-comex iframe{display:block;width:100%;height:calc(100dvh - 110px);border:0}
+/* Section label */
+.section-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:14px 0 5px;border-bottom:1px solid var(--gris-borde);margin-bottom:8px;}
+.attach-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.attach-item{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--gris);border-radius:7px;text-decoration:none;color:var(--texto);}
+.attach-item:hover{background:var(--marca-light);}
+.attach-icon{font-size:16px;flex-shrink:0;}
+.attach-label{font-size:12px;font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.attach-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 2px;flex-shrink:0;}
+/* Clientes */
+.cliente-card{background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:10px;padding:12px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.07);}
+.cliente-name{font-size:14px;font-weight:600;}
+.cliente-meta{font-size:12px;color:var(--muted);margin-top:2px;}
+.cliente-status-pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+.status-consulta{background:var(--azul-light);color:var(--azul);}
+.status-proveedor{background:#eceff1;color:#455a64;}
+.status-cotizando{background:var(--amber-light);color:var(--amber);}
+.status-enviado{background:var(--teal-light);color:var(--teal);}
+.status-cerrado{background:var(--marca-badge);color:var(--marca);}
+.status-perdido{background:var(--rojo-light);color:var(--rojo);}
+.status-calificado{background:var(--marca-badge);color:var(--marca);}
+.status-asesor{background:var(--amber-light);color:var(--amber);}
+.edit-btn{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:2px 4px;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:0;}
+@media(min-width:600px){.modal-overlay{align-items:center;padding:16px;}}
+.modal-overlay.open{display:flex!important;}
+.modal{background:#fff;border-radius:16px 16px 0 0;padding:20px 18px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-shadow:0 -4px 32px rgba(0,0,0,.18);}
+@media(min-width:600px){.modal{border-radius:14px;}}
+.modal h2{font-size:16px;font-weight:600;margin-bottom:14px;}
+.modal label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em;}
+.modal input,.modal select,.modal textarea{width:100%;border:1px solid var(--gris-borde);border-radius:7px;padding:9px 11px;font-size:14px;margin-bottom:10px;font-family:inherit;}
+.modal textarea{height:64px;resize:vertical;}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;padding-top:6px;}
+.btn{padding:9px 16px;border-radius:7px;font-size:14px;font-weight:500;cursor:pointer;border:none;}
+.btn-primary{background:var(--marca);color:#fff;}
+.btn-secondary{background:var(--gris);color:var(--texto);}
+.btn-delete{background:var(--rojo-light);color:var(--rojo);}
+.btn-azul{background:var(--azul);color:#fff;}
+
+/* Photo grid */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;}
+.photo-thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;border:1px solid var(--gris-borde);cursor:pointer;}
+.photo-thumb:hover{opacity:.85;}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none;}
+.toast.show{opacity:1;}
+
+/* Logout confirm modal */
+.logout-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9998;display:none;align-items:center;justify-content:center;padding:24px;}
+.logout-overlay.open{display:flex;}
+.logout-card{background:#fff;border-radius:18px;padding:32px 28px 24px;width:100%;max-width:320px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.2);}
+.logout-icon{font-size:38px;margin-bottom:12px;display:block;}
+.logout-title{font-size:18px;font-weight:700;color:var(--texto);margin-bottom:8px;}
+.logout-sub{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:24px;}
+.logout-btns{display:flex;gap:10px;}
+.logout-no{flex:1;padding:12px;border-radius:10px;border:1.5px solid var(--gris-borde);background:#fff;color:var(--texto);font-size:14px;font-weight:600;cursor:pointer;transition:background .15s;}
+.logout-no:hover{background:var(--gris);}
+.logout-si{flex:1;padding:12px;border-radius:10px;border:none;background:var(--marca);color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s;}
+.logout-si:hover{background:var(--marca-mid);}
+
+.dimtab-btn{flex:1;padding:9px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;}
+
+/* Empty */
+.empty{text-align:center;padding:32px 16px;color:var(--muted);font-size:14px;}
+@keyframes voz-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.voz-recording{animation:voz-pulse 1.2s infinite!important;background:#dc2626!important;}
+</style>
+</head>
+<body>
+<div id="login-screen">
+  <div class="login-card">
+    <span class="login-logo"><svg viewBox="150 276 780 528" style="height:58px" aria-hidden="true"><g fill="none" stroke="#3B2A20" stroke-width="39" stroke-linejoin="round"><path d="M414 306 648 540 414 774 180 540Z"/><path d="M666 306 900 540 666 774 432 540Z"/></g><path fill="#E9642C" d="M540 432 648 540 540 648 432 540Z"/></svg></span>
+    <div class="login-title">CRM Enlace Import</div>
+    <div class="login-sub">Importamos por vos, sin intermediarios</div>
+    <label class="login-label">Email</label>
+    <input
+      type="email"
+      id="login-email"
+      class="login-input"
+      style="margin-bottom:12px;letter-spacing:normal;"
+      placeholder="tu@email.com"
+      autocomplete="email"
+      onkeydown="if(event.key==='Enter') document.getElementById('login-input').focus()"
+    >
+    <label class="login-label">Contraseña</label>
+    <div class="login-pw-wrap">
+      <input
+        type="password"
+        id="login-input"
+        class="login-input"
+        placeholder="Contraseña"
+        maxlength="72"
+        autocomplete="current-password"
+        onkeydown="if(event.key==='Enter') checkLogin()"
+      >
+      <button class="login-eye" type="button" onclick="togglePwVisibility()" id="eye-btn" title="Mostrar/ocultar">
+        <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <button class="login-btn" id="login-btn" onclick="checkLogin()">Ingresar →</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+<div id="app">
+<div class="header">
+  <div style="display:flex;align-items:center;gap:10px">
+    <svg viewBox="150 276 780 528" style="height:30px" aria-hidden="true"><g fill="none" stroke="#FAF4E8" stroke-width="39" stroke-linejoin="round"><path d="M414 306 648 540 414 774 180 540Z"/><path d="M666 306 900 540 666 774 432 540Z"/></g><path fill="#E9642C" d="M540 432 648 540 540 648 432 540Z"/></svg>
+    <div><h1>Enlace Import</h1><div class="header-sub">Importamos por vos, sin intermediarios</div></div>
+  </div>
+  <div class="header-right">
+    <div class="sync-badge"><div class="sync-dot loading" id="sync-dot"></div><span id="sync-label">Conectando...</span></div>
+    <button class="salir-btn" onclick="logout()">⊘ Salir</button>
+  </div>
+</div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-comex" aria-selected="false" onclick="irAPagina('comex')">Comex</button><button type="button" role="tab" id="tab-clientes" class="on" aria-selected="true" onclick="irAPagina('clientes')">Clientes</button></div>
+<div class="main">
+<!-- ══ CLIENTES ══ -->
+<div id="page-clientes">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 8px">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Pipeline de clientes</div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-secondary" style="font-size:12px;padding:6px 12px" onclick="botStatsOpen()" title="Métricas del bot y los leads">📊 Estadísticas</button>
+      <button class="btn btn-secondary" style="font-size:12px;padding:6px 12px" id="btn-bot-config" onclick="botConfigOpen()" title="Entrenar al bot de WhatsApp">🤖 Config bot</button>
+      <button class="btn btn-primary" style="font-size:12px;padding:6px 12px" onclick="openClienteModal()">＋ Nuevo</button>
+      <button class="btn btn-primary" style="font-size:12px;padding:6px 10px" onclick="startVozCliente()" title="Agregar cliente por voz">🎤</button>
+    </div>
+  </div>
+  <div style="padding:2px 8px 8px;position:relative">
+    <input id="cliente-buscar" type="text" oninput="setCliBusqueda(this.value)" onfocus="renderCliSugerencias(this.value)" onblur="cliSugerenciasBlur()" placeholder="🔎 Buscar cliente por nombre o teléfono…" autocomplete="off"
+      style="width:100%;padding:9px 34px 9px 12px;border:1.5px solid var(--gris-borde);border-radius:8px;font-size:13px;font-family:inherit">
+    <button type="button" id="cliente-buscar-clear" onclick="limpiarCliBusqueda()" title="Limpiar" style="display:none;position:absolute;right:16px;top:9px;background:none;border:none;cursor:pointer;font-size:15px;color:var(--muted);line-height:1;padding:4px">✕</button>
+    <div id="cliente-buscar-sugerencias" style="display:none;position:absolute;left:8px;right:8px;top:44px;z-index:60;background:var(--card-bg);border:1.5px solid var(--gris-borde);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-height:280px;overflow-y:auto"></div>
+  </div>
+  <div id="cliente-filtros" style="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:2px 8px 10px;-webkit-overflow-scrolling:touch"></div>
+  <div id="cliente-list" style="padding:0 8px"></div>
+</div>
+
+</div><!-- /main -->
+<!-- ══ COMEX: calculadora de costo puesto ══ -->
+<div id="page-comex" hidden><iframe title="Calculadora de costo puesto" data-srcdoc="<!DOCTYPE html>
+<html lang=&quot;es&quot;>
+<head>
+<meta charset=&quot;utf-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;robots&quot; content=&quot;noindex&quot;>
+<title>Calculadora costo puesto</title>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF4E8,#1c1410);--card:light-dark(#ffffff,#2a1f19);--ink:light-dark(#3B2A20,#f6ecdc);--soft:light-dark(#7a6455,#c9b6a3);
+--line:light-dark(#e8dccb,#45342a);--brown:#3B2A20;--terra:light-dark(#B44418,#e9784a);--orange:#E9642C;--fill:light-dark(#fff4dc,#3a2a1c);--cred:light-dark(#eef3f7,#22303a);--credink:light-dark(#2c5872,#9cc3da)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,.big{font-family:Archivo,Inter,sans-serif}
+header{background:var(--brown);color:#FAF4E8;padding:28px max(5vw,16px) 22px}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:6px 0 0;color:#e7d6c2;max-width:60ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+main{max-width:1240px;margin:auto;padding:24px max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.sample{background:var(--fill);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+.sample[hidden]{display:none}
+fieldset{border:0;background:var(--card);border-radius:14px;padding:18px;margin:0 0 16px;box-shadow:0 1px 0 var(--line)}
+legend{float:left;width:100%;font:700 19px Archivo,sans-serif;margin:0 0 12px;padding:0;color:var(--terra)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 16px;clear:both}
+label{display:block;font-size:14px;font-weight:500}
+label small{display:block;font-weight:400;color:var(--soft);font-size:13px;line-height:1.35;margin-top:2px}
+input,select{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--fill);color:var(--ink)}
+.pct{position:relative}.pct input{padding-right:34px}.pct::after{content:&quot;%&quot;;position:absolute;right:12px;bottom:11px;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.seg button{min-height:40px;padding:0 12px;border:1.5px solid var(--line);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tc{background:var(--orange);color:#fff}.tk{background:var(--cred);color:var(--credink)}.tr{background:var(--line);color:var(--ink)}
+.full{grid-column:1/-1}
+aside{position:sticky;top:16px}
+@media(max-width:900px){aside{position:static}}
+.res{background:var(--brown);color:#FAF4E8;border-radius:16px;padding:22px}
+.res .k{color:#e7d6c2;font-size:14px}
+.big{font-size:clamp(38px,6vw,54px);font-weight:800;line-height:1.05;color:#ffb48f;margin:4px 0}
+.big2{font:700 22px Archivo,sans-serif}
+.pair{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:6px}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:18px 0 8px;background:#5a4436}
+.bar span{height:100%}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;font-size:14px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.leg b{font-weight:600;text-align:right}.leg em{font-style:normal;color:#e7d6c2;text-align:right}
+.box{background:var(--card);border-radius:14px;padding:18px;margin-top:16px;box-shadow:0 1px 0 var(--line)}
+.box h2{font-size:19px;margin:0 0 10px;color:var(--terra)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tr.hi td{font-weight:700;color:var(--terra)}
+tr.cr td{color:var(--credink)}
+.tax td:first-child small{display:block;color:var(--soft);font-size:12px}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.copied{font-size:14px;margin-left:8px}
+#dock{position:fixed;left:0;right:0;bottom:0;background:var(--brown);color:#FAF4E8;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:none;justify-content:space-between;align-items:center;gap:12px;z-index:5}
+#dock b{font:800 22px Archivo,sans-serif;color:#ffb48f}
+@media(max-width:900px){#dock{display:flex}}
+@media(min-width:901px){body{padding-bottom:0}}
+:root{color-scheme:light}
+header{padding:18px max(5vw,16px) 14px}h1{font-size:clamp(24px,3.6vw,34px)}
+</style>
+</head>
+<body>
+
+<main>
+<form id=&quot;f&quot; autocomplete=&quot;off&quot;>
+  <p class=&quot;sample&quot; id=&quot;sample&quot;>Estás viendo un ejemplo con números inventados (producto, tipo de cambio y tasas). No sirve para cotizar.</p>
+
+  <fieldset><legend>Producto y proveedor</legend><div class=&quot;grid&quot;>
+    <label class=&quot;full&quot;>Producto<input id=&quot;prod&quot; type=&quot;text&quot;></label>
+    <label>Posición arancelaria (NCM)<input id=&quot;ncm&quot; type=&quot;text&quot;><small>La confirma el despachante.</small></label>
+    <label>País del proveedor<input id=&quot;pais&quot; type=&quot;text&quot;></label>
+    <label>Cantidad (unidades)<input id=&quot;qty&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Precio unitario del proveedor (USD)<input id=&quot;pu&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>El de la proforma, en el incoterm elegido.</small></label>
+    <div class=&quot;full&quot;><label>Incoterm de la compra</label><div class=&quot;seg&quot; data-seg=&quot;inc&quot;><button type=&quot;button&quot; data-v=&quot;EXW&quot;>EXW</button><button type=&quot;button&quot; data-v=&quot;FOB&quot;>FOB</button><button type=&quot;button&quot; data-v=&quot;CFR&quot;>CFR</button><button type=&quot;button&quot; data-v=&quot;CIF&quot;>CIF</button></div>
+      <input id=&quot;inc&quot; type=&quot;hidden&quot;><small id=&quot;incTip&quot; style=&quot;display:block;color:var(--soft);font-size:13px;margin-top:4px&quot;></small></div>
+    <label id=&quot;lgor&quot;>Gastos en origen hasta el puerto (USD)<input id=&quot;gor&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Solo cuenta si es EXW.</small></label>
+    <label>¿Origen MERCOSUR con certificado?<select id=&quot;merc&quot;><option>No</option><option>Sí</option></select><small>Si es Sí, derecho y tasa quedan en 0.</small></label>
+  </div></fieldset>
+
+  <fieldset><legend>Flete internacional y seguro</legend><div class=&quot;grid&quot;>
+    <div class=&quot;full&quot;><label>Modo de flete</label><div class=&quot;seg&quot; data-seg=&quot;modo&quot;><button type=&quot;button&quot; data-v=&quot;Marítimo&quot;>Marítimo</button><button type=&quot;button&quot; data-v=&quot;Aéreo&quot;>Aéreo</button><button type=&quot;button&quot; data-v=&quot;Courier&quot;>Courier</button></div><input id=&quot;modo&quot; type=&quot;hidden&quot;>
+      <small id=&quot;modoTip&quot; style=&quot;display:block;color:var(--soft);font-size:13px;margin-top:4px&quot;></small></div>
+    <label>Peso bruto total (kg)<input id=&quot;kg&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Volumen total (m³)<input id=&quot;m3&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Flete cotizado, total (USD)<input id=&quot;fcot&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Si lo cargás, manda sobre la tarifa.</small></label>
+    <label><span id=&quot;tarL&quot;>Tarifa (USD por W/M)</span><input id=&quot;tar&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small id=&quot;cobT&quot;>Se usa si no hay flete cotizado.</small></label>
+    <label class=&quot;pct&quot;>Seguro (% sobre mercadería + flete)<input id=&quot;segp&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Seguro cotizado, monto (USD)<input id=&quot;segf&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Si lo cargás, manda sobre el %.</small></label>
+  </div></fieldset>
+
+  <fieldset><legend>Tributos de importación</legend>
+    <p class=&quot;note&quot; style=&quot;margin:0 0 12px;clear:both&quot;>Son referencias habituales: Gaby confirma cada una por NCM con el despachante. <span class=&quot;tag tc&quot;>Costo</span> no se recupera. <span class=&quot;tag tk&quot;>Crédito</span> se paga en la aduana y se recupera después, si Enlace es responsable inscripto.</p>
+    <div class=&quot;grid&quot;>
+    <label class=&quot;pct&quot;>Derecho de importación <span class=&quot;tag tc&quot;>Costo</span><input id=&quot;dip&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Va de 0% a 35% según el NCM.</small></label>
+    <label class=&quot;pct&quot;>Tasa de estadística <span class=&quot;tag tc&quot;>Costo</span><input id=&quot;tep&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>3% hasta el 31/12/2027 (Decreto 1140/2024), con tope por operación.</small></label>
+    <div><label>IVA del producto <span class=&quot;tag tk&quot;>Crédito</span></label><div class=&quot;seg&quot; data-seg=&quot;ivaq&quot;><button type=&quot;button&quot; data-v=&quot;21&quot;>21%</button><button type=&quot;button&quot; data-v=&quot;10.5&quot;>10,5%</button></div>
+      <small style=&quot;display:block;color:var(--soft);font-size:13px;margin-top:4px&quot;>10,5% para ciertos bienes de capital, como muchas máquinas agrícolas.</small></div>
+    <label class=&quot;pct&quot;>IVA de importación <span class=&quot;tag tk&quot;>Crédito</span><input id=&quot;ivap&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label class=&quot;pct&quot;>IVA adicional (RG 2937) <span class=&quot;tag tk&quot;>Crédito</span><input id=&quot;ivaap&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Habitual 20% (10% si el IVA es 10,5%).</small></label>
+    <label class=&quot;pct&quot;>Percepción Ganancias (RG 2281) <span class=&quot;tag tk&quot;>Crédito</span><input id=&quot;ganp&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Habitual 6%.</small></label>
+    <label class=&quot;pct&quot;>Percepción Ingresos Brutos <span class=&quot;tag tk&quot;>Crédito</span><input id=&quot;iibbp&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Suele ser 2,5%; cambia por jurisdicción.</small></label>
+  </div></fieldset>
+
+  <fieldset><legend>Gastos en Argentina (sin IVA)</legend><div class=&quot;grid&quot;>
+    <label class=&quot;pct&quot;>Honorarios del despachante <span class=&quot;tag tc&quot;>Costo</span><input id=&quot;desp&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>% sobre el valor CIF.</small></label>
+    <label>Honorario mínimo (USD)<input id=&quot;despm&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Terminal y depósito (USD) <span class=&quot;tag tc&quot;>Costo</span><input id=&quot;term&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Provincia de destino<select id=&quot;prov&quot;></select></label>
+    <label>Flete interno a la puerta (USD) <span class=&quot;tag tc&quot;>Costo</span><input id=&quot;fint&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Otros gastos (USD) <span class=&quot;tag tc&quot;>Costo</span><input id=&quot;otros&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Banco, transferencia, SIM.</small></label>
+  </div></fieldset>
+
+  <fieldset><legend>Margen y venta</legend><div class=&quot;grid&quot;>
+    <label class=&quot;pct&quot;>Margen de Enlace (% sobre costo real)<input id=&quot;marg&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Fee fijo por operación (USD)<input id=&quot;fee&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label class=&quot;pct&quot;>Impuestos sobre la venta <span class=&quot;tag tc&quot;>Costo</span><input id=&quot;impv&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>IIBB de la venta + débitos y créditos. Estimación: confirmar con el contador.</small></label>
+    <label>Tipo de cambio (ARS por USD)<input id=&quot;tc&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Dólar oficial vendedor del día.</small></label>
+  </div></fieldset>
+</form>
+
+<aside>
+  <section class=&quot;res&quot; aria-live=&quot;polite&quot;>
+    <div class=&quot;k&quot;>Precio al cliente por unidad, con factura</div>
+    <div class=&quot;big&quot; id=&quot;rU&quot;>-</div>
+    <div class=&quot;big2&quot; id=&quot;rUa&quot;>-</div>
+    <div class=&quot;pair&quot;><div><div class=&quot;k&quot;>Total con factura</div><b id=&quot;rT&quot;>-</b></div><div><div class=&quot;k&quot;>En pesos</div><b id=&quot;rTa&quot;>-</b></div></div>
+    <div class=&quot;bar&quot; id=&quot;bar&quot; aria-hidden=&quot;true&quot;></div>
+    <div class=&quot;leg&quot; id=&quot;leg&quot;></div>
+    <div class=&quot;acts&quot; style=&quot;margin-top:16px&quot;><button type=&quot;button&quot; class=&quot;primary&quot; id=&quot;bCp&quot;>Copiar resumen</button><button type=&quot;button&quot; id=&quot;bGu&quot; hidden>Guardar en un cliente</button><span class=&quot;copied&quot; id=&quot;cpN&quot;></span></div>
+  </section>
+
+  <section class=&quot;box&quot;><h2>Resultados</h2><div class=&quot;scroll&quot;><table id=&quot;tR&quot;>
+    <thead><tr><th></th><th>USD total</th><th>ARS total</th><th>USD/u</th></tr></thead><tbody></tbody></table></div>
+    <p class=&quot;note&quot;>El precio se arma sobre el costo real. Los créditos hay que adelantarlos, por eso la plata en caja es mayor.</p></section>
+
+  <section class=&quot;box tax&quot;><h2>Detalle aduana</h2><div class=&quot;scroll&quot;><table id=&quot;tD&quot;>
+    <thead><tr><th></th><th>USD</th><th>ARS</th></tr></thead><tbody></tbody></table></div>
+    <p class=&quot;note&quot;>Base de IVA = CIF + derecho + tasa. Courier usa un régimen propio: confirmar con el courier.</p></section>
+</aside>
+</main>
+
+<div id=&quot;dock&quot;><span>Precio por unidad con factura</span><b id=&quot;dU&quot;>-</b></div>
+
+<script>
+{
+const PROV=[&quot;CABA&quot;,&quot;Buenos Aires&quot;,&quot;Catamarca&quot;,&quot;Chaco&quot;,&quot;Chubut&quot;,&quot;Córdoba&quot;,&quot;Corrientes&quot;,&quot;Entre Ríos&quot;,&quot;Formosa&quot;,&quot;Jujuy&quot;,&quot;La Pampa&quot;,&quot;La Rioja&quot;,&quot;Mendoza&quot;,&quot;Misiones&quot;,&quot;Neuquén&quot;,&quot;Río Negro&quot;,&quot;Salta&quot;,&quot;San Juan&quot;,&quot;San Luis&quot;,&quot;Santa Cruz&quot;,&quot;Santa Fe&quot;,&quot;Santiago del Estero&quot;,&quot;Tierra del Fuego&quot;,&quot;Tucumán&quot;];
+const EJ={prod:&quot;Repuesto hidráulico para tractor&quot;,ncm:&quot;0000.00.00&quot;,pais:&quot;China&quot;,qty:50,pu:120,inc:&quot;FOB&quot;,gor:0,merc:&quot;No&quot;,modo:&quot;Marítimo&quot;,kg:400,m3:1.2,fcot:450,tar:0,segp:1,segf:0,dip:14,tep:3,ivap:21,ivaap:20,ganp:6,iibbp:2.5,desp:1,despm:300,term:350,prov:&quot;Buenos Aires&quot;,fint:200,otros:100,marg:0,fee:0,impv:4.5,tc:1450};
+const CERO={prod:&quot;&quot;,ncm:&quot;&quot;,pais:&quot;China&quot;,qty:&quot;&quot;,pu:&quot;&quot;,inc:&quot;FOB&quot;,gor:&quot;&quot;,merc:&quot;No&quot;,modo:&quot;Marítimo&quot;,kg:&quot;&quot;,m3:&quot;&quot;,fcot:&quot;&quot;,tar:&quot;&quot;,segp:1,segf:&quot;&quot;,dip:&quot;&quot;,tep:3,ivap:21,ivaap:20,ganp:6,iibbp:2.5,desp:&quot;&quot;,despm:&quot;&quot;,term:&quot;&quot;,prov:&quot;CABA&quot;,fint:&quot;&quot;,otros:&quot;&quot;,marg:&quot;&quot;,fee:&quot;&quot;,impv:4.5,tc:&quot;&quot;};
+const KEY=&quot;enlace-calc-v1&quot;;
+const $=i=>document.getElementById(i);
+$(&quot;prov&quot;).innerHTML=PROV.map(p=>`<option>${p}</option>`).join(&quot;&quot;);
+const ids=Object.keys(EJ);
+const n=i=>{const x=parseFloat($(i).value);return isFinite(x)?x:0};
+const p=i=>n(i)/100;
+
+function calc(v){
+  const cob=v.modo===&quot;Marítimo&quot;?Math.max(v.kg/1000,v.m3):Math.max(v.kg,v.m3*167);
+  const flete=v.fcot>0?v.fcot:v.tar*cob;
+  const vmer=v.qty*v.pu, gors=v.inc===&quot;EXW&quot;?v.gor:0, fles=(v.inc===&quot;CFR&quot;||v.inc===&quot;CIF&quot;)?0:flete;
+  const seg=v.inc===&quot;CIF&quot;?0:(v.segf>0?v.segf:v.segp*(vmer+gors+fles));
+  const cif=vmer+gors+fles+seg;
+  const di=v.merc===&quot;Sí&quot;?0:cif*v.dip, te=v.merc===&quot;Sí&quot;?0:cif*v.tep;
+  const biva=cif+di+te, iva=biva*v.ivap, ivaa=biva*v.ivaap, gan=biva*v.ganp, iibb=biva*v.iibbp;
+  const despv=Math.max(cif*v.desp,v.despm);
+  const local=despv+v.term+v.fint+v.otros;
+  const creal=cif+di+te+local, cred=iva+ivaa+gan+iibb, caja=creal+cred;
+  const neto=v.impv<1?(creal*(1+v.marg)+v.fee)/(1-v.impv):0;
+  const impvm=neto*v.impv, ganE=neto-creal-impvm, ivavm=neto*v.ivap, final=neto+ivavm;
+  return {cob,flete,vmer,gors,fles,seg,cif,di,te,biva,iva,ivaa,gan,iibb,despv,local,creal,cred,caja,neto,impvm,ganE,ivavm,final};
+}
+function read(){
+  const v={};for(const i of ids)v[i]=$(i).value;
+  for(const i of [&quot;qty&quot;,&quot;pu&quot;,&quot;gor&quot;,&quot;kg&quot;,&quot;m3&quot;,&quot;fcot&quot;,&quot;tar&quot;,&quot;segf&quot;,&quot;despm&quot;,&quot;term&quot;,&quot;fint&quot;,&quot;otros&quot;,&quot;fee&quot;,&quot;tc&quot;])v[i]=n(i);
+  for(const i of [&quot;segp&quot;,&quot;dip&quot;,&quot;tep&quot;,&quot;ivap&quot;,&quot;ivaap&quot;,&quot;ganp&quot;,&quot;iibbp&quot;,&quot;desp&quot;,&quot;marg&quot;,&quot;impv&quot;])v[i]=p(i);
+  return v;
+}
+const fU=x=>&quot;USD &quot;+x.toLocaleString(&quot;es-AR&quot;,{minimumFractionDigits:2,maximumFractionDigits:2});
+const fA=x=>&quot;$ &quot;+Math.round(x).toLocaleString(&quot;es-AR&quot;);
+const esc=s=>String(s).replace(/[&amp;<>&quot;']/g,c=>({&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;<&quot;:&quot;&amp;lt;&quot;,&quot;>&quot;:&quot;&amp;gt;&quot;,'&quot;':&quot;&amp;quot;&quot;,&quot;'&quot;:&quot;&amp;#39;&quot;}[c]));
+
+function segSync(){
+  document.querySelectorAll(&quot;[data-seg]&quot;).forEach(s=>{
+    const k=s.dataset.seg;const cur=k===&quot;ivaq&quot;?String(n(&quot;ivap&quot;)):$(k).value;
+    s.querySelectorAll(&quot;button&quot;).forEach(b=>b.setAttribute(&quot;aria-pressed&quot;,String(b.dataset.v===cur)));
+  });
+}
+let last;
+function render(){
+  const v=read(), r=calc(v); last={v,r};
+  const q=v.qty, tc=v.tc;
+  const pu=q>0?r.final/q:0;
+  $(&quot;rU&quot;).textContent=q>0?fU(pu):&quot;Cargá la cantidad&quot;;
+  $(&quot;rUa&quot;).textContent=q>0&amp;&amp;tc>0?fA(pu*tc)+&quot; por unidad&quot;:(tc>0?&quot;&quot;:&quot;Cargá el tipo de cambio para ver pesos&quot;);
+  $(&quot;rT&quot;).textContent=fU(r.final); $(&quot;rTa&quot;).textContent=tc>0?fA(r.final*tc):&quot;-&quot;;
+  $(&quot;dU&quot;).textContent=q>0?fU(pu):&quot;-&quot;;
+  const parts=[[&quot;Mercadería, flete y seguro (CIF)&quot;,r.cif,&quot;#f6d3b8&quot;],[&quot;Derecho y tasa&quot;,r.di+r.te,&quot;#E9642C&quot;],[&quot;Despachante y gastos locales&quot;,r.local,&quot;#c98a5c&quot;],[&quot;Margen de Enlace&quot;,r.ganE,&quot;#ffb48f&quot;],[&quot;Impuestos sobre la venta&quot;,r.impvm,&quot;#8f5a3c&quot;],[&quot;IVA de la factura&quot;,r.ivavm,&quot;#B44418&quot;]];
+  const tot=parts.reduce((a,x)=>a+Math.max(x[1],0),0)||1;
+  $(&quot;bar&quot;).innerHTML=parts.map(x=>`<span style=&quot;width:${(Math.max(x[1],0)/tot*100).toFixed(2)}%;background:${x[2]}&quot;></span>`).join(&quot;&quot;);
+  $(&quot;leg&quot;).innerHTML=parts.map(x=>`<span><i style=&quot;background:${x[2]}&quot;></i>${x[0]}</span><b>${fU(x[1])}</b><em>${(Math.max(x[1],0)/tot*100).toFixed(0)}%</em>`).join(&quot;&quot;);
+  const row=(l,x,c=&quot;&quot;)=>`<tr class=&quot;${c}&quot;><td>${l}</td><td>${fU(x)}</td><td>${tc>0?fA(x*tc):&quot;-&quot;}</td><td>${q>0?fU(x/q):&quot;-&quot;}</td></tr>`;
+  $(&quot;tR&quot;).tBodies[0].innerHTML=row(&quot;Costo real puesto en puerta&quot;,r.creal,&quot;hi&quot;)+row(&quot;Créditos que se adelantan&quot;,r.cred,&quot;cr&quot;)+row(&quot;Plata en caja para nacionalizar&quot;,r.caja)+row(&quot;Precio al cliente sin IVA&quot;,r.neto)+row(&quot;Ganancia de Enlace (antes de Ganancias)&quot;,r.ganE)+row(&quot;IVA de la factura&quot;,r.ivavm)+row(&quot;Precio con factura&quot;,r.final,&quot;hi&quot;);
+  const d=(l,x,s=&quot;&quot;,c=&quot;&quot;)=>`<tr class=&quot;${c}&quot;><td>${l}${s?`<small>${s}</small>`:&quot;&quot;}</td><td>${fU(x)}</td><td>${tc>0?fA(x*tc):&quot;-&quot;}</td></tr>`;
+  const cobTxt=v.modo===&quot;Marítimo&quot;?`${r.cob.toLocaleString(&quot;es-AR&quot;,{maximumFractionDigits:2})} W/M`:`${r.cob.toLocaleString(&quot;es-AR&quot;,{maximumFractionDigits:1})} kg cobrables`;
+  $(&quot;tD&quot;).tBodies[0].innerHTML=d(&quot;Mercadería&quot;,r.vmer)+d(&quot;Gastos en origen&quot;,r.gors)+d(&quot;Flete sumado&quot;,r.fles,v.inc===&quot;CFR&quot;||v.inc===&quot;CIF&quot;?&quot;Ya incluido en el precio (&quot;+esc(v.inc)+&quot;)&quot;:&quot;&quot;)+d(&quot;Seguro sumado&quot;,r.seg)+d(&quot;Valor en aduana (CIF)&quot;,r.cif,&quot;&quot;,&quot;hi&quot;)
+    +d(&quot;Derecho de importación&quot;,r.di)+d(&quot;Tasa de estadística&quot;,r.te)+d(&quot;Base de IVA&quot;,r.biva)
+    +d(&quot;IVA de importación&quot;,r.iva,&quot;&quot;,&quot;cr&quot;)+d(&quot;IVA adicional&quot;,r.ivaa,&quot;&quot;,&quot;cr&quot;)+d(&quot;Percepción Ganancias&quot;,r.gan,&quot;&quot;,&quot;cr&quot;)+d(&quot;Percepción IIBB&quot;,r.iibb,&quot;&quot;,&quot;cr&quot;)
+    +d(&quot;Despachante&quot;,r.despv)+d(&quot;Terminal, flete interno y otros&quot;,v.term+v.fint+v.otros);
+  $(&quot;cobT&quot;).textContent=&quot;Unidad cobrable: &quot;+cobTxt+&quot;. Se usa si no hay flete cotizado.&quot;;
+  $(&quot;tarL&quot;).textContent=v.modo===&quot;Marítimo&quot;?&quot;Tarifa (USD por W/M)&quot;:&quot;Tarifa (USD por kg cobrable)&quot;;
+  $(&quot;modoTip&quot;).textContent=v.modo===&quot;Courier&quot;?&quot;Courier tiene un régimen propio (envíos de hasta USD 3.000). Esto calcula el régimen general: confirmar con el courier.&quot;:v.modo===&quot;Aéreo&quot;?&quot;Aéreo cobra lo mayor entre kg reales y kg volumétricos (m³ × 167).&quot;:&quot;Marítimo cobra lo mayor entre toneladas y m³ (W/M).&quot;;
+  $(&quot;incTip&quot;).textContent={EXW:&quot;EXW: retirás en la fábrica. Se suman gastos en origen, flete y seguro.&quot;,FOB:&quot;FOB: cargado en el puerto de origen. Se suman flete y seguro.&quot;,CFR:&quot;CFR: el precio ya incluye el flete. Se suma el seguro.&quot;,CIF:&quot;CIF: el precio ya incluye flete y seguro.&quot;}[v.inc]||&quot;&quot;;
+  $(&quot;lgor&quot;).style.opacity=v.inc===&quot;EXW&quot;?1:.5;
+  segSync();
+  try{const s={};for(const i of ids)s[i]=$(i).value;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+}
+function load(o,isEj){for(const i of ids)$(i).value=o[i]??&quot;&quot;;$(&quot;sample&quot;).hidden=!isEj;render()}
+document.querySelectorAll(&quot;[data-seg]&quot;).forEach(s=>s.addEventListener(&quot;click&quot;,e=>{
+  const b=e.target.closest(&quot;button&quot;);if(!b)return;const k=s.dataset.seg;
+  if(k===&quot;ivaq&quot;){$(&quot;ivap&quot;).value=b.dataset.v;$(&quot;ivaap&quot;).value=b.dataset.v===&quot;21&quot;?20:10}else $(k).value=b.dataset.v;
+  render();
+}));
+$(&quot;f&quot;).addEventListener(&quot;input&quot;,()=>{$(&quot;sample&quot;).hidden=true;render()});
+$(&quot;f&quot;).addEventListener(&quot;submit&quot;,e=>e.preventDefault());
+function resumen(){
+  const {v,r}=last,q=v.qty;
+  return [`${v.prod||&quot;Producto&quot;} · ${q} u · ${v.inc} ${v.pais}`,
+    `Precio puesto con factura: ${q>0?fU(r.final/q):&quot;-&quot;} por unidad${q>0&amp;&amp;v.tc>0?&quot; (&quot;+fA(r.final/q*v.tc)+&quot;)&quot;:&quot;&quot;}`,
+    `Total con factura: ${fU(r.final)}${v.tc>0?&quot; (&quot;+fA(r.final*v.tc)+&quot;)&quot;:&quot;&quot;}`,
+    `Costo real: ${fU(r.creal)} · Margen: ${fU(r.ganE)} · Caja para nacionalizar: ${fU(r.caja)}`,
+    `Tasas a confirmar por NCM: DI ${v.dip*100}% · TE ${v.tep*100}% · IVA ${v.ivap*100}% · IVA ad. ${v.ivaap*100}% · Gan. ${v.ganp*100}% · IIBB ${v.iibbp*100}%`].join(&quot;\n&quot;);
+}
+$(&quot;bCp&quot;).addEventListener(&quot;click&quot;,()=>{
+  if(!last)return;const t=resumen();
+  navigator.clipboard.writeText(t).then(()=>{$(&quot;cpN&quot;).textContent=&quot;Copiado&quot;},()=>{$(&quot;cpN&quot;).textContent=&quot;No se pudo copiar&quot;});
+});
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||&quot;null&quot;)}catch(e){}
+if(saved&amp;&amp;typeof saved===&quot;object&quot;){load({...EJ,...saved},JSON.stringify(saved)===JSON.stringify(Object.fromEntries(ids.map(i=>[i,String(EJ[i])]))))}else load(EJ,true);
+window.__calc=calc;
+// Dentro del CRM: &quot;Guardar en un cliente&quot; le pasa el cálculo al CRM, que pregunta a qué ficha va.
+if(window.parent!==window){
+  $(&quot;bGu&quot;).hidden=false;
+  $(&quot;bGu&quot;).addEventListener(&quot;click&quot;,()=>{
+    if(!last)return;const {v,r}=last,q=v.qty;
+    if(!(q>0)||!(r.final>0)){$(&quot;cpN&quot;).textContent=&quot;Cargá cantidad y precio primero&quot;;return}
+    window.parent.postMessage({tipo:&quot;enl-comex-guardar&quot;,c:{f:new Date().toISOString(),prod:v.prod||&quot;Producto&quot;,qty:q,inc:v.inc,pais:v.pais,u:+(r.final/q).toFixed(2),t:+r.final.toFixed(2),tc:v.tc||null,txt:resumen()}},&quot;*&quot;);
+  });
+}
+}
+</script>
+</body>
+</html>
+"></iframe></div>
+
+<!-- ══ CONFIGURACIÓN DEL BOT ══ -->
+<div class="modal-overlay" id="bot-config-modal">
+  <div class="modal" style="max-width:640px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <h2 style="margin:0">🤖 Configuración del bot</h2>
+      <button onclick="closeModal('bot-config-modal')" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1">×</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin:2px 0 10px">Editá cómo conversa el bot. Los cambios se aplican al instante, sin tocar código.</p>
+
+    <div style="background:var(--marca-light);border:1px solid var(--marca-badge);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--texto);line-height:1.5;margin-bottom:14px">
+      ℹ️ El bot ya recibe automáticamente el <b>nombre, teléfono y lo que eligió</b> que el cliente completa en el formulario web, y arranca la charla desde ahí (no los vuelve a preguntar). Acá definís <b>el resto</b> de las preguntas y la info que usa para responder. Todo lo que junte se va cargando en la <b>tarjeta del lead</b>.
+    </div>
+
+    <label style="font-weight:600">📋 Instrucciones — cómo se comporta y qué pregunta</label>
+    <textarea id="bot-instrucciones" rows="7" placeholder="Cómo se comporta el bot, qué menú muestra, qué pregunta y cómo cierra." style="width:100%;font-family:inherit;font-size:13px;padding:9px;border:1.5px solid var(--gris-borde);border-radius:8px;line-height:1.5;resize:vertical;margin-bottom:12px"></textarea>
+
+    <label style="font-weight:600">📚 Información / Conocimiento — pegá tus productos, precios y FAQs</label>
+    <textarea id="bot-conocimiento" rows="9" placeholder="Productos, zonas, plazos, garantías, formas de pago y preguntas frecuentes." style="width:100%;font-family:inherit;font-size:13px;padding:9px;border:1.5px solid var(--gris-borde);border-radius:8px;line-height:1.5;resize:vertical;margin-bottom:6px"></textarea>
+    <div id="bot-config-info" style="font-size:11px;color:var(--muted);margin-bottom:12px"></div>
+
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-secondary" onclick="closeModal('bot-config-modal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="botConfigSave()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ESTADÍSTICAS DEL BOT ══ -->
+<div class="modal-overlay" id="bot-stats-modal">
+  <div class="modal" style="max-width:640px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <h2 style="margin:0">📊 Estadísticas</h2>
+      <button onclick="closeModal('bot-stats-modal')" style="background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1">×</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin:2px 0 12px">Un vistazo rápido a tus leads y a cómo viene trabajando el bot.</p>
+    <div id="bot-stats-body"><div class="empty">Cargando...</div></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px">
+      <button class="btn btn-secondary" onclick="closeModal('bot-stats-modal')">Cerrar</button>
+    </div>
+  </div>
+</div>
+<!-- ══ MODAL ADJUNTOS ══ -->
+<div class="modal-overlay" id="modal-adjuntos">
+  <div class="modal">
+    <h2 id="adj-title">Archivos y Links</h2>
+    <input type="hidden" id="adj-cli-id">
+    <div style="background:var(--gris);border-radius:8px;padding:12px;margin-bottom:12px">
+      <div style="font-size:12px;font-weight:600;margin-bottom:8px;color:var(--muted)">AGREGAR NUEVO</div>
+      <label>Tipo</label>
+      <select id="adj-tipo" onchange="toggleAdjTipo()" style="margin-bottom:8px;width:100%;border:1px solid var(--gris-borde);border-radius:7px;padding:8px;font-size:14px">
+        <option value="link">🔗 Link / URL</option>
+        <option value="foto">📷 Foto (subir desde dispositivo)</option>
+        <option value="foto_url">🖼 Foto (URL de imagen)</option>
+        <option value="doc">📄 Documento (URL)</option>
+      </select>
+      <label>Título</label><input type="text" id="adj-titulo" placeholder="Ej: Foto del lugar" style="width:100%;border:1px solid var(--gris-borde);border-radius:7px;padding:8px;font-size:14px;margin-bottom:8px">
+
+      <div id="adj-upload-block" style="display:none">
+        <label>Seleccionar foto</label>
+        <input type="file" id="adj-file" accept="image/*" capture="environment"
+          style="width:100%;border:1px solid var(--gris-borde);border-radius:7px;padding:8px;font-size:14px;margin-bottom:8px;background:#fff">
+        <div id="adj-upload-preview" style="display:none;margin-bottom:8px">
+          <img id="adj-preview-img" style="width:100%;max-height:200px;object-fit:contain;border-radius:7px;border:1px solid var(--gris-borde)">
+        </div>
+        <div id="adj-upload-progress" style="display:none;font-size:12px;color:var(--muted);margin-bottom:8px;text-align:center">Subiendo... ⏳</div>
+      </div>
+
+      <div id="adj-url-block">
+        <label id="adj-url-label">URL / Link</label>
+        <input type="url" id="adj-url" placeholder="https://..." style="width:100%;border:1px solid var(--gris-borde);border-radius:7px;padding:8px;font-size:14px;margin-bottom:8px">
+      </div>
+
+      <button class="btn btn-primary" style="width:100%" id="adj-btn-agregar" onclick="saveAdjunto()">＋ Agregar</button>
+    </div>
+    <div id="adj-lista"></div>
+    <div class="modal-actions" style="margin-top:8px">
+      <button class="btn btn-secondary" onclick="closeModal('modal-adjuntos')">Cerrar</button>
+    </div>
+  </div>
+</div>
+<!-- ══ PANEL DE CONVERSACIÓN WHATSAPP (bot + vos) ══ -->
+<div class="modal-overlay" id="wa-modal">
+  <div class="modal" style="max-width:520px;padding:0;overflow:hidden">
+    <div style="background:var(--marca);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:11px">
+      <div id="wa-avatar" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0">–</div>
+      <div style="flex:1;min-width:0">
+        <div id="wa-nombre" style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Cliente</div>
+        <div id="wa-tel" style="font-size:12px;opacity:.85">WhatsApp</div>
+      </div>
+      <button onclick="waClose()" style="background:none;border:none;color:rgba(255,255,255,.8);font-size:22px;cursor:pointer;line-height:1">×</button>
+    </div>
+    <div id="wa-resumen" style="background:var(--marca-light);border-bottom:1px solid var(--marca-badge);padding:9px 16px;font-size:12.5px;color:var(--texto);line-height:1.55"></div>
+    <div id="wa-demo-banner" style="display:none;background:#fff7e0;border-bottom:1px solid #f0d98a;padding:6px 16px;font-size:11.5px;color:#7a5800;text-align:center">Ejemplo — se llena solo cuando el bot esté activo</div>
+    <div id="wa-chat" style="height:320px;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#f7f9f8"></div>
+    <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid var(--gris-borde);background:#fff">
+      <span id="wa-estado" style="font-size:12.5px;font-weight:600">🤖 El bot está atendiendo</span>
+      <div style="margin-left:auto;display:inline-flex;border:1.5px solid var(--gris-borde);border-radius:9px;overflow:hidden">
+        <button id="wa-btn-bot" onclick="waSetModo(true)"  style="border:none;background:var(--marca);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;cursor:pointer;font-family:inherit">Bot</button>
+        <button id="wa-btn-yo"  onclick="waSetModo(false)" style="border:none;background:#fff;color:var(--muted);font-size:12px;font-weight:700;padding:6px 12px;cursor:pointer;font-family:inherit">La atiendo yo</button>
+      </div>
+    </div>
+    <div id="wa-reply" style="padding:11px 16px;border-top:1px solid var(--gris-borde);background:#fff"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-cliente">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0">
+      <h2 style="margin:0">Cliente potencial</h2>
+    </div>
+    <input type="hidden" id="cli-id">
+    <input type="hidden" id="cli-fuente">
+    <label>Nombre completo</label><input type="text" id="cli-nombre" placeholder="Juan García">
+    <label>Teléfono / WhatsApp</label><input type="text" id="cli-tel" placeholder="+54 ...">
+    <label>Correo electrónico</label><input type="text" id="cli-email" placeholder="tucorreo@ejemplo.com">
+    <label>Provincia</label><input type="text" id="cli-provincia" placeholder="Buenos Aires">
+    <label>Dirección exacta</label><input type="text" id="cli-direccion" placeholder="Calle, número, localidad">
+    <label>Tipo de consulta</label>
+    <select id="cli-tipo"></select>
+    <label>Estado</label>
+    <select id="cli-estado">
+      <option value="consulta">Consulta inicial</option><option value="calificado">Calificado ⭐</option><option value="cotizando">En cotización</option>
+      <option value="enviado">Presupuesto enviado</option><option value="cerrado">Cerrado ✅</option>
+      <option value="perdido">Perdido ❌</option>
+    </select>
+    <label>Mensaje / Detalle</label><textarea id="cli-notas" placeholder="Lo que contó el cliente."></textarea>
+    <label>🤖 Resumen del bot</label><textarea id="cli-resumen" placeholder="Se completa solo con lo que junta el bot (lo podés editar)."></textarea>
+    <div id="cli-cotiz"></div>
+    <div class="modal-actions">
+      <button class="btn btn-delete" id="cli-btn-delete" style="display:none;margin-right:auto" onclick="deleteCliente()">Eliminar</button>
+      <button class="btn btn-secondary" onclick="closeModal('modal-cliente')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveCliente()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ GUARDAR CÁLCULO DE COMEX EN UN CLIENTE ══ -->
+<div class="modal-overlay" id="modal-comex-guardar">
+  <div class="modal">
+    <h2>🧮 Guardar cálculo en un cliente</h2>
+    <div id="cg-resumen" style="font-size:12.5px;background:var(--marca-light);border-radius:8px;padding:9px 11px;margin-bottom:10px;line-height:1.45"></div>
+    <input id="cg-buscar" type="text" placeholder="🔎 Buscar por nombre o teléfono…" oninput="cgRender()" autocomplete="off">
+    <div id="cg-lista" style="max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+    <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal('modal-comex-guardar')">Cancelar</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL VER FOTO ══ -->
+<div class="modal-overlay" id="modal-foto">
+  <div class="modal" style="padding:8px;background:#000;border-radius:12px">
+    <img id="foto-img" src="" style="width:100%;border-radius:8px;max-height:80vh;object-fit:contain">
+    <button class="btn btn-secondary" style="width:100%;margin-top:8px" onclick="closeModal('modal-foto')">Cerrar</button>
+  </div>
+</div>
+
+<!-- ══ MODAL CONFIRMAR SALIR ══ -->
+<div class="logout-overlay" id="modal-logout">
+  <div class="logout-card">
+    <span class="logout-icon">🔒</span>
+    <div class="logout-title">¿Salir de la app?</div>
+    <div class="logout-sub">Se cerrará la sesión y tendrás que ingresar la contraseña de nuevo.</div>
+    <div class="logout-btns">
+      <button class="logout-no" onclick="document.getElementById('modal-logout').classList.remove('open')">No</button>
+      <button class="logout-si" onclick="confirmarLogout()">Sí, salir</button>
+    </div>
+  </div>
+</div>
+<!-- ══ MODAL VOZ CLIENTE ══ -->
+<div class="modal-overlay" id="modal-voz-cli" style="display:none">
+  <div class="modal" style="max-width:460px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <h2 style="margin:0">🎤 Nuevo cliente por voz</h2>
+      <button onclick="clearVozCli();document.getElementById('modal-voz-cli').style.display='none'"
+        style="background:none;border:none;font-size:22px;cursor:pointer;color:#999;padding:0 0 0 12px">×</button>
+    </div>
+    <p style="color:#666;font-size:12px;margin-bottom:16px">Ej: <em>"Juan García, quiere hacer su primera importación, está en cotización"</em></p>
+    <div style="text-align:center;margin-bottom:12px">
+      <button id="voz-cli-btn" onclick="toggleVozCli()"
+        style="width:64px;height:64px;border-radius:50%;background:var(--marca);border:none;cursor:pointer;font-size:28px;display:inline-flex;align-items:center;justify-content:center;transition:all .2s">🎤</button>
+    </div>
+    <div id="voz-cli-status" style="text-align:center;font-size:12px;color:#666;min-height:18px;margin-bottom:8px"></div>
+    <div id="voz-cli-transcript" style="display:none;background:#f5f5f5;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;font-style:italic;color:#333">
+      <span style="font-size:10px;color:#999;display:block;margin-bottom:2px">LO QUE DICTASTE</span>
+      <span id="voz-cli-transcript-text"></span>
+    </div>
+    <div id="voz-cli-preview" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div style="grid-column:1/-1">
+          <label style="font-size:11px;color:#666;display:block;margin-bottom:3px">NOMBRE / EMPRESA</label>
+          <input type="text" id="vc-nombre" style="width:100%;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box">
+        </div>
+        <div style="grid-column:1/-1">
+          <label style="font-size:11px;color:#666;display:block;margin-bottom:3px">TELÉFONO / EMAIL</label>
+          <input type="text" id="vc-contacto" style="width:100%;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box">
+        </div>
+        <div>
+          <label style="font-size:11px;color:#666;display:block;margin-bottom:3px">Tipo de consulta</label>
+          <select id="vc-tipo" style="width:100%;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box"></select>
+        </div>
+        <div>
+          <label style="font-size:11px;color:#666;display:block;margin-bottom:3px">ESTADO</label>
+          <select id="vc-estado" style="width:100%;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box">
+            <option value="consulta">Consulta inicial</option>
+            <option value="cotizando">En cotización</option>
+            <option value="enviado">Presupuesto enviado</option>
+            <option value="cerrado">Cerrado ✅</option>
+            <option value="perdido">Perdido ❌</option>
+          </select>
+        </div>
+        <div style="grid-column:1/-1">
+          <label style="font-size:11px;color:#666;display:block;margin-bottom:3px">NOTAS</label>
+          <textarea id="vc-notas" rows="2" style="width:100%;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;box-sizing:border-box;resize:none"></textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:space-between">
+        <button onclick="clearVozCli();document.getElementById('modal-voz-cli').style.display='none'"
+          style="background:none;border:1px solid #ddd;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:13px">Cancelar</button>
+        <button onclick="saveVozCli()"
+          style="background:var(--marca);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer">✓ Guardar cliente</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px">
+      <button id="voz-cli-clear" onclick="clearVozCli()" style="display:none;font-size:11px;background:none;border:none;color:#999;cursor:pointer;text-decoration:underline">Limpiar y dictar de nuevo</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// CONFIGURACIÓN DE LA MARCA — lo único que cambia de un negocio a otro
+// ═══════════════════════════════════════════════════════════════════════════
+const SUPA_URL  = 'https://venvzyzbuduzbyqlrtcm.supabase.co';
+const SUPA_KEY  = 'sb_publishable_j-I3Ckl63BOTjUP9JmYyNA_-VYscbRU';   // clave PUBLICABLE (nunca la secret)
+const EMPRESA   = 'Enlace Import';
+const ASISTENTE = 'el asistente virtual';
+// Tipos de consulta. "palabras": raíces sin tildes y en minúscula que llevan a ese tipo.
+// El orden importa: gana el primero que coincide. "grupo" agrupa dentro de "Enviado".
+const TIPOS = [
+  {
+    "valor": "Carga propia",
+    "palabras": [
+      "carga propia",
+      "tiene proveedor",
+      "tengo proveedor",
+      "traer mi carga",
+      "traer su carga"
+    ],
+    "grupo": 0
+  },
+  {
+    "valor": "Búsqueda de producto",
+    "palabras": [
+      "busqueda",
+      "buscar un producto",
+      "busca un producto",
+      "importar un producto"
+    ],
+    "grupo": 1
+  },
+  {
+    "valor": "Primera importación",
+    "palabras": [
+      "primera import",
+      "primera vez",
+      "nunca import"
+    ],
+    "grupo": 2
+  }
+];
+const TIPO_INDEFINIDO = 'No sé todavía';
+const DIAS_A_PERDIDO = 3;   // días sin respuesta en seguimiento antes de pasar a Perdido
+
+function escHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+// Solo se abren enlaces http(s): un adjunto con "javascript:" no se puede ejecutar.
+function urlSegura(u){ u=String(u||''); return /^https?:\/\//i.test(u) ? escHtml(u) : '#'; }
+function sinTildes(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+
+const { createClient } = supabase;
+const db = createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: false } });
+
+// ── AUTH ───────────────────────────────────────────────────────────────────
+function togglePwVisibility() {
+  const input = document.getElementById('login-input');
+  const icon  = document.getElementById('eye-icon');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>';
+  } else {
+    input.type = 'password';
+    icon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+  }
+}
+
+// ── PERMISOS POR MAIL (tabla enl_permisos) ────────────────────────────────
+// Sin fila o con activo=false → no entra. config_bot → ve "🤖 Config bot". adjuntos → ve 📎.
+// Esto solo acomoda la pantalla: lo que protege los datos son las políticas RLS de la base.
+var _perm = null, _permUser = null, _permChecking = false;
+function puedeVerAdjuntos(){ return !!(_perm && _perm.adjuntos); }
+function aplicarPermisosUI(){
+  document.getElementById('btn-bot-config').style.display = (_perm && _perm.config_bot) ? '' : 'none';
+}
+async function chequearPermisos(session){
+  var mail = (session && session.user && session.user.email || '').toLowerCase();
+  if (_permUser === mail) return true;
+  var r = await db.from('enl_permisos').select('activo,config_bot,adjuntos').maybeSingle();
+  if (r.error) { console.warn('permisos:', r.error); return 'error'; }
+  if (!r.data || !r.data.activo) return false;
+  _perm = r.data; _permUser = mail;
+  return true;
+}
+async function showApp(session){
+  if (_permChecking) return;
+  _permChecking = true;
+  var ok; try { ok = await chequearPermisos(session); } catch(e){ ok = 'error'; }
+  _permChecking = false;
+  if (ok !== true){
+    _permUser = null; _perm = null;
+    _permMsg = ok === 'error' ? 'No se pudieron verificar los permisos. Probá de nuevo.' : 'Este usuario no tiene acceso al CRM de ' + EMPRESA + '.';
+    await db.auth.signOut();
+    return;
+  }
+  var yaEstaba = document.getElementById('app').classList.contains('visible');
+  aplicarPermisosUI();
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app').classList.add('visible');
+  if (!yaEstaba) init();   // la renovación del token no vuelve a bajar toda la lista
+}
+var _permMsg = '';
+
+function showLogin() {
+  document.getElementById('app').classList.remove('visible');
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('login-input').value = '';
+  document.getElementById('login-error').textContent = _permMsg || '';
+  _permMsg = '';
+  _permUser = null; _perm = null;
+  clientes = []; adjuntos = [];   // al salir no queda nada de clientes en memoria
+}
+
+// Escuchar cambios de sesión (login / logout / refresh)
+db.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    setTimeout(function(){ showApp(session); }, 0);   // fuera del callback: adentro, una consulta a la base puede trabarse
+  } else {
+    showLogin();
+  }
+});
+
+async function checkLogin() {
+  const emailInput = document.getElementById('login-email');
+  const pwInput    = document.getElementById('login-input');
+  const email    = emailInput ? emailInput.value.trim() : '';
+  const password = pwInput.value;
+
+  if (!password) { 
+    pwInput.classList.add('error');
+    document.getElementById('login-error').textContent = 'Ingresá la contraseña.';
+    setTimeout(() => pwInput.classList.remove('error'), 500);
+    return;
+  }
+
+  document.getElementById('login-btn').textContent = 'Ingresando...';
+  document.getElementById('login-btn').disabled = true;
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+
+  document.getElementById('login-btn').textContent = 'Ingresar →';
+  document.getElementById('login-btn').disabled = false;
+
+  if (error) {
+    pwInput.classList.add('error');
+    document.getElementById('login-error').textContent = 'Credenciales incorrectas. Intentá de nuevo.';
+    pwInput.value = '';
+    setTimeout(() => { pwInput.classList.remove('error'); pwInput.focus(); }, 500);
+  }
+  // Si ok, onAuthStateChange llama showApp() automáticamente
+}
+
+function logout() {
+  document.getElementById('modal-logout').classList.add('open');
+}
+
+async function confirmarLogout() {
+  document.getElementById('modal-logout').classList.remove('open');
+  await db.auth.signOut();
+  // onAuthStateChange llama showLogin() automáticamente
+}
+
+let clientes = [], adjuntos = [];
+
+// ── UI ──
+function toast(msg, ms=2200) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), ms);
+}
+function setSyncState(state) {
+  const dot = document.getElementById('sync-dot'), lbl = document.getElementById('sync-label');
+  dot.className = 'sync-dot' + (state==='ok'?'':state==='error'?' offline':' loading');
+  lbl.textContent = state==='ok'?'Sincronizado':state==='error'?'Sin conexión':'Sincronizando...';
+}
+function closeModal(id) {
+  const o = document.getElementById(id);
+  o.classList.remove('open'); o.style.display='none';
+  if(id==='wa-modal' && typeof waCleanup==='function') waCleanup();
+}
+function openOverlay(id) {
+  const o = document.getElementById(id);
+  o.style.display='flex'; o.classList.add('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) closeModal(o.id); });
+});
+
+
+async function loadAdjuntos(){
+  const {data} = await db.from('enl_adjuntos').select('*').order('orden',{nullsFirst:true}).order('created_at');
+  adjuntos = data||[];
+  if (clientes.length) renderClientes();
+}
+// ── ADJUNTOS ───────────────────────────────────────────────────────────────
+function _adjDe(id){ return adjuntos.filter(function(a){ return String(a.cliente_id)===String(id); }); }
+function _adjNoDe(id){ return adjuntos.filter(function(a){ return String(a.cliente_id)!==String(id); }); }
+function _adjCountCliente(id){
+  return adjuntos.filter(function(a){ return a.cliente_id != null && String(a.cliente_id) === String(id); }).length;
+}
+// Chips verdes (estilo tareas) con las fotos/archivos del lead, clickeables.
+function _adjClienteChips(id){
+  if (!puedeVerAdjuntos()) return '';
+  var arr = adjuntos.filter(function(a){ return a.cliente_id != null && String(a.cliente_id) === String(id); });
+  if(!arr.length) return '';
+  var nFoto = 0;
+  var estilo = 'display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--marca);text-decoration:none;background:var(--marca-light);border:1px solid var(--marca-badge);border-radius:20px;padding:2px 9px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis';
+  var chips = arr.map(function(a){
+    if(a.tipo === 'foto'){
+      nFoto++;
+      return '<span onclick="event.stopPropagation();verFoto(\''+urlSegura(a.url)+'\')" style="cursor:pointer;'+estilo+'">📷 Foto '+nFoto+'</span>';
+    }
+    return '<a href="'+urlSegura(a.url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="'+estilo+'">'+(a.tipo==='doc'?'📄 ':'🔗 ')+escHtml(a.titulo||'Link')+'</a>';
+  }).join('');
+  return '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">'+chips+'</div>';
+}
+function openAdjuntosCliente(clienteId){
+  if (!puedeVerAdjuntos()) return;
+  var c = clientes.find(function(x){ return String(x.id) === String(clienteId); });
+  document.getElementById('adj-cli-id').value = clienteId;
+  document.getElementById('adj-title').textContent = '📎 ' + (c && c.nombre ? c.nombre : 'Cliente');
+  document.getElementById('adj-titulo').value = '';
+  document.getElementById('adj-url').value = '';
+  var ef = document.getElementById('adj-edit-id'); if (ef) ef.value = '';
+  var ba = document.getElementById('adj-btn-agregar'); if (ba) ba.textContent = '＋ Agregar';
+  renderAdjLista(clienteId);
+  openOverlay('modal-adjuntos');
+}
+function toggleAdjTipo() {
+  const tipo = document.getElementById('adj-tipo').value;
+  const uploadBlock = document.getElementById('adj-upload-block');
+  const urlBlock    = document.getElementById('adj-url-block');
+  if (tipo === 'foto') {
+    uploadBlock.style.display = 'block';
+    urlBlock.style.display    = 'none';
+    document.getElementById('adj-file').onchange = function() {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('adj-preview-img').src = e.target.result;
+        document.getElementById('adj-upload-preview').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    };
+  } else {
+    uploadBlock.style.display = 'none';
+    urlBlock.style.display    = 'block';
+    document.getElementById('adj-upload-preview').style.display = 'none';
+    document.getElementById('adj-url-label').textContent =
+      tipo === 'foto_url' ? 'URL de la imagen (pegar link directo)' : 'URL / Link';
+  }
+}
+
+function renderAdjLista(cliId) {
+  const lista=document.getElementById('adj-lista');
+  const susAdj=_adjDe(cliId);
+  if(!susAdj.length){lista.innerHTML='<div style="text-align:center;color:var(--muted);font-size:13px;padding:12px">Sin archivos todavía</div>';return;}
+  const fotos=susAdj.filter(a=>a.tipo==='foto');
+  const otros=susAdj.filter(a=>a.tipo!=='foto');
+  lista.innerHTML=
+    (fotos.length?`<div style="margin-bottom:10px"><div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px">FOTOS / IMÁGENES</div>
+      <div class="photo-grid">${fotos.map(f=>`<div style="position:relative"><img class="photo-thumb" src="${urlSegura(f.url)}" alt="${escHtml(f.titulo||'')}" onclick="verFoto('${urlSegura(f.url)}')">
+        <button onclick="deleteAdj(${f.id})" style="position:absolute;top:2px;right:2px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:11px;padding:1px 5px">✕</button></div>`).join('')}</div></div>`:'') +
+    (otros.length?`<div class="attach-list" id="adj-drag-list">${otros.map((a,i)=>`
+      <div class="adj-drag-item" draggable="true" data-aidx="${i}" data-aid="${a.id}"
+        ondragstart="adjDragStart(event,${i})"
+        ondragover="event.preventDefault();this.style.background='var(--marca-light)'"
+        ondragleave="this.style.background=''"
+        ondragend="document.querySelectorAll('#adj-drag-list [data-aidx]').forEach(el=>{el.style.background='';el.style.opacity='1';})"
+        ondrop="adjDragDrop(event,${i})"
+        style="display:flex;align-items:center;gap:4px">
+        <span class="adj-handle" style="cursor:grab;color:#bbb;font-size:20px;flex-shrink:0;user-select:none;touch-action:none;padding:8px 10px 8px 4px;line-height:1">⠿</span>
+        <a class="attach-item" href="${urlSegura(a.url)}" target="_blank" rel="noopener" style="flex:1">
+          <span class="attach-icon">${a.tipo==='doc'?'📄':'🔗'}</span>
+          <span class="attach-label">${escHtml(a.titulo||a.url)}</span>
+        </a>
+        <button onclick="editAdj(${a.id})" title="Editar" style="background:none;border:none;color:#ca8a04;cursor:pointer;font-size:15px;padding:2px 6px;flex-shrink:0">✎</button>
+        <button onclick="deleteAdj(${a.id})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:2px 4px;flex-shrink:0">✕</button>
+      </div>`).join('')}</div>`:'');
+  // Touch drag para móvil
+  document.querySelectorAll('#adj-drag-list .adj-drag-item').forEach(function(row) {
+    var handle = row.querySelector('.adj-handle');
+    if (handle) addTouchDrag(handle, row, 'adj', null, null);
+  });
+}
+
+async function saveAdjunto() {
+  const cliId = document.getElementById('adj-cli-id').value;
+  const tipo   = document.getElementById('adj-tipo').value;
+  const titulo = document.getElementById('adj-titulo').value.trim();
+  const editField = document.getElementById('adj-edit-id');
+  const editId = editField ? editField.value : '';
+  let url = '';
+
+  if (tipo === 'foto') {
+    const fileInput = document.getElementById('adj-file');
+    const file = fileInput.files[0];
+    if (!file) { toast('Seleccioná una foto'); return; }
+    const ext  = file.name.split('.').pop();
+    const path = `cliente_${cliId}/${Date.now()}.${ext}`;
+    document.getElementById('adj-upload-progress').style.display = 'block';
+    document.getElementById('adj-btn-agregar').disabled = true;
+    const { data: upData, error: upErr } = await db.storage
+      .from('enl-archivos')
+      .upload(path, file, { upsert: false, contentType: file.type });
+    document.getElementById('adj-upload-progress').style.display = 'none';
+    document.getElementById('adj-btn-agregar').disabled = false;
+    if (upErr) { toast('Error al subir: ' + upErr.message); return; }
+    const { data: pubData } = db.storage.from('enl-archivos').getPublicUrl(path);
+    url = pubData.publicUrl;
+  } else {
+    url = document.getElementById('adj-url').value.trim();
+    if (!url) { toast('Ingresá una URL'); return; }
+  }
+
+  const tipoGuardado = tipo === 'foto_url' ? 'foto' : tipo;
+  let error;
+  if (editId) {
+    ({error} = await db.from('enl_adjuntos').update({titulo:titulo||url, url, tipo:tipoGuardado}).eq('id', parseInt(editId)));
+    if (!error) toast('Archivo actualizado ✓');
+  } else {
+    const ordenNuevo = _adjDe(cliId).filter(a=>a.tipo!=='foto').length;
+    const _owner = { cliente_id: parseInt(cliId) };
+    ({error} = await db.from('enl_adjuntos').insert(Object.assign(_owner, { tipo: tipoGuardado, titulo, url, orden: ordenNuevo })));
+    if (!error) toast('Guardado ✓');
+  }
+
+  if (!error) {
+    document.getElementById('adj-titulo').value = '';
+    document.getElementById('adj-url').value    = '';
+    document.getElementById('adj-file').value   = '';
+    document.getElementById('adj-upload-preview').style.display = 'none';
+    document.getElementById('adj-btn-agregar').textContent = '＋ Agregar';
+    if (editField) editField.value = '';
+    await loadAdjuntos(); renderAdjLista(cliId); renderClientes();
+  } else toast('Error al guardar');
+}
+
+async function deleteAdj(id) {
+  const cliId=document.getElementById('adj-cli-id').value;
+  await db.from('enl_adjuntos').delete().eq('id',id);
+  await loadAdjuntos(); renderAdjLista(cliId); renderClientes(); toast('Eliminado');
+}
+
+function editAdj(id) {
+  const a = adjuntos.find(x=>x.id===id);
+  if (!a) return;
+  document.getElementById('adj-titulo').value = a.titulo||'';
+  document.getElementById('adj-url').value = a.url||'';
+  document.getElementById('adj-tipo').value = a.tipo==='doc'?'doc':'link';
+  toggleAdjTipo();
+  let ef = document.getElementById('adj-edit-id');
+  if (!ef) { ef=document.createElement('input'); ef.type='hidden'; ef.id='adj-edit-id'; document.getElementById('adj-lista').before(ef); }
+  ef.value = id;
+  document.getElementById('adj-btn-agregar').textContent = '✓ Guardar cambios';
+  document.getElementById('adj-titulo').focus();
+  document.getElementById('adj-titulo').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+let adjDragIdx=null, adjDragCliId=null;
+function adjDragStart(e,idx){
+  adjDragIdx=idx; adjDragCliId=document.getElementById('adj-cli-id').value;
+  e.currentTarget.style.opacity='0.4'; e.dataTransfer.effectAllowed='move';
+}
+async function adjDragDrop(e,targetIdx){
+  e.preventDefault(); e.currentTarget.style.background='';
+  if(adjDragIdx===null||adjDragIdx===targetIdx){adjDragIdx=null;return;}
+  const cliId=adjDragCliId;
+  await doAdjReorder(adjDragIdx, targetIdx, cliId);
+  adjDragIdx=null;
+}
+async function doAdjReorder(srcIdx, tgtIdx, cliId) {
+  cliId = cliId || document.getElementById('adj-cli-id').value;
+  const fotos=_adjDe(cliId).filter(a=>a.tipo==='foto');
+  const rest=_adjNoDe(cliId);
+  const list=_adjDe(cliId).filter(a=>a.tipo!=='foto');
+  const moved=list.splice(srcIdx,1)[0]; list.splice(tgtIdx,0,moved);
+  adjuntos=[...rest,...fotos,...list];
+  renderAdjLista(cliId);
+  renderClientes();
+  setSyncState('loading');
+  await Promise.all(list.map((a,i)=>db.from('enl_adjuntos').update({orden:i}).eq('id',a.id)));
+  setSyncState('ok');
+  toast('Orden guardado ✓');
+}
+function verFoto(url){ document.getElementById('foto-img').src=url; openOverlay('modal-foto'); }
+
+let touchDragState = null;
+let touchClone = null;
+let touchScrollInterval = null;
+
+function addTouchDrag(handle, card, type, id, col) {
+  handle.addEventListener('touchstart', e => {
+    e.stopPropagation();
+    const touch = e.touches[0];
+    touchDragState = { type, id, col, card, startX: touch.clientX, startY: touch.clientY, moved: false };
+
+    // Delay to distinguish tap from drag
+    touchDragState.timer = setTimeout(() => {
+      if (!touchDragState) return;
+      touchDragState.active = true;
+      card.classList.add('dragging');
+
+      // Create floating clone con offset correcto al dedo
+      const rect = card.getBoundingClientRect();
+      touchClone = card.cloneNode(true);
+      touchClone.style.cssText = `position:fixed;left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;opacity:.85;pointer-events:none;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.2);border-radius:8px;transform:scale(1.02);transition:none;`;
+      touchDragState.offsetX = touch.clientX - rect.left;
+      touchDragState.offsetY = touch.clientY - rect.top;
+      document.body.appendChild(touchClone);
+    }, 200);
+  }, { passive: true });
+
+  handle.addEventListener('touchcancel', e => {
+    clearTimeout(touchDragState?.timer);
+    if (touchClone) { touchClone.remove(); touchClone = null; }
+    if (touchDragState?.card) touchDragState.card.classList.remove('dragging');
+    document.querySelectorAll('.task-card,.prov-card').forEach(c => c.classList.remove('drag-over'));
+    touchDragState = null;
+  }, { passive: true });
+
+  handle.addEventListener('touchmove', e => {
+    if (!touchDragState || !touchDragState.active) return;
+    e.preventDefault();
+    const touch = e.touches[0];
+    // Mover clone siguiendo el dedo con offset guardado
+    if (touchClone) {
+      touchClone.style.left = (touch.clientX - (touchDragState.offsetX || 20)) + 'px';
+      touchClone.style.top  = (touch.clientY - (touchDragState.offsetY || 20)) + 'px';
+    }
+
+    // Auto-scroll when near edges
+    const scrollEl = document.scrollingElement || document.documentElement;
+    const threshold = 80;
+    if (touch.clientY < threshold) {
+      scrollEl.scrollTop -= 8;
+    } else if (touch.clientY > window.innerHeight - threshold) {
+      scrollEl.scrollTop += 8;
+    }
+
+    // Find card under finger
+    if (touchClone) touchClone.style.display = 'none';
+    const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+    if (touchClone) touchClone.style.display = '';
+
+    // Highlight target
+    document.querySelectorAll('.task-card,.prov-card,.precio-drag-row').forEach(c => c.classList.remove('drag-over'));
+    document.querySelectorAll('.doc-card,.cliente-card,.adj-drag-item').forEach(c => { c.style.background=''; });
+    const targetCard = elUnder ? elUnder.closest('.adj-drag-item') : null;
+    if (targetCard && targetCard !== touchDragState.card) {
+      if (targetCard.classList.contains('doc-card') || targetCard.classList.contains('cliente-card') || targetCard.classList.contains('adj-drag-item')) {
+        targetCard.style.background = 'var(--marca-light)';
+      } else {
+        targetCard.classList.add('drag-over');
+      }
+    }
+  }, { passive: false });
+
+  handle.addEventListener('touchend', async e => {
+    clearTimeout(touchDragState?.timer);
+    if (!touchDragState?.active) { touchDragState = null; return; }
+
+    const touch = e.changedTouches[0];
+    if (touchClone) { touchClone.remove(); touchClone = null; }
+    touchDragState.card.classList.remove('dragging');
+    document.querySelectorAll('.task-card,.prov-card,.precio-drag-row').forEach(c => c.classList.remove('drag-over'));
+    document.querySelectorAll('.doc-card,.cliente-card,.adj-drag-item').forEach(c => { c.style.background=''; });
+
+    // Find drop target
+    if (touchClone) touchClone.style.display = 'none';
+    const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+    const targetCard = elUnder ? elUnder.closest('.adj-drag-item') : null;
+
+    if (targetCard && targetCard !== touchDragState.card) {
+      if (touchDragState.type === 'adj') {
+        if (targetCard.classList.contains('adj-drag-item')) {
+          const srcIdx = parseInt(touchDragState.card.dataset.aidx);
+          const tgtIdx = parseInt(targetCard.dataset.aidx);
+          if (!isNaN(tgtIdx) && tgtIdx !== srcIdx) {
+            await doAdjReorder(srcIdx, tgtIdx, null);
+          }
+        }
+      }
+    }
+    touchDragState = null;
+  }, { passive: true });
+}
+
+
+// ── TIPOS ──
+// Lleva cualquier texto (lo que anotó el bot, la web o una persona) a uno de los TIPOS de arriba.
+function normalizarTipoCliente(tipo, notas=''){
+  const raw=(tipo||'').trim();
+  if (raw==='Proveedor' || raw===TIPO_INDEFINIDO || TIPOS.some(t=>t.valor===raw)) return raw;
+  const busca=function(s){ const n=sinTildes(s); const t=TIPOS.find(t=>(t.palabras||[]).some(p=>n.includes(p))); return t?t.valor:''; };
+  return busca(raw) || busca(notas) || raw;
+}
+function llenarSelectTipos(){
+  ['cli-tipo','vc-tipo'].forEach(function(id){
+    document.getElementById(id).innerHTML='<option value="">Seleccionar…</option>'+
+      TIPOS.map(t=>'<option value="'+escHtml(t.valor)+'">'+escHtml(t.valor)+'</option>').join('')+
+      '<option value="'+TIPO_INDEFINIDO+'">'+TIPO_INDEFINIDO+'</option>'+
+      (id==='cli-tipo'?'<option value="Proveedor">Proveedor 🧰 (no es cliente)</option>':'');
+  });
+}
+
+function setSelectValuePreservingOption(selectEl, value, notas = '') {
+  const normalized = normalizarTipoCliente(value, notas);
+
+  if (!normalized) {
+    selectEl.value = '';
+    return;
+  }
+
+  let option = Array.from(selectEl.options).find(opt =>
+    opt.value === normalized || opt.textContent.trim() === normalized
+  );
+
+  if (!option) {
+    option = document.createElement('option');
+    option.value = normalized;
+    option.textContent = normalized;
+    selectEl.appendChild(option);
+  }
+
+  selectEl.value = option.value;
+}
+
+function tipoClienteDisplay(c) {
+  return normalizarTipoCliente(c.tipo, c.notas) || 'Sin especificar';
+}
+function leadFuenteTag(c) {
+  var f = c.fuente || c._fuente || '';
+  if (!f) {
+    var notas = (c.notas || '').toLowerCase();
+    if (notas.includes('lead desde bot') || notas.includes('bot web') || notas.includes('bot whatsapp') || notas.includes('bot instagram') || notas.includes('comentario instagram') || notas.includes('vino de instagram') || notas.includes('vino de whatsapp') || notas.includes('iniciaste vos por whatsapp')) f='bot';
+    else if (notas.includes('lead desde whatsapp') || notas.includes('botón whatsapp') || notas.includes('boton whatsapp')) f='whatsapp';
+    else if (notas.includes('lead desde mail') || notas.includes('página web') || notas.includes('pagina web') || notas.includes('consulta recibida desde')) f='mail';
+  }
+  // Canales del lead (puede tener varios a la vez si se consolidó por número: Mail/IG + WhatsApp).
+  var _sid = String(c.session_id||''); var _nt = (c.notas||'').toLowerCase(); var _cont = String(c.contacto||'');
+  var hasIG   = _sid.indexOf('ig:')===0 || _nt.includes('bot instagram') || _nt.includes('vino de instagram') || _cont.indexOf('@')===0;
+  var hasWeb  = f==='web' || _sid.indexOf('web:')===0 || _nt.includes('lead desde la web');
+  var hasMail = !hasWeb && (f==='mail' || _nt.includes('lead desde mail') || _nt.includes('vino de mail') || _nt.includes('página web') || _nt.includes('pagina web') || _nt.includes('consulta recibida desde'));
+  var hasWA   = _sid.indexOf('wa:')===0 || _nt.includes('bot whatsapp') || _nt.includes('por whatsapp') || _nt.includes('vino de whatsapp');
+  if (f==='whatsapp' && !hasMail && !hasIG && !hasWeb) return '<span style="font-size:10px;background:#25d36620;color:#128c7e;padding:2px 8px;border-radius:8px;font-weight:600;white-space:nowrap">Lead WhatsApp</span>';
+  if (!hasIG && !hasWA && !hasMail && !hasWeb && f!=='bot') return '';
+  if (!hasIG && !hasWA && !hasMail && !hasWeb) hasWA = true; // bot sin canal detectado → WhatsApp
+  var svgIG = '<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px"><rect x="2" y="2" width="20" height="20" rx="6" fill="#E1306C"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff"/></svg>';
+  var svgWA = '<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.5 7c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3-.3-.2-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.6.9-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.8-2C9 7.1 8.8 7 8.6 7h-.1z"/></svg>';
+  var _pill = function(bg,col,txt){ return '<span style="font-size:10px;background:'+bg+';color:'+col+';padding:2px 8px;border-radius:8px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;margin:0 0 3px 3px">'+txt+'</span>'; };
+  var _out = '';
+  if (hasMail) _out += _pill('#e8f0fe','#1a73e8','Lead Mail ✉️');
+  if (hasWeb)  _out += _pill('#e8f5e9','#2e7d32','Lead Web 🌐');
+  var esComent = _nt.includes('· comentario') || _nt.includes('comentario instagram');
+  if (hasIG)   _out += _pill('#fce4f1','#c13584','Lead ' + (esComent?'Comentario':'Bot') + ' ' + svgIG);
+  if (hasWA)   _out += _pill('#25d36620','#128c7e','Lead Bot ' + svgWA);
+  return _out;
+}
+
+// Extrae de leads viejos "amontonados" (web/mail) los datos a sus campos correctos (solo en memoria)
+function _normalizarLead(c){
+  var notas = c.notas || '';
+  var nl = notas.toLowerCase();
+  // fuente
+  if(!c._fuente){
+    if(nl.includes('lead desde bot')||nl.includes('bot whatsapp')) c._fuente='bot';
+    else if(nl.includes('lead desde whatsapp')) c._fuente='whatsapp';
+    else if(nl.includes('lead desde la web')) c._fuente='web';
+    else if(nl.includes('lead desde mail')||nl.includes('pagina web')||nl.includes('página web')) c._fuente='mail';
+  }
+  // email (del contacto o del texto)
+  if(!c.email){
+    var em = (c.contacto||'').match(/[\w.+-]+@[\w-]+\.[\w.-]+/) || notas.match(/[\w.+-]+@[\w-]+\.[\w.-]+/);
+    if(em) c.email = em[0];
+  }
+  // teléfono limpio (saca "Tel:" y lo que siga de "|"), de telefono o contacto
+  var telRaw = String(c.telefono || c.contacto || '');
+  var tm = telRaw.match(/([+\d][\d\s().\-]{4,})/);
+  if(tm) c.telefono = tm[1].trim();
+  // provincia (del texto: "Provincia: Santa Fe")
+  if(!c.provincia){
+    var pm = notas.match(/provincia[:\s]*([^.\n·|]+)/i);
+    if(pm) c.provincia = pm[1].trim();
+  }
+  // mensaje limpio (del texto: "Mensaje: ...")
+  var mm = notas.match(/mensaje[:\s]*([\s\S]+)$/i);
+  if(mm) c._mensaje = mm[1].trim();
+  else if(c._fuente){
+    // sacar prefijos "Lead desde ...", "Provincia: ...", "Proyecto: ..." y dejar lo útil
+    var clean = notas.replace(/^🤖\s*/,'').replace(/lead desde [^.]*\.?/i,'').replace(/provincia[:\s]*[^.\n·|]+[.\n·|]?/i,'').replace(/proyecto[:\s]*[^.\n·|]+[.\n·|]?/i,'').trim();
+    c._mensaje = clean;
+  }
+  return c;
+}
+
+// ── CLIENTES ───────────────────────────────────────────────────────────────
+async function loadClientes(periodico) {
+  // AHORRO EGRESS #1: NO traemos la columna 'conversacion' (la más pesada) en la lista — solo las columnas
+  // que usan las tarjetas + las resumidas (ult_rol/ult_by/tiene_agente). La conversación completa se
+  // trae recién al abrir el chat (waOpen).
+  // AHORRO EGRESS #2: en el refresco AUTOMÁTICO (periodico=true) NO recargamos los Cerrados/Perdidos
+  // (peso muerto que casi no cambia); se conservan en memoria y se refrescan solo en una carga completa.
+  const _COLS_LISTA = 'id, nombre, contacto, tipo, estado, notas, created_at, orden, telefono, email, provincia, direccion, resumen, fuente, session_id, bot_activo, avisado, avisado_calif, bot_lock, ultimo_inbound, seguimiento_at, wa_negocio, fijado, seguimiento_manual, pide_asesor, enviado_at, ppto_seguido_at, ult_rol, ult_by, tiene_agente, tiene_seguimiento, reunion_at, ult_saliente_at, aviso_seg_at, cotizaciones';
+  var sel = db.from('enl_clientes').select(_COLS_LISTA);
+  if(periodico){
+    sel = sel.or('estado.is.null,estado.eq.consulta,estado.eq.cotizando,estado.eq.enviado'); // solo activos
+  } else {
+    sel = sel.or('estado.is.null,estado.neq.silenciado'); // todo (menos silenciados)
+  }
+  const {data, error} = await sel.order('orden',{nullsFirst:true}).order('created_at',{ascending:false});
+  // Si falla la carga se avisa y se conserva lo que había: una lista vacía parecería "no hay clientes".
+  if (error) { console.error('loadClientes', error); setSyncState('error'); toast('⚠ No se pudieron cargar los clientes'); return; }
+  var frescos = (data||[]).map(_normalizarLead);
+  if(periodico && Array.isArray(clientes)){
+    // Conservar en memoria lo que no vino en este fetch liviano (Cerrados/Perdidos ya cargados).
+    var ids = {}; frescos.forEach(function(c){ ids[String(c.id)] = true; });
+    var conservar = clientes.filter(function(c){ return c && !ids[String(c.id)]; });
+    clientes = frescos.concat(conservar);
+  } else {
+    clientes = frescos;
+  }
+  renderClientes();
+}
+
+// Orden de las etapas: más avanzada arriba (cerrado → enviado → cotizando → consulta → perdido)
+const _ESTADO_PRIORIDAD = { cerrado:0, enviado:1, cotizando:2, consulta:3, perdido:4 };
+let _cliFiltro = 'todos';
+let _cliBusqueda = '';
+// Normaliza texto para buscar sin importar mayúsculas ni acentos
+function _cliBusquedaNorm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function setCliBusqueda(v){
+  _cliBusqueda = v || '';
+  var clr = document.getElementById('cliente-buscar-clear');
+  if (clr) clr.style.display = _cliBusqueda.trim() ? 'block' : 'none';
+  renderCliSugerencias(_cliBusqueda);
+  renderClientes();
+}
+function limpiarCliBusqueda(){
+  _cliBusqueda = '';
+  var inp = document.getElementById('cliente-buscar'); if (inp) inp.value = '';
+  var clr = document.getElementById('cliente-buscar-clear'); if (clr) clr.style.display = 'none';
+  var box = document.getElementById('cliente-buscar-sugerencias'); if (box){ box.style.display='none'; box.innerHTML=''; }
+  renderClientes();
+}
+// Desplegable de sugerencias: muestra hasta 8 clientes que coinciden mientras tipeás.
+function renderCliSugerencias(q){
+  var box = document.getElementById('cliente-buscar-sugerencias'); if(!box) return;
+  var qq = _cliBusquedaNorm((q||'').trim());
+  if(!qq){ box.style.display='none'; box.innerHTML=''; return; }
+  var estLbl = {consulta:'Consulta', cotizando:'En cotización', enviado:'Ppto. enviado', cerrado:'Cerrado', perdido:'Perdido'};
+  var matches = ordenarClientes(clientes).filter(function(c){ return _cliMatchBusqueda(c, qq); }).slice(0, 8);
+  if(!matches.length){ box.style.display='none'; box.innerHTML=''; return; }
+  box.innerHTML = matches.map(function(c){
+    var est = (c.estado||'consulta');
+    var lbl = (est==='consulta' && c.avisado_calif===true) ? 'Calificado' : (estLbl[est] || 'Consulta');
+    var tel = c.telefono || c.contacto || '';
+    var nom = escHtml(c.nombre||'—');
+    // onmousedown (no click): dispara ANTES del blur del input, así no se cierra antes de tiempo.
+    return '<div onmousedown="irACliente(\''+c.id+'\')" style="padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--gris-borde);display:flex;justify-content:space-between;gap:10px;align-items:center">'
+      + '<span style="font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+nom+'</span>'
+      + '<span style="font-size:11px;color:var(--muted);white-space:nowrap">'+lbl+(tel?(' · '+escHtml(tel)):'')+'</span></div>';
+  }).join('');
+  box.style.display = 'block';
+}
+// Cierra el desplegable al salir del input (con delay para que el clic en una opción llegue primero).
+function cliSugerenciasBlur(){
+  setTimeout(function(){ var b=document.getElementById('cliente-buscar-sugerencias'); if(b) b.style.display='none'; }, 150);
+}
+// "Ir" a un cliente: filtra a ese nombre, cierra el desplegable y resalta su tarjeta.
+// Solapas: Clientes / Comex (la calculadora se carga recién la primera vez que se abre)
+function irAPagina(p){
+  var com = p==='comex';
+  document.querySelector('#app .main').hidden = com;
+  var pc = document.getElementById('page-comex'); pc.hidden = !com;
+  if(com){ var f = pc.querySelector('iframe'); if(!f.dataset.on){ f.dataset.on = '1'; if(f.dataset.srcdoc) f.srcdoc = f.dataset.srcdoc; else f.src = f.dataset.src; } }
+  ['clientes','comex'].forEach(function(k){ var b=document.getElementById('tab-'+k); b.classList.toggle('on', k===p); b.setAttribute('aria-selected', String(k===p)); });
+  window.scrollTo(0,0);
+}
+function irACliente(id){
+  if(!document.getElementById('page-comex').hidden) irAPagina('clientes');
+  var box = document.getElementById('cliente-buscar-sugerencias'); if(box){ box.style.display='none'; box.innerHTML=''; }
+  var c = (clientes||[]).find(function(x){ return String(x.id)===String(id); });
+  var inp = document.getElementById('cliente-buscar');
+  if(inp && c){ inp.value = c.nombre || ''; inp.blur(); }
+  _cliBusqueda = c ? (c.nombre || '') : _cliBusqueda;
+  var clr = document.getElementById('cliente-buscar-clear'); if(clr) clr.style.display = 'block';
+  renderClientes();
+  setTimeout(function(){
+    var card = document.querySelector('.cliente-card[data-id="'+id+'"]');
+    if(card){
+      card.scrollIntoView({behavior:'smooth', block:'center'});
+      var old = card.style.boxShadow;
+      card.style.transition = 'box-shadow .2s';
+      card.style.boxShadow = '0 0 0 3px var(--marca)';
+      setTimeout(function(){ card.style.boxShadow = old || ''; }, 1600);
+    }
+  }, 80);
+}
+// ¿El cliente matchea el texto buscado? (nombre, teléfono, contacto o email)
+function _cliMatchBusqueda(c, q){
+  if (!q) return true;
+  var hay = _cliBusquedaNorm([c.nombre, c.telefono, c.contacto, c.email].filter(Boolean).join(' '));
+  return hay.indexOf(q) !== -1;
+}
+
+function _cliEsBot(c){
+  var f = c.fuente || c._fuente || '';
+  if (f==='bot') return true;
+  var n = (c.notas||'').toLowerCase();
+  return n.includes('lead desde bot') || n.includes('bot whatsapp') || n.includes('bot instagram');
+}
+
+// Ordena: 1) etapa (más avanzada arriba); 2) dentro de la etapa, los del bot primero; 3) más reciente.
+// ¿El lead tiene información cargada (resumen, sistema, ubicación, contacto)? → va arriba.
+function _cliTieneInfo(c){
+  if (!c) return false;
+  if (c.resumen && String(c.resumen).trim()) return true;
+  if (c.tipo && String(c.tipo).trim() && c.tipo !== 'Sin especificar' && c.tipo !== 'Sin definir') return true;
+  if (c.provincia && String(c.provincia).trim()) return true;
+  if (c.direccion && String(c.direccion).trim()) return true;
+  if (c.email && String(c.email).trim()) return true;
+  return false;
+}
+// PUNTAJE de cuánta información tiene el lead (a más datos, más arriba).
+// Cuenta ubicación/contacto + cada dato juntado en el resumen (viñetas •).
+// Así un lead con solo el sistema elegido puntúa bajo, y uno con consumo, equipos,
+// cargas críticas, ubicación, etc. puntúa alto y sube.
+function _cliInfoScore(c){
+  if (!c) return 0;
+  var s = 0;
+  if (c.tipo && String(c.tipo).trim() && c.tipo !== 'Sin especificar' && c.tipo !== 'Sin definir') s += 1;
+  if (c.provincia && String(c.provincia).trim()) s += 1;
+  if (c.direccion && String(c.direccion).trim()) s += 1;
+  if (c.email && String(c.email).trim()) s += 1;
+  if (c.resumen && String(c.resumen).trim()){
+    var vinetas = (String(c.resumen).match(/•/g) || []).length;
+    s += Math.max(1, vinetas); // cada dato del resumen suma; al menos 1 si hay resumen
+  }
+  return s;
+}
+// ¿Se le envió el mensaje de seguimiento automático? (marca inequívoca: mensaje by:"seguimiento")
+function _cliSeguimientoEnviado(c){
+  var convo = Array.isArray(c && c.conversacion) ? c.conversacion : [];
+  return convo.some(function(m){ return m && m.by === 'seguimiento'; });
+}
+// Estado de "seguimiento" según QUIÉN habló ÚLTIMO (y el cliente todavía no respondió):
+// - último mensaje TUYO (by:'agente') → seguiste vos a mano (ANTES o DESPUÉS del bot) → SEGUIMIENTO MANUAL.
+// - último mensaje = seguimiento automático del bot (by:'seguimiento') → SEGUIMIENTO ENVIADO por el bot.
+// - último mensaje del cliente (role:'user') → pelota en tu cancha → sin badge (lead activo).
+function _cliUltimoMsg(c){
+  var convo = Array.isArray(c && c.conversacion) ? c.conversacion : null;
+  if (convo && convo.length) return convo[convo.length - 1];
+  // En la lista NO cargamos la conversación completa (ahorro de egress): reconstruimos lo mínimo
+  // del último mensaje desde las columnas livianas ult_rol / ult_by.
+  if (c && (c.ult_rol || c.ult_by)) return { role: c.ult_rol || 'assistant', by: c.ult_by || undefined };
+  return null;
+}
+// ¿Lo estás manejando vos a mano? PEGAJOSO: si en ALGÚN momento seguiste/tomaste la conversación a mano
+// (algún mensaje by:'agente'), queda marcado como "seguimiento manual" mientras siga en Consulta,
+// aunque el cliente después responda (ahí además aparece "Respondió").
+function _cliSeguimientoManual(c){
+  if (c && c.seguimiento_manual === true) return true;
+  var convo = Array.isArray(c && c.conversacion) ? c.conversacion : null;
+  if (convo) return convo.some(function(m){ return m && m.by === 'agente'; });
+  return !!(c && c.tiene_agente === true); // lista liviana → usamos la columna resumida
+}
+// ¿El bot mandó su seguimiento automático y nadie respondió? (último mensaje = by:'seguimiento').
+function _cliSeguimientoEnviadoAuto(c){
+  var m = _cliUltimoMsg(c);
+  return !!(m && m.by === 'seguimiento');
+}
+// ¿El bot hizo un seguimiento en ALGÚN momento de la charla? (marcador fijo; usa la columna liviana
+// tiene_seguimiento mantenida por el trigger, con fallback a la conversación si está cargada).
+function _cliTieneSeguimiento(c){
+  if (c && c.tiene_seguimiento === true) return true;
+  var convo = Array.isArray(c && c.conversacion) ? c.conversacion : null;
+  if (convo) return convo.some(function(m){ return m && m.by === 'seguimiento'; });
+  return false;
+}
+// ¿FRÍO? (para ordenar abajo) = seguimiento pendiente SIN respuesta del cliente = el ÚLTIMO mensaje es
+// tuyo (agente) o del seguimiento del bot. Si el cliente respondió (último = user), NO es frío (está activo).
+function _cliSeguimientoFrio(c){
+  var m = _cliUltimoMsg(c);
+  return !!(m && (m.by === 'agente' || m.by === 'seguimiento'));
+}
+// ¿El cliente respondió y te toca a vos? (lo manejás vos = bot apagado, y el último mensaje es del cliente).
+// Estos tienen prioridad: hay que verlos y contestar.
+function _cliRespondioPendiente(c){
+  var m = _cliUltimoMsg(c);
+  return (c && c.bot_activo === false) && !!m && m.role === 'user';
+}
+async function toggleFijar(id){
+  var c = clientes.find(function(x){ return String(x.id) === String(id); });
+  if(!c) return;
+  c.fijado = !c.fijado;
+  renderClientes();
+  try{ await db.from('enl_clientes').update({ fijado: c.fijado }).eq('id', id); }
+  catch(e){ toast('No se pudo guardar el fijado'); }
+}
+// Dentro de Consulta: 0 calificado/asesor · 1 te respondió · 2 campanita · 3 consulta nueva · 4 seguimiento manual · 5 seguimiento del bot · 6 último aviso.
+// "Respondió" = te contestó a vos (bot apagado) O contestó el seguimiento del bot (mismo criterio que el cartel 💬 Respondió).
+function _cliRespondio(c){if(_cliRespondioPendiente(c))return true;return !_cliSeguimientoManual(c)&&_cliTieneSeguimiento(c)&&!_cliSeguimientoEnviadoAuto(c);}
+function _cliGrupoOrden(c){if(c&&(c.avisado_calif===true||c.pide_asesor===true))return 0;if(_cliRespondio(c))return 1;if(_cliCampanita(c))return 2;if(_cliUltimoAviso(c))return 6;if(_cliSeguimientoManual(c))return 4;if(_cliSeguimientoEnviadoAuto(c))return 5;return 3;}
+
+// Orden dentro de "Presupuesto enviado" según el "grupo" de cada tipo (0 arriba).
+function _cliSistemaOrden(c){ var t=TIPOS.find(function(x){ return x.valor===tipoClienteDisplay(c); }); return t && t.grupo!=null ? t.grupo : 9; }
+function ordenarClientes(arr){
+  return arr.slice().sort(function(a,b){
+    // Fijados (📌) SIEMPRE arriba de todo, sin importar estado.
+    var fa = (a.fijado===true)?0:1, fb = (b.fijado===true)?0:1;
+    if (fa !== fb) return fa - fb;
+    var pa = (_ESTADO_PRIORIDAD[a.estado] != null) ? _ESTADO_PRIORIDAD[a.estado] : 3;
+    var pb = (_ESTADO_PRIORIDAD[b.estado] != null) ? _ESTADO_PRIORIDAD[b.estado] : 3;
+    if (pa !== pb) return pa - pb;
+    // Dentro de "Presupuesto enviado": PRIMERO los que tienen la campanita activa (falta hacer
+    // seguimiento) arriba de todo; al hacerles el seguimiento (ppto_seguido_at) caen abajo.
+    // Después, dentro de cada grupo, por tipo de sistema (grupo).
+    if (a.estado === 'enviado' && b.estado === 'enviado') {
+      var segA = a.ppto_seguido_at ? 1 : 0;   // pendiente (0) arriba, ya seguido (1) abajo
+      var segB = b.ppto_seguido_at ? 1 : 0;
+      if (segA !== segB) return segA - segB;
+      if (!segA && !segB) {
+        var eaA = new Date(a.enviado_at || a.created_at || 0).getTime();
+        var eaB = new Date(b.enviado_at || b.created_at || 0).getTime();
+        if (eaA !== eaB) return eaA - eaB;
+      }
+      var sisA = _cliSistemaOrden(a), sisB = _cliSistemaOrden(b);
+      if (sisA !== sisB) return sisA - sisB;
+    }
+    var ga = _cliGrupoOrden(a), gb = _cliGrupoOrden(b);
+    if (ga !== gb) return ga - gb;
+    // Cotización y Consulta: la MÁS VIEJA arriba (la que hace más tiempo espera).
+    if (a.estado !== 'cerrado' && a.estado !== 'perdido' && a.estado !== 'enviado') return (new Date(a.created_at||0).getTime()) - (new Date(b.created_at||0).getTime());
+    return (new Date(b.created_at||0).getTime()) - (new Date(a.created_at||0).getTime());
+  });
+}
+
+function setCliFiltro(f){ _cliFiltro = f; renderClientes(); }
+
+function renderCliFiltros(ordenados){
+  var cont = document.getElementById('cliente-filtros');
+  if(!cont) return;
+  var defs = [['todos','Todos'],['cerrado','Cerrado'],['enviado','Enviado'],['cotizando','En cotización'],['calificado','Calificados'],['consulta','Consulta'],['perdido','Perdido'],['proveedor','Proveedores']];
+  var counts = {}, _nCli = 0; (ordenados||[]).forEach(function(c){
+    if (c.tipo==='Proveedor') { counts['proveedor']=(counts['proveedor']||0)+1; return; } // no cuenta en "Todos" ni en ninguna etapa
+    _nCli++;
+    var e=c.estado||'consulta';
+    if (e==='consulta' && c.avisado_calif===true) counts['calificado']=(counts['calificado']||0)+1; // calificado = sub-estado de consulta
+    else counts[e]=(counts[e]||0)+1;
+  });
+  cont.innerHTML = defs.map(function(d){
+    var key=d[0], txt=d[1];
+    var n = key==='todos' ? _nCli : (counts[key]||0);
+    var activo = _cliFiltro===key;
+    var bg = activo ? 'var(--marca)' : 'var(--gris)';
+    var col = activo ? '#fff' : 'var(--muted)';
+    var bd = activo ? 'var(--marca)' : 'var(--gris-borde)';
+    return '<button onclick="setCliFiltro(\''+key+'\')" style="font-size:11px;font-weight:600;padding:5px 11px;border-radius:20px;border:1px solid '+bd+';background:'+bg+';color:'+col+';cursor:pointer;white-space:nowrap">'+txt+' <span style="opacity:.7">'+n+'</span></button>';
+  }).join('');
+}
+
+// 🔔 Campanita de seguimiento (Consulta): 2 días sin respuesta a nuestro último mensaje → hay que hacerle seguimiento.
+// La prende el cron enl_seguimiento_tick (aviso_seg_at). Se apaga sola cuando le escribís, o con el botón 🔔.
+// Recién 3 días después del seguimiento sin respuesta pasa a Perdido (⏱ auto).
+// ¿Está en un ciclo de campanita? (se prendió después del último mensaje del cliente)
+function _cliCicloCampanita(c){
+  if(!c||(c.estado||'consulta')!=='consulta'||c.tipo==='Proveedor'||!c.aviso_seg_at)return false;
+  return new Date(c.aviso_seg_at).getTime()>=new Date(c.ultimo_inbound||c.created_at||0).getTime();
+}
+// Campanita PENDIENTE: todavía no le hiciste el seguimiento (se apaga sola cuando le escribís, o con el botón 🔔).
+function _cliCampanita(c){
+  if(!_cliCicloCampanita(c)||c.ult_rol!=='assistant')return false;
+  return !(new Date(c.ult_saliente_at||0).getTime()>new Date(c.aviso_seg_at).getTime());
+}
+// Último aviso: ya apagaste la campanita (le mandaste el seguimiento) y todavía no respondió.
+// Si sigue sin responder, a los DIAS_A_PERDIDO días el cron lo pasa a Perdido (salvo fijado / calificado / asesor).
+function _cliUltimoAviso(c){
+  if(!_cliCicloCampanita(c)||c.ult_rol!=='assistant')return false;
+  return new Date(c.ult_saliente_at||0).getTime()>new Date(c.aviso_seg_at).getTime();
+}
+function _segUltimoAviso(c){
+  if(!_cliUltimoAviso(c))return '';
+  if(c.fijado===true||c.avisado_calif===true||c.pide_asesor===true)return '<div class="cliente-meta" style="color:var(--muted);margin-top:2px">🔁 Último aviso enviado · no pasa a Perdido (fijado)</div>';
+  var ms=new Date(c.ult_saliente_at).getTime()+DIAS_A_PERDIDO*86400000-Date.now();
+  var d=Math.ceil(ms/86400000);
+  var txt=d<=0?'pasa a Perdido en la próxima hora':(d===1?'pasa a Perdido mañana':'pasa a Perdido en '+d+' días');
+  return '<div class="cliente-meta" style="color:var(--rojo);margin-top:2px">🔁 Último aviso enviado · si no responde, '+txt+'</div>';
+}
+function _segCampanita(c){
+  if(!_cliCampanita(c))return '';
+  var dias=c.ult_saliente_at?Math.floor((Date.now()-new Date(c.ult_saliente_at).getTime())/86400000):0;
+  return '<div class="cliente-meta" onclick="event.stopPropagation();toggleCampanita(\''+c.id+'\')" title="Clic cuando le hagas el seguimiento" style="color:var(--amber);font-weight:600;margin-top:2px;cursor:pointer">🔔 Hacer seguimiento'+(dias>0?' (sin respuesta hace '+dias+(dias===1?' día':' días')+')':'')+'</div>';
+}
+// Botón 🔔: prendida = falta el seguimiento; apagada = ya lo hiciste. Clic = alterna.
+async function toggleCampanita(id){
+  var c=(clientes||[]).find(x=>String(x.id)===String(id));if(!c)return;
+  var upd={};
+  if(_cliCampanita(c)){upd.ult_saliente_at=new Date().toISOString();}
+  else{var av=c.aviso_seg_at;if(!_cliCicloCampanita(c)){av=new Date().toISOString();upd.aviso_seg_at=av;}upd.ult_saliente_at=new Date(new Date(av).getTime()-1000).toISOString();}
+  Object.assign(c,upd);renderClientes();
+  try{await db.from('enl_clientes').update(upd).eq('id',id);toast(_cliCampanita(c)?'🔔 Marcado para hacer seguimiento':'✓ Seguimiento hecho · si no responde en '+DIAS_A_PERDIDO+' días pasa a Perdido');}catch(e){toast('No se pudo guardar');}
+}
+
+// Aviso de seguimiento para "Presupuesto enviado": aparece APENAS lo mandás a enviado
+// (recordatorio de tarea pendiente) y se saca con el botón "✓ Ya lo hice" (marca ppto_seguido_at).
+// Muestra hace cuántos días se envió para que sepas cuándo llamarlo.
+function _pptoSeguimiento(c){
+  if(!c || c.estado !== 'enviado') return '';
+  if(c.ppto_seguido_at) return '';   // ya le hiciste seguimiento → sin aviso
+  var extra = '';
+  if(c.enviado_at){
+    var t = new Date(c.enviado_at);
+    if(!isNaN(t.getTime())){
+      var hoy = new Date();
+      var t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+      var h0 = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+      var dias = Math.round((h0 - t0) / 86400000);
+      var rel = dias<=0 ? 'hoy' : (dias===1 ? 'hace 1 día' : 'hace ' + dias + ' días');
+      extra = ' (enviado ' + rel + ')';
+    }
+  }
+  return '<div class="cliente-meta" onclick="event.stopPropagation();marcarPptoSeguido(\'' + c.id + '\')" title="Clic cuando le hagas el seguimiento (lo saca de la lista)" style="color:var(--amber);font-weight:600;margin-top:2px;cursor:pointer">🔔 Hacer seguimiento' + extra + '</div>';
+}
+async function marcarPptoSeguido(id){
+  var ahora = new Date().toISOString();
+  var c = (clientes||[]).find(function(x){ return String(x.id)===String(id); });
+  if(c) c.ppto_seguido_at = ahora;
+  renderClientes();
+  try{ await db.from('enl_clientes').update({ ppto_seguido_at: ahora }).eq('id', id); toast('✓ Seguimiento hecho'); }
+  catch(e){ toast('No se pudo guardar'); }
+}
+// Enciende/apaga el aviso "Hacer seguimiento" (por si lo sacaste sin querer o querés volver a marcarlo).
+async function toggleSeguimientoPpto(id){
+  var c = (clientes||[]).find(function(x){ return String(x.id)===String(id); });
+  if(!c) return;
+  var nuevo = c.ppto_seguido_at ? null : new Date().toISOString();
+  c.ppto_seguido_at = nuevo;
+  renderClientes();
+  try{ await db.from('enl_clientes').update({ ppto_seguido_at: nuevo }).eq('id', id); toast(nuevo ? '✓ Seguimiento hecho' : '🔔 Marcado para hacer seguimiento'); }
+  catch(e){ toast('No se pudo guardar'); }
+}
+// Marca / desmarca que el cliente AGENDÓ una reunión (Calendly). Manual: lo tocás vos cuando te
+// llega el mail de Calendly. Si está marcado (reunion_at) → badge "📅 Agendó reunión" en la ficha.
+async function toggleReunion(id){
+  var c = (clientes||[]).find(function(x){ return String(x.id)===String(id); });
+  if(!c) return;
+  var nuevo = c.reunion_at ? null : new Date().toISOString();
+  c.reunion_at = nuevo;
+  renderClientes();
+  try{ await db.from('enl_clientes').update({ reunion_at: nuevo }).eq('id', id); toast(nuevo ? '📅 Marcado: agendó reunión' : 'Desmarcado'); }
+  catch(e){ toast('No se pudo guardar'); }
+}
+// Fecha de INGRESO en la ficha (solo Consulta / Calificado / Cotización).
+// En Presupuesto enviado / Cerrado / Perdido NO se muestra fecha.
+// Cuenta en DÍAS DE CALENDARIO (no horas), así coincide con la fecha mostrada.
+// Naranja + negrita a partir de los 3 días, para ver de un vistazo lo que se atrasa.
+function _fechaIngreso(c){
+  var est = (c && c.estado) || 'consulta';
+  if (est !== 'consulta' && est !== 'cotizando') return '';
+  var d = c && c.created_at;
+  if(!d) return '';
+  var t = new Date(d); if(isNaN(t.getTime())) return '';
+  var hoy = new Date();
+  var t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  var h0 = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  var dias = Math.round((h0 - t0) / 86400000);
+  var rel = dias<=0 ? 'hoy' : (dias===1 ? 'ayer' : 'hace ' + dias + ' días');
+  var dd = String(t.getDate()).padStart(2,'0'), mm = String(t.getMonth()+1).padStart(2,'0');
+  var col = dias>=3 ? 'var(--amber)' : 'var(--muted)';
+  return '<div class="cliente-meta" style="color:'+col+';font-weight:'+(dias>=3?'600':'400')+'">📅 Ingresó ' + rel + ' · ' + dd + '/' + mm + '</div>';
+}
+// ¿Vino por Mail y lo pasaste a WhatsApp? (espejo del flujo de Instagram → WhatsApp)
+function _esMailWA(c){
+  var n = String((c&&c.notas)||'').toLowerCase();
+  var sid = String((c&&c.session_id)||'');
+  return sid.indexOf('wa:')===0 && (n.indexOf('vino de mail')>=0 || n.indexOf('lead desde mail')>=0);
+}
+// Cuerpo de la tarjeta (líneas 💬 y 🤖), UNIFICADO para Instagram y Mail:
+//  · 💬 = nota de origen ("La iniciaste vos por WhatsApp · Vino de …")
+//  · 🤖 = el detalle (resumen del bot, o la consulta que mandó el cliente por mail)
+function _cardCuerpo(c){
+  var out = '';
+  if (_esMailWA(c)) {
+    out += '<div class="cliente-meta" style="margin-top:2px">💬 ✋ La iniciaste vos por WhatsApp · ✉️ Vino de Mail</div>';
+    var det = (c._mensaje != null ? c._mensaje : '') || c.resumen || '';
+    if (det) out += '<div class="cliente-meta">🤖 ' + escHtml(det) + '</div>';
+  } else {
+    var msg = (c._mensaje != null ? c._mensaje : c.notas);
+    if (msg) out += '<div class="cliente-meta" style="margin-top:2px">💬 ' + escHtml(msg) + '</div>';
+    if (c.resumen) out += '<div class="cliente-meta">🤖 ' + escHtml(c.resumen).replace(/\n/g,'<br>') + '</div>';
+  }
+  var cz = Array.isArray(c.cotizaciones) ? c.cotizaciones : [];
+  if (cz.length) out += '<div class="cliente-meta">🧮 ' + (cz.length>1 ? cz.length+' cálculos · último: ' : 'Cálculo: ') + escHtml(cz[0].prod||'Producto') + ' · ' + _usd(cz[0].u) + ' por unidad</div>';
+  return out;
+}
+
+// ── COMEX: cálculos guardados en la ficha (columna cotizaciones, el más nuevo primero, hasta 20) ──
+function _usd(x){ return 'USD ' + Number(x||0).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+var _cgPend = null;
+window.addEventListener('message', function(e){
+  var f = document.querySelector('#page-comex iframe');
+  if (!f || e.source !== f.contentWindow) return;
+  var d = e.data || {};
+  if (d.tipo !== 'enl-comex-guardar' || !d.c) return;
+  _cgPend = d.c;
+  document.getElementById('cg-resumen').innerHTML = '<b>' + escHtml(d.c.prod) + '</b> · ' + escHtml(d.c.qty) + ' u · ' + escHtml(d.c.inc||'') + ' ' + escHtml(d.c.pais||'') + '<br>' + _usd(d.c.u) + ' por unidad con factura · total ' + _usd(d.c.t);
+  document.getElementById('cg-buscar').value = '';
+  cgRender(); openOverlay('modal-comex-guardar');
+  setTimeout(function(){ document.getElementById('cg-buscar').focus(); }, 80);
+});
+function cgRender(){
+  var qq = _cliBusquedaNorm((document.getElementById('cg-buscar').value||'').trim());
+  var lista = ordenarClientes(clientes||[]).filter(function(c){ return _cliMatchBusqueda(c, qq); }).slice(0, 30);
+  document.getElementById('cg-lista').innerHTML = lista.length ? lista.map(function(c){
+    return '<button type="button" class="btn btn-secondary" style="text-align:left;display:flex;justify-content:space-between;gap:8px" onclick="cgGuardar(\'' + escHtml(String(c.id)) + '\')"><span>' + escHtml(c.nombre||'Sin nombre') + '</span><span style="color:var(--muted);font-size:12px">' + escHtml(c.telefono||c.contacto||'') + '</span></button>';
+  }).join('') : '<div style="font-size:13px;color:var(--muted);padding:8px 2px">No hay clientes con ese nombre. Crealo en Clientes y volvé a guardar.</div>';
+}
+async function cgGuardar(id){
+  if (!_cgPend) return;
+  var c = (clientes||[]).find(function(x){ return String(x.id)===String(id); });
+  var r = await db.from('enl_clientes').select('cotizaciones').eq('id', id).maybeSingle();
+  if (r.error) { toast('⚠ No se pudo guardar'); return; }
+  var arr = [_cgPend].concat((r.data && Array.isArray(r.data.cotizaciones)) ? r.data.cotizaciones : []).slice(0, 20);
+  var u = await db.from('enl_clientes').update({ cotizaciones: arr }).eq('id', id);
+  if (u.error) { toast('⚠ No se pudo guardar'); return; }
+  if (c) c.cotizaciones = arr;
+  _cgPend = null; closeModal('modal-comex-guardar'); renderClientes();
+  toast('🧮 Guardado en la ficha de ' + ((c && c.nombre) || 'el cliente'));
+}
+function renderCotizFicha(c){
+  var box = document.getElementById('cli-cotiz');
+  var cz = Array.isArray(c && c.cotizaciones) ? c.cotizaciones : [];
+  if (!cz.length) { box.innerHTML = ''; return; }
+  box.innerHTML = '<label>🧮 Cálculos de costo puesto</label>' + cz.map(function(q, i){
+    var d = new Date(q.f), fe = isNaN(d) ? '' : String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear();
+    return '<div style="border:1px solid var(--gris-borde);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px;line-height:1.45">' +
+      '<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px"><b>' + escHtml(fe) + '</b><span style="display:flex;gap:6px">' +
+      '<button type="button" class="btn btn-secondary" style="font-size:11px;padding:4px 9px" onclick="cotizCopiar(' + i + ')">Copiar</button>' +
+      '<button type="button" class="btn btn-secondary" style="font-size:11px;padding:4px 9px" onclick="cotizBorrar(' + i + ')">Borrar</button></span></div>' +
+      '<div style="white-space:pre-wrap">' + escHtml(q.txt||'') + '</div></div>';
+  }).join('');
+}
+function _cliFichaActual(){ var id = document.getElementById('cli-id').value; return (clientes||[]).find(function(x){ return String(x.id)===String(id); }); }
+function cotizCopiar(i){
+  var c = _cliFichaActual(); var q = c && c.cotizaciones && c.cotizaciones[i]; if (!q) return;
+  navigator.clipboard.writeText(q.txt||'').then(function(){ toast('Copiado'); }, function(){ toast('No se pudo copiar'); });
+}
+async function cotizBorrar(i){
+  var c = _cliFichaActual(); if (!c || !c.cotizaciones || !c.cotizaciones[i]) return;
+  if (!confirm('¿Borrar este cálculo de la ficha?')) return;
+  var arr = c.cotizaciones.filter(function(_, k){ return k !== i; });
+  var u = await db.from('enl_clientes').update({ cotizaciones: arr }).eq('id', c.id);
+  if (u.error) { toast('⚠ No se pudo borrar'); return; }
+  c.cotizaciones = arr; renderCotizFicha(c); renderClientes(); toast('Borrado');
+}
+
+function renderClientes() {
+  const list=document.getElementById('cliente-list');
+  if(!list)return;
+  const statusMap={consulta:['status-consulta','Consulta'],cotizando:['status-cotizando','En cotización'],enviado:['status-enviado','Ppto. enviado'],cerrado:['status-cerrado','Cerrado ✅'],perdido:['status-perdido','Perdido ❌']};
+
+  // Orden automático (etapa → bot → fecha)
+  const ordenados = ordenarClientes(clientes);
+  renderCliFiltros(ordenados);
+
+  // Filtro activo por etiqueta. "calificado" y "consulta" son sub-estados de la etapa Consulta:
+  //   calificado = terminó el flujo del bot; consulta = todavía no cerró (sin calificar).
+  // Los proveedores/contratistas viven SOLO en su propia pestaña (y en la búsqueda): no son clientes.
+  var _esProvLead = function(c){ return c.tipo==='Proveedor'; };
+  var _esCalifLead = function(c){ return !_esProvLead(c) && (c.estado||'consulta')==='consulta' && c.avisado_calif===true; };
+  var _soloCli = ordenados.filter(function(c){ return !_esProvLead(c); });
+  // Búsqueda por texto: si hay algo escrito, busca en TODAS las secciones (ignora el filtro de etapa).
+  var _q = _cliBusquedaNorm(_cliBusqueda.trim());
+  var visibles;
+  if (_q) {
+    visibles = ordenados.filter(function(c){ return _cliMatchBusqueda(c, _q); });
+    if(!visibles.length){ list.innerHTML='<div class="empty">Sin resultados para "'+_cliBusqueda.trim().replace(/</g,'&lt;')+'"</div>'; return; }
+  } else {
+    visibles =
+      (_cliFiltro==='todos')      ? _soloCli :
+      (_cliFiltro==='proveedor')  ? ordenados.filter(_esProvLead) :
+      (_cliFiltro==='calificado') ? _soloCli.filter(_esCalifLead) :
+      (_cliFiltro==='consulta')   ? _soloCli.filter(function(c){ return (c.estado||'consulta')==='consulta' && !_esCalifLead(c); }) :
+                                    _soloCli.filter(function(c){ return (c.estado||'consulta')===_cliFiltro; });
+    if(!visibles.length){ list.innerHTML='<div class="empty">Sin clientes'+(_cliFiltro!=='todos'?' en esta etapa':' todavía')+'</div>'; return; }
+  }
+  list.innerHTML=visibles.map(function(c){
+    const st=statusMap[c.estado]||['status-consulta','Consulta'];
+    let cls=st[0], lbl=st[1];
+    const nAdj=(typeof _adjCountCliente==='function')?_adjCountCliente(c.id):0;
+    const segMan=_cliSeguimientoManual(c);
+    const esProv=c.tipo==='Proveedor';   // proveedor/contratista: etiqueta propia, sin badges de seguimiento
+    const esConsulta=(c.estado||'consulta')==='consulta' && !esProv; // los badges de seguimiento solo importan en Consulta
+    const esCalif=c.avisado_calif===true; // el bot lo calificó (terminó el flujo) → listo para cotizar, sin seguimiento
+    const esAsesor=c.pide_asesor===true;  // pidió asesor / consulta comercial → lo maneja una persona, no es un cotizable estándar
+    const _ultMsgCli=_cliUltimoMsg(c);
+    const clienteRespondio=(c.bot_activo===false)&&!!_ultMsgCli&&_ultMsgCli.role==='user'; // lo manejás vos y el cliente te respondió → te toca
+    // Seguimiento del BOT (persistente): el bot hizo un seguimiento en algún momento.
+    const segBot=esConsulta&&!esCalif&&!esAsesor&&!segMan&&_cliTieneSeguimiento(c);
+    const segBotResp=segBot&&!_cliSeguimientoEnviadoAuto(c);   // el bot siguió Y el cliente respondió (la charla siguió)
+    const respManual=esConsulta&&!esCalif&&!esAsesor&&clienteRespondio&&!segBotResp; // "Respondió" del manual (evita duplicar)
+    // En Consulta: "Calificado" (prospecto) o "Asesor" (comercial / pidió asesor) en vez de "Consulta".
+    if (esProv && (c.estado||'consulta')==='consulta') { cls='status-proveedor'; lbl='Proveedor 🧰'; }
+    else if (esConsulta && esCalif) { cls='status-calificado'; lbl='Calificado'; }
+    else if (esConsulta && esAsesor) { cls='status-asesor'; lbl='Asesor'; }
+    if (c.estado==='perdido' && /auto-perdido/i.test(c.notas||'')) lbl='Perdido ⏱ auto';
+    return`<div class="cliente-card" data-id="${c.id}" style="display:flex;align-items:flex-start;gap:0${c.fijado?';border-left:3px solid var(--amber)':''}">
+      <div style="flex:1;min-width:0">
+        <div class="cliente-name">${escHtml(c.nombre||'—')}</div>
+        <div class="cliente-meta">📱 ${escHtml(c.telefono||c.contacto||'—')}${c.email?` · ✉️ ${escHtml(c.email)}`:''}</div>
+        <div class="cliente-meta">🏷️ ${escHtml(tipoClienteDisplay(c))}${c.provincia?` · 📍 ${escHtml(c.provincia)}`:''}${c.direccion?` · 📌 ${escHtml(c.direccion)}`:''}</div>
+        ${_fechaIngreso(c)}
+        ${_pptoSeguimiento(c)}${_segCampanita(c)}${_segUltimoAviso(c)}
+        ${_cardCuerpo(c)}
+        ${_adjClienteChips(c.id)}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+        <span class="cliente-status-pill ${cls}">${lbl}</span>
+        ${c.fijado?`<span style="font-size:10px;font-weight:700;color:var(--amber);background:var(--amber-light);padding:2px 7px;border-radius:8px;white-space:nowrap">📌 Fijado</span>`:''}
+        ${leadFuenteTag(c)}
+        ${segBot?`<span style="font-size:10px;font-weight:600;color:var(--muted);background:var(--gris);padding:2px 7px;border-radius:8px;white-space:nowrap" title="El bot hizo un seguimiento en esta conversación">📩 Seguimiento enviado</span>`:''}
+        ${segBotResp?`<span style="font-size:10px;font-weight:700;color:var(--marca);background:var(--marca-badge);padding:2px 7px;border-radius:8px;white-space:nowrap" title="Después del seguimiento del bot, el cliente respondió (el bot sigue la charla)">💬 Respondió</span>`:''}
+        ${_cliUltimoAviso(c)?'<span style="font-size:10px;font-weight:700;color:var(--rojo);background:var(--rojo-light);padding:2px 7px;border-radius:8px;white-space:nowrap">🔁 Último aviso</span>':''}
+        ${(esConsulta&&!esCalif&&!esAsesor&&segMan&&!_cliUltimoAviso(c))?`<span style="font-size:10px;font-weight:600;color:var(--amber);background:var(--amber-light);padding:2px 7px;border-radius:8px;white-space:nowrap" title="Lo estás manejando vos a mano">👤 Seguimiento manual</span>`:''}
+        ${respManual?`<span style="font-size:10px;font-weight:700;color:var(--marca);background:var(--marca-badge);padding:2px 7px;border-radius:8px;white-space:nowrap" title="El cliente te respondió y el bot está apagado (lo manejás vos) → te toca contestar">💬 Respondió</span>`:''}
+        ${c.reunion_at?`<span style="font-size:10px;font-weight:700;color:#185FA5;background:var(--azul-light);padding:2px 7px;border-radius:8px;white-space:nowrap" title="El cliente agendó una reunión">📅 Agendó reunión</span>`:''}
+        <div style="display:flex;gap:4px">
+          ${esConsulta&&c.ult_rol==='assistant'?`<button class="edit-btn" onclick="event.stopPropagation();toggleCampanita('${c.id}')" title="${_cliCampanita(c)?'Seguimiento pendiente (clic cuando lo hagas)':'Marcar: hacer seguimiento'}" style="font-size:14px;${_cliCampanita(c)?'':'opacity:.3'}">🔔</button>`:''}
+          <button class="edit-btn" onclick="toggleFijar('${c.id}')" title="${c.fijado?'Quitar de fijados':'Fijar arriba'}" style="font-size:14px;${c.fijado?'':'opacity:.3'}">📌</button>
+          ${puedeVerAdjuntos()?`<button class="edit-btn" onclick="openAdjuntosCliente('${c.id}')" title="Fotos y archivos" style="font-size:14px">📎${nAdj?`<span style="font-size:9px;font-weight:700;color:var(--marca);vertical-align:super">${nAdj}</span>`:''}</button>`:''}
+          <button class="edit-btn" onclick="waOpen('${c.id}')" title="Conversación" style="font-size:14px">💬</button>
+          ${(c.estado==='enviado')?`<button class="edit-btn" onclick="event.stopPropagation();toggleSeguimientoPpto('${c.id}')" title="${c.ppto_seguido_at?'Volver a marcar: Hacer seguimiento':'Seguimiento pendiente (clic para sacarlo)'}" style="font-size:14px;${c.ppto_seguido_at?'opacity:.3':''}">🔔</button>`:''}
+          <button class="edit-btn" onclick="event.stopPropagation();toggleReunion('${c.id}')" title="${c.reunion_at?'Agendó reunión (clic para desmarcar)':'Marcar: el cliente agendó reunión'}" style="font-size:14px;${c.reunion_at?'':'opacity:.3'}">📅</button>
+          <button class="edit-btn" onclick="openClienteModal('${c.id}')">✎</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══ PANEL DE CONVERSACIÓN WHATSAPP ═══════════════════════════════════════════
+const WA_SEND_YCLOUD_URL = SUPA_URL + '/functions/v1/enl-whatsapp-send-ycloud';
+const IG_SEND_URL        = SUPA_URL + '/functions/v1/enl-instagram-send';
+let _waCliente = null;      // lead abierto
+let _waChan = null;         // canal realtime
+let _waPoll = null;         // refresco automático (fallback si el realtime no llega)
+let _waSig = '';            // firma del último estado renderizado (para no re-renderizar de gusto)
+let _waAdjunto = null;      // archivo staged, listo para enviar (aún NO enviado)
+
+function _waEsWhatsapp(c){ return c && (String(c.session_id||'').startsWith('wa:') || c.telefono); }
+function _waEsInstagram(c){ return c && (String(c.session_id||'').indexOf('ig:')===0 || (c.notas||'').toLowerCase().includes('bot instagram')); }
+// IGSID del lead = lo que va después de "ig:" en el session_id
+function _waIgsid(c){ return String((c&&c.session_id)||'').slice(3); }
+
+const _WA_DEMO = [
+  { role:'user', content:'Hola, quería información' },
+  { role:'assistant', content:'¡Hola! 👋 Soy ' + ASISTENTE + ', de ' + EMPRESA + '. Contame qué estás buscando.' },
+];
+
+async function waOpen(id){
+  var c = clientes.find(function(x){ return String(x.id)===String(id); });
+  if(!c) return;
+  _waCliente = c;
+  // La conversación NO viene en la lista (ahorro de egress) → la traemos ahora, al abrir el chat.
+  if(!Array.isArray(c.conversacion)){
+    try{ var r = await db.from('enl_clientes').select('conversacion').eq('id', id).maybeSingle(); if(r && r.data) c.conversacion = r.data.conversacion; }catch(e){}
+  }
+  document.getElementById('wa-nombre').textContent = c.nombre || 'Cliente';
+  var _esIG = String(c.session_id||'').indexOf('ig:')===0 || (c.notas||'').toLowerCase().includes('bot instagram');
+  document.getElementById('wa-tel').textContent = _esIG
+    ? '📸 ' + (c.contacto || c.nombre || '—') + ' · Instagram'
+    : '📱 ' + (c.telefono || c.contacto || '—') + ' · WhatsApp';
+  document.getElementById('wa-avatar').textContent = (c.nombre||'?').trim().charAt(0).toUpperCase() || '?';
+  document.getElementById('wa-resumen').innerHTML =
+    '<span style="display:inline-block;font-size:10px;background:#e9defb;color:#6b3fc0;padding:2px 8px;border-radius:8px;font-weight:700;margin-bottom:3px">Lead Bot 🤖</span><br>' +
+    (c.resumen ? escHtml(c.resumen).replace(/\n/g,'<br>') : (c.notas ? escHtml(c.notas).replace(/\n/g,'<br>') : 'Sin resumen todavía'));
+
+  var convo = Array.isArray(c.conversacion) ? c.conversacion : [];
+  var demo = convo.length === 0;
+  document.getElementById('wa-demo-banner').style.display = demo ? 'block' : 'none';
+  waRenderChat(demo ? _WA_DEMO : convo);
+
+  waSetModoUI(c.bot_activo !== false);   // por defecto bot activo
+  _waSig = (Array.isArray(convo)?convo.length:0) + '|' + (c.bot_activo !== false) + '|' + (c.resumen||'');
+  openOverlay('wa-modal');
+
+  // Refresco automático cada 4s (fallback confiable si el tiempo real no llega)
+  if(_waPoll) clearInterval(_waPoll);
+  _waPoll = setInterval(waRefrescar, 4000);
+
+  // Realtime: refrescar si llega/cambia algo de este lead
+  try{
+    if(_waChan) db.removeChannel(_waChan);
+    _waChan = db.channel('wa_'+c.id)
+      .on('postgres_changes', { event:'UPDATE', schema:'public', table:'enl_clientes', filter:'id=eq.'+c.id }, function(p){
+        _waCliente = p.new;
+        var cv = Array.isArray(p.new.conversacion) ? p.new.conversacion : [];
+        _waSig = cv.length + '|' + (p.new.bot_activo !== false) + '|' + (p.new.resumen||'');
+        if(cv.length){ document.getElementById('wa-demo-banner').style.display='none'; waRenderChat(cv); }
+        waSetModoUI(p.new.bot_activo !== false);   // actualizar el cartel Bot/La atiendo yo cuando cambia solo
+        document.getElementById('wa-resumen').innerHTML =
+          '<span style="display:inline-block;font-size:10px;background:#e9defb;color:#6b3fc0;padding:2px 8px;border-radius:8px;font-weight:700;margin-bottom:3px">Lead Bot 🤖</span><br>' +
+          (p.new.resumen ? escHtml(p.new.resumen).replace(/\n/g,'<br>') : (p.new.notas ? escHtml(p.new.notas).replace(/\n/g,'<br>') : ''));
+      }).subscribe();
+  }catch(e){}
+}
+
+// Refresco automático del panel (lee la base y actualiza SOLO si algo cambió)
+async function waRefrescar(){
+  if(!_waCliente || !document.getElementById('wa-modal').classList.contains('open')) return;
+  if(document.visibilityState !== 'visible') return; // no consumir con la pestaña de fondo
+  try{
+    var { data } = await db.from('enl_clientes')
+      .select('conversacion, bot_activo, resumen, notas').eq('id', _waCliente.id).maybeSingle();
+    if(!data) return;
+    var cv = Array.isArray(data.conversacion) ? data.conversacion : [];
+    var sig = cv.length + '|' + (data.bot_activo !== false) + '|' + (data.resumen||'');
+    if(sig === _waSig) return;   // nada cambió → no re-renderizar (no molestar el scroll)
+    _waSig = sig;
+    _waCliente.conversacion = cv;
+    _waCliente.bot_activo = data.bot_activo;
+    _waCliente.resumen = data.resumen;
+    if(cv.length){ document.getElementById('wa-demo-banner').style.display='none'; waRenderChat(cv); }
+    waSetModoUI(data.bot_activo !== false);
+    document.getElementById('wa-resumen').innerHTML =
+      '<span style="display:inline-block;font-size:10px;background:#e9defb;color:#6b3fc0;padding:2px 8px;border-radius:8px;font-weight:700;margin-bottom:3px">Lead Bot 🤖</span><br>' +
+      (data.resumen ? escHtml(data.resumen).replace(/\n/g,'<br>') : (data.notas ? escHtml(data.notas).replace(/\n/g,'<br>') : ''));
+  }catch(e){}
+}
+
+// Corta el refresco y el canal realtime al cerrar el panel de WhatsApp
+function waCleanup(){
+  if(_waPoll){ clearInterval(_waPoll); _waPoll = null; }
+  try{ if(_waChan){ db.removeChannel(_waChan); _waChan = null; } }catch(e){}
+}
+
+function waRenderChat(convo){
+  var chat = document.getElementById('wa-chat');
+  chat.innerHTML = convo.map(function(m){
+    var who = (m.role === 'user') ? 'cliente' : (m.by === 'agente' ? 'agente' : 'bot');
+    if(who==='cliente')
+      return '<div style="align-self:flex-start;max-width:78%;background:#fff;border:1px solid var(--gris-borde);border-radius:14px;border-bottom-left-radius:4px;padding:8px 12px;font-size:13.5px;line-height:1.45">'+escHtml(m.content)+'</div>';
+    if(who==='agente'){
+      var cuerpo;
+      if(m.mediaUrl){
+        var link = '<a href="'+escHtml(m.mediaUrl)+'" target="_blank" style="color:#fff;text-decoration:underline">📎 '+escHtml(m.filename||'archivo')+'</a>';
+        var pie = (m.content && m.content !== ('📎 '+(m.filename||'archivo'))) ? '<div style="margin-top:4px">'+escHtml(m.content)+'</div>' : '';
+        cuerpo = link + pie;
+      } else cuerpo = escHtml(m.content);
+      return '<div style="align-self:flex-end;max-width:78%;background:var(--marca);color:#fff;border-radius:14px;border-bottom-right-radius:4px;padding:8px 12px;font-size:13.5px;line-height:1.45"><div style="font-size:10px;font-weight:700;opacity:.75;margin-bottom:2px">Vos</div>'+cuerpo+'</div>';
+    }
+    return '<div style="align-self:flex-start;max-width:78%;background:var(--marca-light);border-radius:14px;border-bottom-left-radius:4px;padding:8px 12px;font-size:13.5px;line-height:1.45"><div style="font-size:10px;font-weight:700;color:var(--marca);margin-bottom:2px">🤖 '+escHtml(ASISTENTE)+' (bot)</div>'+escHtml(m.content)+'</div>';
+  }).join('');
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function waSetModoUI(botActivo){
+  document.getElementById('wa-btn-bot').style.background = botActivo ? 'var(--marca)' : '#fff';
+  document.getElementById('wa-btn-bot').style.color = botActivo ? '#fff' : 'var(--muted)';
+  document.getElementById('wa-btn-yo').style.background = botActivo ? '#fff' : 'var(--marca)';
+  document.getElementById('wa-btn-yo').style.color = botActivo ? 'var(--muted)' : '#fff';
+  document.getElementById('wa-estado').textContent = botActivo ? '🤖 El bot está atendiendo' : '✋ La estás atendiendo vos';
+  var reply = document.getElementById('wa-reply');
+  if(botActivo){
+    reply.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center">Tocá "La atiendo yo" para responder por WhatsApp</div>';
+  } else {
+    reply.innerHTML =
+      '<div id="wa-adjunto-prev" style="display:none;align-items:center;gap:10px;background:#f0f2f5;border:1.5px solid var(--gris-borde);border-radius:12px;padding:8px 10px;margin-bottom:8px"></div>'+
+      '<div style="display:flex;gap:8px;align-items:center">'+
+      '<label title="Adjuntar archivo (PDF, imagen)" style="flex-shrink:0;width:42px;height:42px;border-radius:50%;background:#fff;border:1.5px solid var(--gris-borde);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer">📎<input id="wa-file" type="file" accept="application/pdf,image/*" style="display:none" onchange="waAdjuntar(this)"></label>'+
+      '<input id="wa-inp" placeholder="Escribí tu respuesta..." style="flex:1;border:1.5px solid var(--gris-borde);border-radius:22px;padding:10px 16px;font-size:14px;font-family:inherit;outline:none">'+
+      '<button onclick="waEnviar()" style="background:var(--marca);color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;flex-shrink:0">➤</button></div>';
+    var i = document.getElementById('wa-inp'); if(i){ i.focus(); i.addEventListener('keydown', function(e){ if(e.key==='Enter') waEnviar(); }); }
+  }
+}
+
+async function waSetModo(botActivo){
+  waSetModoUI(botActivo);
+  if(!_waCliente) return;
+  try{ await db.from('enl_clientes').update({ bot_activo: botActivo }).eq('id', _waCliente.id); _waCliente.bot_activo = botActivo; }catch(e){}
+}
+
+// Elegir archivo = SOLO mostrar la previa (aún NO se manda). Se envía al tocar ➤.
+function waAdjuntar(input){
+  var file = input.files && input.files[0]; if(!file || !_waCliente) return;
+  input.value='';
+  if(file.size > 16*1024*1024){ toast('El archivo es muy grande (máx 16 MB)'); return; }
+  _waAdjunto = file;
+  var prev = document.getElementById('wa-adjunto-prev'); if(!prev) return;
+  var esImg = /^image\//.test(file.type);
+  var thumb = esImg
+    ? '<img src="'+URL.createObjectURL(file)+'" style="width:46px;height:46px;object-fit:cover;border-radius:8px;flex-shrink:0">'
+    : '<div style="width:46px;height:46px;border-radius:8px;background:var(--marca);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📄</div>';
+  prev.innerHTML = thumb +
+    '<div style="flex:1;min-width:0">'+
+      '<div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+escHtml(file.name)+'</div>'+
+      '<div style="font-size:11px;color:var(--muted)">'+(file.size/1024/1024).toFixed(2)+' MB · listo para enviar</div>'+
+    '</div>'+
+    '<button onclick="waQuitarAdjunto()" title="Quitar" style="background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted);flex-shrink:0">✕</button>';
+  prev.style.display='flex';
+  var i=document.getElementById('wa-inp'); if(i){ i.placeholder='Agregá un texto (opcional)…'; i.focus(); }
+}
+
+function waQuitarAdjunto(){
+  _waAdjunto = null;
+  var prev = document.getElementById('wa-adjunto-prev'); if(prev){ prev.style.display='none'; prev.innerHTML=''; }
+  var i=document.getElementById('wa-inp'); if(i){ i.placeholder='Escribí tu respuesta...'; }
+}
+
+// Agrega el mensaje de forma ATÓMICA: si el cliente escribe mientras enviás, no se pisa nada.
+async function waGuardarMensaje(c, msg){
+  if (c.session_id) {
+    var r = await db.rpc('enl_append_msg', { p_session: c.session_id, p_msg: msg });
+    if (r.error) throw r.error;
+  } else {
+    await db.from('enl_clientes').update({ conversacion: c.conversacion }).eq('id', c.id);
+  }
+  await db.from('enl_clientes').update({ bot_activo:false, seguimiento_at: new Date().toISOString() }).eq('id', c.id);
+}
+
+// Manda por el canal del cliente. Devuelve true si salió. Si no salió, explica por qué.
+async function _waMandar(c, texto, media){
+  // Se manda la sesión del usuario logueado: las funciones de envío rechazan a quien no inició sesión.
+  var tok = SUPA_KEY; try { var ss = await db.auth.getSession(); if (ss && ss.data && ss.data.session) tok = ss.data.session.access_token; } catch (e) {}
+  var H = { 'Content-Type':'application/json', 'Authorization':'Bearer '+tok, 'apikey':SUPA_KEY }, url, body;
+  var esIg = _waEsInstagram(c), red = esIg ? 'Instagram' : 'WhatsApp';
+  if (esIg) {
+    url = IG_SEND_URL; body = { igsid:_waIgsid(c), texto: texto||'' };
+    if (media) { body.media_url = media.url; body.media_type = media.type; body.filename = media.name; }
+  } else {
+    var tel = String(c.telefono || c.contacto || '').replace(/[^0-9]/g,'');
+    if (!tel) { toast('Este contacto no tiene teléfono'); return false; }
+    url = WA_SEND_YCLOUD_URL; body = { id:c.id, telefono: tel, texto: texto||'' };
+    if (media) { body.mediaUrl = media.url; body.filename = media.name; }
+  }
+  var r = await fetch(url, { method:'POST', headers:H, body: JSON.stringify(body) });
+  var j = await r.json().catch(function(){ return {}; });
+  if (r.ok && j.ok) return true;
+  var e = String(j.error||'') + ' ' + JSON.stringify(j.detail||'');
+  // Meta solo deja escribir desde el sistema hasta 24 h después del último mensaje del cliente (IG 2534022 · WA 131047).
+  var fuera = /2534022|per[ií]odo permitido|outside.*window|131047|re-?engagement|24 ?h/i.test(e);
+  if (r.status === 401) toast('Tu sesión venció: salí y volvé a entrar al CRM');
+  else if (r.status === 403) toast('Tu usuario no tiene permiso para enviar mensajes');
+  else if (fuera) toast('⏱ Pasaron más de 24 h desde su último mensaje: '+red+' no deja escribirle desde el CRM. Mandalo desde la app de '+red+'.', 7000);
+  else toast('No se pudo enviar por '+red);
+  return false;
+}
+async function waEnviar(){
+  if(!_waCliente) return;
+  var cli = _waCliente;
+  var inp = document.getElementById('wa-inp');
+  var texto = inp ? inp.value.trim() : '';
+  if(!_waAdjunto && !texto) return;
+  var file = _waAdjunto, media = null;
+  _waAdjunto = null;
+  if(inp){ inp.value=''; inp.placeholder='Escribí tu respuesta...'; }
+  var prev = document.getElementById('wa-adjunto-prev'); if(prev){ prev.style.display='none'; prev.innerHTML=''; }
+  var convo = Array.isArray(cli.conversacion) ? cli.conversacion : [];
+  cli.conversacion = convo;
+  var msgNuevo = null;
+  // Si no salió: se saca de la charla lo que no se mandó y el texto vuelve al casillero, para no escribirlo de nuevo.
+  function deshacer(){
+    var k = msgNuevo ? convo.indexOf(msgNuevo) : -1; if(k >= 0) convo.splice(k,1);
+    if(_waCliente === cli){ waRenderChat(convo); if(inp && !inp.value) inp.value = texto; }
+  }
+  try{
+    if(file){
+      toast('Enviando archivo…');
+      var ext = (file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');
+      var path = 'c'+(cli.id||'x')+'/'+Date.now()+'.'+ext;
+      var up = await db.storage.from('enl-chat-adjuntos').upload(path, file, { contentType:file.type||'application/octet-stream', upsert:false });
+      if(up.error){ toast('No se pudo subir el archivo'); deshacer(); return; }
+      media = { url: db.storage.from('enl-chat-adjuntos').getPublicUrl(path).data.publicUrl, type: file.type||'', name: file.name };
+    }
+    msgNuevo = { role:'assistant', by:'agente', content: texto || ('📎 '+file.name) };
+    if(media){ msgNuevo.mediaUrl = media.url; msgNuevo.filename = media.name; }
+    convo.push(msgNuevo);
+    if(_waCliente === cli){ document.getElementById('wa-demo-banner').style.display='none'; waRenderChat(convo); }
+    if(!(await _waMandar(cli, texto, media))){ deshacer(); return; }
+  }catch(e){ toast('No se pudo enviar'); deshacer(); return; }
+  // Ya salió: si falla el guardado NO se deshace (el cliente lo recibió).
+  try{
+    await waGuardarMensaje(cli, msgNuevo);
+    cli.bot_activo = false;
+    if(_waCliente === cli && typeof waSetModoUI==='function') waSetModoUI(false);
+    toast(file ? 'Archivo enviado ✅' : 'Enviado ✓');
+  }catch(e){ toast('Se envió, pero no se pudo guardar en la ficha'); }
+}
+
+function waClose(){
+  if(_waChan){ try{ db.removeChannel(_waChan); }catch(e){} _waChan=null; }
+  closeModal('wa-modal');
+}
+
+// ══ CONFIGURACIÓN DEL BOT (instrucciones + conocimiento) ═════════════════════
+async function botConfigOpen(){
+  openOverlay('bot-config-modal');
+  var info = document.getElementById('bot-config-info');
+  info.textContent = 'Cargando...';
+  try{
+    var { data } = await db.from('enl_bot_config').select('instrucciones,conocimiento,updated_at').eq('id',1).maybeSingle();
+    document.getElementById('bot-instrucciones').value = (data && data.instrucciones) || '';
+    document.getElementById('bot-conocimiento').value  = (data && data.conocimiento)  || '';
+    info.textContent = data && data.updated_at ? ('Última edición: ' + new Date(data.updated_at).toLocaleString('es-AR')) : '';
+  }catch(e){
+    info.textContent = '⚠ No se pudo cargar';
+  }
+}
+
+async function botConfigSave(){
+  var payload = {
+    id: 1,
+    instrucciones: document.getElementById('bot-instrucciones').value.trim(),
+    conocimiento:  document.getElementById('bot-conocimiento').value.trim(),
+    updated_at: new Date().toISOString()
+  };
+  try{
+    var { error } = await db.from('enl_bot_config').upsert(payload, { onConflict:'id' });
+    if(error) throw error;
+    toast('Bot actualizado ✓');
+    closeModal('bot-config-modal');
+  }catch(e){
+    toast('⚠ No se pudo guardar (¿tenés permiso de configuración?)');
+  }
+}
+
+// ══ ESTADÍSTICAS DEL BOT / LEADS ═══════════════════════════════════════════
+function _statFuente(c){
+  var f = c.fuente || c._fuente || '';
+  if(!f){
+    var n = (c.notas||'').toLowerCase();
+    if(n.includes('lead desde bot')||n.includes('bot whatsapp')||n.includes('bot instagram')||n.includes('comentario instagram')) f='bot';
+    else if(n.includes('lead desde whatsapp')) f='whatsapp';
+    else if(n.includes('lead desde mail')||n.includes('pagina web')||n.includes('página web')) f='mail';
+  }
+  return f || 'manual';
+}
+// Fila de barra horizontal para los rankings
+function _statBar(label, count, max, color){
+  var pct = max ? Math.round(count/max*100) : 0;
+  return '<div style="margin-bottom:8px">'
+    + '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px">'
+    +   '<span style="color:#333">'+label+'</span>'
+    +   '<span style="font-weight:700;color:var(--marca)">'+count+'</span>'
+    + '</div>'
+    + '<div style="height:8px;background:#eee;border-radius:5px;overflow:hidden">'
+    +   '<div style="height:100%;width:'+pct+'%;background:'+(color||'var(--marca)')+';border-radius:5px"></div>'
+    + '</div></div>';
+}
+function _statCard(num, label, color, sub){
+  return '<div style="flex:1;min-width:110px;background:#fff;border:1px solid var(--gris-borde);border-radius:10px;padding:12px 10px;text-align:center">'
+    + '<div style="font-size:26px;font-weight:800;line-height:1;color:'+(color||'var(--marca)')+'">'+num+'</div>'
+    + '<div style="font-size:11px;color:var(--muted);margin-top:5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em">'+label+'</div>'
+    + (sub ? '<div style="font-size:10.5px;color:var(--marca);margin-top:4px;font-weight:700">'+sub+'</div>' : '')
+    + '</div>';
+}
+function botStatsOpen(){
+  openOverlay('bot-stats-modal');
+  var body = document.getElementById('bot-stats-body');
+  // Los proveedores/contratistas no son leads: quedan fuera de las estadísticas.
+  var cs = (Array.isArray(clientes) ? clientes : []).filter(function(c){ return c.tipo!=='Proveedor'; });
+  if(!cs.length){ body.innerHTML = '<div class="empty">Todavía no hay leads cargados.</div>'; return; }
+
+  var total = cs.length;
+
+  // ── Fuente
+  var porFuente = {bot:0, whatsapp:0, mail:0, manual:0};
+  cs.forEach(function(c){ var f=_statFuente(c); porFuente[f]=(porFuente[f]||0)+1; });
+  var leadsBot = cs.filter(function(c){ return _statFuente(c)==='bot'; });
+
+  // ── Estado / embudo
+  var estOrden = ['consulta','cotizando','enviado','cerrado','perdido'];
+  var estLbl   = {consulta:'Consulta', cotizando:'En cotización', enviado:'Ppto. enviado', cerrado:'Cerrado ✅', perdido:'Perdido ❌'};
+  var estColor = {consulta:'#8a8a8a', cotizando:'#c98a1e', enviado:'#1a73e8', cerrado:'var(--marca)', perdido:'#c0392b'};
+  var porEstado = {}; estOrden.forEach(function(e){ porEstado[e]=0; });
+  cs.forEach(function(c){ var e=c.estado||'consulta'; porEstado[e]=(porEstado[e]||0)+1; });
+
+  // ── Sistema
+  var porSistema = {};
+  cs.forEach(function(c){ var t=(tipoClienteDisplay(c)||'Sin especificar'); porSistema[t]=(porSistema[t]||0)+1; });
+
+  // ── Provincia
+  var porProv = {};
+  cs.forEach(function(c){ var p=(c.provincia||'').trim(); if(p) porProv[p]=(porProv[p]||0)+1; });
+
+  // ── KPIs bot
+  var calificados  = cs.filter(function(c){ return c.avisado_calif===true; }).length; // histórico (KPI de arriba)
+  // Calificados ACTUALES: los que siguen calificados en el pipeline (todavía en Consulta, no avanzaron). Para el embudo.
+  var calificadosActuales = cs.filter(function(c){ return c.avisado_calif===true && (c.estado||'consulta')==='consulta'; }).length;
+  var cerrados     = porEstado['cerrado']||0;
+  var intervenidos = cs.filter(function(c){ return c.bot_activo===false; }).length;
+  var botConEmail  = leadsBot.filter(function(c){ return c.email && String(c.email).trim(); }).length;
+  var pctEmail     = leadsBot.length ? Math.round(botConEmail/leadsBot.length*100) : 0;
+  var pctConv      = total ? Math.round(cerrados/total*100) : 0;
+
+  // ── Actividad por fecha
+  var now = new Date(); var hoyStr = now.toDateString();
+  var d1=0,d7=0,d30=0, d1c=0,d7c=0,d30c=0;
+  cs.forEach(function(c){
+    if(!c.created_at) return;
+    var dt = new Date(c.created_at); if(isNaN(dt)) return;
+    var esCalif = c.avisado_calif===true;
+    if(dt.toDateString()===hoyStr){ d1++; if(esCalif) d1c++; }
+    var dias=(now.getTime()-dt.getTime())/86400000;
+    if(dias<7){  d7++;  if(esCalif) d7c++; }
+    if(dias<30){ d30++; if(esCalif) d30c++; }
+  });
+
+  // ── Render
+  function rankBloque(titulo, obj, colorFn){
+    var entries = Object.keys(obj).map(function(k){return [k,obj[k]];}).filter(function(e){return e[1]>0;});
+    entries.sort(function(a,b){ return b[1]-a[1]; });
+    if(!entries.length) return '';
+    var max = entries[0][1];
+    return '<div class="section-label">'+titulo+'</div>'
+      + entries.map(function(e){ return _statBar(escHtml(e[0]), e[1], max, colorFn?colorFn(e[0]):null); }).join('');
+  }
+  // Embudo: en orden fijo (no por cantidad)
+  var maxEst = Math.max.apply(null, estOrden.map(function(e){return porEstado[e];}).concat([calificadosActuales, 1]));
+  var embudo = '<div class="section-label">Embudo por estado</div>'
+    + estOrden.map(function(e){ return _statBar(estLbl[e], porEstado[e], maxEst, estColor[e]); }).join('')
+    + _statBar('Calificado ✅', calificadosActuales, maxEst, 'var(--marca)');
+
+  var fuenteLbl = {bot:'🤖 Bot', whatsapp:'💬 WhatsApp', mail:'✉️ Mail / web', manual:'✍️ Carga manual'};
+  var fuenteObj = {};
+  Object.keys(porFuente).forEach(function(k){ if(porFuente[k]>0) fuenteObj[fuenteLbl[k]]=porFuente[k]; });
+
+  body.innerHTML =
+    // Tarjetas grandes
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">'
+      + _statCard(total, 'Leads totales')
+      + _statCard(porFuente.bot, 'Del bot 🤖', '#6b3fc0')
+      + _statCard(calificados, 'Calificados ✅')
+      + _statCard(cerrados, 'Ventas cerradas', 'var(--marca)')
+    + '</div>'
+
+    // Actividad reciente
+    + '<div class="section-label">Actividad reciente</div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">'
+      + _statCard(d1, 'Hoy', null, d1c+' calif. ✅')
+      + _statCard(d7, 'Últimos 7 días', null, d7c+' calif. ✅')
+      + _statCard(d30, 'Últimos 30 días', null, d30c+' calif. ✅')
+    + '</div>'
+
+    // Embudo
+    + embudo
+
+    // Rendimiento del bot
+    + '<div class="section-label">Rendimiento del bot</div>'
+    + '<div style="background:var(--marca-light);border:1px solid var(--marca-badge);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.9;color:var(--texto)">'
+      + '📈 Conversión a venta: <b>'+pctConv+'%</b> ('+cerrados+' de '+total+')<br>'
+      + '🤖 Leads que atendió el bot: <b>'+leadsBot.length+'</b><br>'
+      + '✉️ Emails que capturó el bot: <b>'+botConEmail+'</b>'+(leadsBot.length?' ('+pctEmail+'%)':'')+'<br>'
+      + '✋ Charlas que interviniste vos: <b>'+intervenidos+'</b>'
+    + '</div>'
+
+    // Por sistema
+    + rankBloque('Por tipo de consulta', porSistema)
+
+    // Por fuente
+    + rankBloque('Por origen del lead', fuenteObj)
+
+    // Por provincia
+    + (Object.keys(porProv).length ? rankBloque('Por provincia', porProv) : '');
+}
+
+function openClienteModal(id=null) {
+  document.getElementById('cli-cotiz').innerHTML='';
+  document.getElementById('cli-id').value=id||'';
+  document.getElementById('cli-btn-delete').style.display=id?'block':'none';
+  if(id){const c=clientes.find(c=>c.id==id);if(!c)return;
+    document.getElementById('cli-nombre').value=c.nombre||'';
+    document.getElementById('cli-tel').value=c.telefono||c.contacto||'';
+    document.getElementById('cli-email').value=c.email||'';
+    document.getElementById('cli-provincia').value=c.provincia||'';
+    document.getElementById('cli-direccion').value=c.direccion||'';
+    document.getElementById('cli-notas').value=(c._mensaje!=null?c._mensaje:(c.notas||''));
+    document.getElementById('cli-resumen').value=c.resumen||'';
+    renderCotizFicha(c);
+    document.getElementById('cli-fuente').value=c.fuente||c._fuente||'';
+    setSelectValuePreservingOption(document.getElementById('cli-tipo'), c.tipo, c.notas);
+    // "Calificado" no es un estado guardado: es estado=consulta + la marca avisado_calif.
+    document.getElementById('cli-estado').value =
+      ((c.estado||'consulta')==='consulta' && c.avisado_calif===true) ? 'calificado' : c.estado;}
+  else{['cli-nombre','cli-tel','cli-email','cli-provincia','cli-direccion','cli-notas','cli-resumen','cli-fuente'].forEach(id=>document.getElementById(id).value='');document.getElementById('cli-tipo').value='';document.getElementById('cli-estado').value='consulta';}
+  openOverlay('modal-cliente');
+  setTimeout(()=>document.getElementById('cli-nombre').focus(),80);
+}
+
+async function saveCliente() {
+  const id=document.getElementById('cli-id').value;
+  const _tel=document.getElementById('cli-tel').value.trim();
+  const payload={nombre:document.getElementById('cli-nombre').value.trim(),telefono:_tel,contacto:_tel,email:document.getElementById('cli-email').value.trim(),provincia:document.getElementById('cli-provincia').value.trim(),direccion:document.getElementById('cli-direccion').value.trim(),tipo:normalizarTipoCliente(document.getElementById('cli-tipo').value, document.getElementById('cli-notas').value),estado:document.getElementById('cli-estado').value,notas:document.getElementById('cli-notas').value.trim(),resumen:document.getElementById('cli-resumen').value.trim(),fuente:document.getElementById('cli-fuente').value.trim()||'manual'};
+  if(!payload.nombre){toast('Ingresá el nombre');return;}
+  // "Calificado ⭐" del selector = estado Consulta + la marca avisado_calif prendida.
+  // Si elegís "Consulta inicial" a secas, se apaga la marca (así se puede volver atrás).
+  if(payload.estado==='calificado'){ payload.estado='consulta'; payload.avisado_calif=true; }
+  else if(payload.estado==='consulta'){ payload.avisado_calif=false; }
+  // Fecha de envío del presupuesto: se sella la PRIMERA vez que el lead pasa a "enviado" (no se pisa después).
+  if(payload.estado==='enviado'){
+    var _prev = id ? (clientes||[]).find(function(x){return String(x.id)===String(id);}) : null;
+    payload.enviado_at = (_prev && _prev.enviado_at) ? _prev.enviado_at : new Date().toISOString();
+  }
+  setSyncState('loading');
+  let error;
+  if(id){({error}=await db.from('enl_clientes').update(payload).eq('id',id));}
+  else{({error}=await db.from('enl_clientes').insert(payload));}
+  closeModal('modal-cliente');
+  if(!error){await loadClientes();toast('Guardado ✓');setSyncState('ok');}
+  else{setSyncState('error');toast('⚠ No se pudo guardar');}
+}
+
+async function deleteCliente() {
+  const id=document.getElementById('cli-id').value;
+  if(!id||!confirm('¿Eliminar?'))return;
+  await db.from('enl_clientes').delete().eq('id',id);
+  closeModal('modal-cliente'); await loadClientes(); toast('Eliminado');
+}
+
+// ══ VOZ CLIENTES ══
+let _vcRec=null, _vcActive=false, _vcText='';
+
+function startVozCliente(){clearVozCli();document.getElementById('modal-voz-cli').style.display='flex';}
+function toggleVozCli(){_vcActive?stopVozCli():startVozRecCli();}
+
+function startVozRecCli(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('Usá Chrome para reconocimiento de voz');return;}
+  _vcText='';_vcActive=true;
+  const btn=document.getElementById('voz-cli-btn');
+  btn.classList.add('voz-recording');btn.textContent='⏹';
+  document.getElementById('voz-cli-status').textContent='🔴 Escuchando...';
+  document.getElementById('voz-cli-transcript').style.display='none';
+  document.getElementById('voz-cli-preview').style.display='none';
+  _vcRec=new SR();_vcRec.lang='es-AR';_vcRec.continuous=true;_vcRec.interimResults=true;
+  _vcRec.onresult=e=>{
+    let f='',i='';
+    for(let x=e.resultIndex;x<e.results.length;x++){if(e.results[x].isFinal)f+=e.results[x][0].transcript;else i+=e.results[x][0].transcript;}
+    if(f)_vcText+=f;
+    document.getElementById('voz-cli-transcript-text').textContent=_vcText+i;
+    document.getElementById('voz-cli-transcript').style.display='block';
+  };
+  _vcRec.onerror=e=>{stopVozCli();document.getElementById('voz-cli-status').textContent='⚠ Error: '+e.error;};
+  _vcRec.onend=()=>{
+    _vcActive=false;
+    const b2=document.getElementById('voz-cli-btn');
+    b2.classList.remove('voz-recording');b2.textContent='🎤';
+    const t=_vcText.trim();
+    if(t.length>2)processVozCli(t);
+    else document.getElementById('voz-cli-status').textContent='No se detectó voz. Intentá de nuevo.';
+  };
+  _vcRec.start();
+}
+
+function stopVozCli(){_vcActive=false;document.getElementById('voz-cli-status').textContent='⏳ Procesando...';if(_vcRec)try{_vcRec.stop();}catch(e){}}
+
+async function processVozCli(text){
+  const status=document.getElementById('voz-cli-status');
+  status.textContent='Interpretando...';
+  function show(v){
+    document.getElementById('vc-nombre').value=v.nombre||text;
+    document.getElementById('vc-contacto').value=v.contacto||'';
+    const ts=document.getElementById('vc-tipo');
+    ts.selectedIndex=0;
+    if(v.tipo)[...ts.options].forEach(o=>{if(o.value.toLowerCase().includes(v.tipo.toLowerCase()))ts.value=o.value;});
+    document.getElementById('vc-estado').value=v.estado||'consulta';
+    document.getElementById('vc-notas').value=v.notas||'';
+    document.getElementById('voz-cli-preview').style.display='block';
+    document.getElementById('voz-cli-clear').style.display='inline';
+  }
+  // Se interpreta en el navegador, sin IA: poner una clave de IA acá la dejaría pública.
+  {
+    const t=text.toLowerCase();
+    const tipoSys=normalizarTipoCliente(text)!==text ? normalizarTipoCliente(text) : '';
+    const estCli = /cotiz/i.test(t)?'cotizando'
+      :/presupuesto enviado|mandé|le mandé/i.test(t)?'enviado'
+      :/cerrado|compró|vendido/i.test(t)?'cerrado'
+      :/perdido|no quiso|desistió/i.test(t)?'perdido':'consulta';
+    // Teléfono: el primer bloque de 8 a 13 dígitos, aunque venga dictado con espacios o guiones
+    const mTel = text.match(/\+?\d[\d\s().-]{6,}\d/);
+    const telCli = mTel && mTel[0].replace(/\D/g,'').length >= 8 ? mTel[0].trim() : '';
+    // Nombre: lo que queda antes del teléfono o del pedido, sin las palabras de relleno
+    let nombreCli = (telCli ? text.replace(telCli,' | ') : text)
+      .replace(/(^|\s)(tel[eé]fono|tel|celular|n[uú]mero|whatsapp)(?=[\s:|]|$).*/i,'')
+      .replace(/(^|\s)(quiere|necesita|busca|pide|consulta por|interesad[oa] en|me llam[oó]|me contact[oó])(?=\s|$).*/i,'')
+      .split('|')[0]
+      .replace(/^\s*(nuevo |nueva )?(cliente|consulta|lead|contacto)(?=[\s:,])[\s:,]*(de |se llama )?/i,'')
+      .replace(/\b(cotizando|presupuesto enviado|cerrado|perdido)\b/gi,'')
+      .replace(/[\s,.:]+$/,'').replace(/\s{2,}/g,' ').trim();
+    if (nombreCli.length < 2) nombreCli = text.split(/\s+/).slice(0,3).join(' ');
+    show({nombre:nombreCli,contacto:telCli,tipo:tipoSys,estado:estCli,notas:text});
+    status.textContent='✏️ Completá los campos y guardá';
+  }
+}
+
+async function saveVozCli(){
+  const payload={nombre:document.getElementById('vc-nombre').value.trim(),contacto:document.getElementById('vc-contacto').value.trim(),
+    tipo:document.getElementById('vc-tipo').value,estado:document.getElementById('vc-estado').value,
+    notas:document.getElementById('vc-notas').value.trim()};
+  if(!payload.nombre){alert('Escribí el nombre');return;}
+  setSyncState('loading');
+  const{error}=await db.from('enl_clientes').insert(payload);
+  document.getElementById('modal-voz-cli').style.display='none';
+  if(!error){await loadClientes();toast('Cliente guardado ✓');}
+  else{setSyncState('error');toast('Error al guardar');}
+}
+
+function clearVozCli(){_vcText='';_vcActive=false;if(_vcRec)try{_vcRec.abort();}catch(e){}
+  const b=document.getElementById('voz-cli-btn');if(b){b.classList.remove('voz-recording');b.textContent='🎤';}
+  document.getElementById('voz-cli-status').textContent='';
+  document.getElementById('voz-cli-transcript').style.display='none';
+  document.getElementById('voz-cli-preview').style.display='none';
+  document.getElementById('voz-cli-clear').style.display='none';}
+
+
+
+
+// ── INICIO ──
+async function init(){
+  llenarSelectTipos();
+  setSyncState('ok');
+  try { await Promise.all([loadClientes(), loadAdjuntos()]); } catch(e){ setSyncState('error'); }
+  // Realtime + respaldo: se arman UNA SOLA VEZ por carga de página. init() corre en cada login; sin
+  // este candado se apilan temporizadores y se dispara el tráfico de Supabase (egress).
+  if (window._leadsLiveSetup) return;
+  window._leadsLiveSetup = true;
+  try {
+    db.channel('leads_live').on('postgres_changes', { event:'INSERT', schema:'public', table:'enl_clientes' }, function(){
+      loadClientes(); toast('🔔 ¡Nuevo lead recibido!');
+    }).subscribe();
+  } catch(e){ console.warn('Realtime no disponible:', e); }
+  // Cada 3 min, solo con la pestaña visible y sesión iniciada, y en modo liviano (sin Cerrados ni Perdidos).
+  setInterval(function(){ if (document.visibilityState==='visible' && _permUser) loadClientes(true); }, 180000);
+}
+
+</script>
+</body>
+</html>

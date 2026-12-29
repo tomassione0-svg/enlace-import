@@ -16,12 +16,12 @@
 - Mail: info@enlace.com.ar
 
 ## Cómo trabaja
-1. Analizamos tu producto: Nos pasás un link, una foto o una descripción. Vemos si conviene traerlo, qué exige para entrar al país y qué cantidad tiene sentido.
-2. Elegimos la fábrica: Buscamos al proveedor o revisamos el que ya tenés. Pedimos los datos que después evitan sorpresas: materiales, medidas y embalaje.
-3. Vemos la muestra: Coordinamos la muestra para que confirmes el producto antes de comprar la cantidad completa.
-4. Lo traemos: Nos ocupamos del flete, la documentación y la aduana. No tenés que ser importador.
-5. Verificamos la carga: Controlamos que haya llegado lo que se pidió antes de entregártela.
-6. Lo recibís con factura: La mercadería llega a tu depósito, lista para usar o vender.
+1. Analizamos tu producto: Con un link, una foto o una descripción evaluamos si conviene importarlo, qué requisitos tiene y qué cantidad es razonable.
+2. Seleccionamos la fábrica: Buscamos al proveedor o revisamos el que ya tenés. Definimos materiales, medidas y embalaje antes de avanzar.
+3. Validamos la muestra: Coordinamos una muestra para que apruebes el producto antes de comprar la cantidad completa.
+4. Gestionamos la importación: Nos ocupamos del flete, la documentación y la aduana. No necesitás ser importador.
+5. Controlamos la carga: Verificamos que haya llegado lo que se pidió antes de la entrega.
+6. Entregamos con factura: La mercadería llega a tu depósito, lista para usar o vender.
 
 ## Casos reales
 - Módulos habitacionales: 5 contenedores, una sola operación. Mover cinco contenedores a la vez y que todo llegara junto hasta el terreno. Visitamos la fábrica, elegimos al proveedor, resolvimos las certificaciones en origen y coordinamos el viaje, la aduana y la grúa. Los módulos se descargaron y se entregaron en destino.
@@ -40,7 +40,7 @@
 
 ## Páginas
 - [Importación llave en mano para pymes argentinas | Enlace Import](index.html): Importá productos de cualquier rubro y desde cualquier país. Buscamos la fábrica, hacemos la importación, controlamos la carga y la entregamos con factura.
-- [Cómo trabajamos | Enlace Import](como-trabajamos.html): Los seis pasos de una importación con Enlace, cómo cuidamos tu compra, un ejemplo de costo y cuándo conviene importar.
+- [Cómo trabajamos | Enlace Import](como-trabajamos.html): Los seis pasos de una importación con Enlace, qué hacés vos, qué hacemos nosotros, cómo cuidamos tu compra y cuándo conviene importar.
 - [Casos reales de importación | Enlace Import](casos.html): Módulos habitacionales, maquinaria, piedra natural, colchones y productos con marca propia: qué trajimos y cómo resolvimos cada importación.
 - [Importar equipos de estética en Argentina | Enlace Import](estetica.html): Traemos aparatología, camillas y mobiliario para tu centro de estética. Vemos si necesita autorización, coordinamos la muestra y entregamos con factura.
 - [Importar maquinaria agrícola en Argentina | Enlace Import](agro.html): Traemos implementos, repuestos y herramientas para el agro. Buscamos la fábrica, revisamos medidas y materiales, y entregamos con factura.
@@ -48,6 +48,7 @@
 - [Importar paneles solares e inversores en Argentina | Enlace](energia.html): Traemos paneles solares, baterías, inversores y accesorios para tu empresa. Revisamos fichas técnicas y certificados, y entregamos con factura.
 - [Cuánto cuesta importar un producto a Argentina | Enlace](cuanto-cuesta-importar.html): Qué compone el costo de importar a Argentina: producto, flete, aduana, impuestos, gastos locales y entrega. Y qué datos hacen falta para calcularlo.
 - [Calculadora de costos de importación en Argentina | Enlace](calculadora.html): Calculá cuánto te sale cada unidad importada, puesta en tu depósito: flete, derechos, tasa e IVA. Comparalo con lo que pagás hoy. Gratis y sin dejar datos.
+- [Buscar un producto por foto para importar | Enlace](buscar-por-foto.html): Subí una foto del producto y encontrá quién lo vende, con qué nombre y a qué precio se publica. Después calculá cuánto cuesta importarlo. Gratis.
 - [Cómo importar sin ser importador en Argentina | Enlace](importar-sin-ser-importador.html): Si no estás inscripto como importador, una empresa puede hacer la importación por vos. Compará las dos opciones y mirá cuándo conviene cada una.
 - [Preguntas frecuentes sobre importar | Enlace Import](preguntas.html): Respuestas claras sobre importar a Argentina: qué hace falta, cuánto cuesta, contenedor compartido, etiquetado, Zona Franca y factura.
 
@@ -66,7 +67,7 @@ El despachante se ocupa del trámite ante la aduana. Enlace se ocupa de toda la 
 Toda la operación: búsqueda y verificación del proveedor, muestra, seguimiento de la producción, control de calidad, flete y seguro, certificaciones, aduana y entrega en tu depósito. Tratás con un solo equipo de principio a fin.
 
 ### ¿Tengo que ser importador para trabajar con ustedes?
-No. Si no estás inscripto como importador o no querés meterte en comercio exterior, la importación la hacemos nosotros y vos recibís la mercadería con factura.
+No. Si no estás inscripto como importador o preferís no ocuparte del comercio exterior, la importación la hacemos nosotros y vos recibís la mercadería con factura.
 
 ### ¿Qué necesito para pedir una cotización?
 Un link, una foto o una descripción del producto, la cantidad que pensás traer y dónde lo querés recibir. Si no sabés la cantidad, lo vemos juntos.
@@ -75,7 +76,7 @@ Un link, una foto o una descripción del producto, la cantidad que pensás traer
 De cualquier país. La mayoría de los casos que mostramos son de China, y también trajimos piedra natural de Turquía. Si ya tenés un proveedor en otro lugar, trabajamos con él.
 
 ### ¿Qué productos traen?
-De todos los rubros. Nos especializamos en estética, agro, minería y energía, y también traemos otros productos para negocios, como una máquina láser para grabar botellas. El producto tiene que justificar la operación: las cosas muy chicas o de poco valor no suelen convenir.
+De todos los rubros. Nos especializamos en estética, agro, minería y energía, y también traemos otros productos para negocios, como una máquina láser para grabar botellas. El producto tiene que justificar la operación: los artículos muy chicos o de poco valor no suelen convenir.
 
 ### ¿Tengo que tener el proveedor elegido?
 No. Si ya tenés uno, lo revisamos. Si no, lo buscamos nosotros a partir de lo que necesitás.

@@ -26,7 +26,7 @@ footer{max-width:1200px;margin:52px auto 0;padding:22px 20px 40px;color:var(--s)
 @media(max-width:980px){.dos,.cols,.uno{grid-template-columns:minmax(0,1fr);gap:20px}.fila{grid-template-columns:minmax(0,1fr);gap:24px}.fila .p:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-25px}}
 @media(max-width:620px){thead{display:none}tr{display:block;border-bottom:1px solid var(--l);padding:12px 0}td{display:block;border:0;padding:3px 0}}
 .cols .g.bot{box-shadow:0 1px 2px #0002}
-</style></head><body>
+.ops small{flex-basis:100%;color:#6b625a;font-size:13px}.ops .sim{border-style:dashed;background:none}</style></head><body>
 <header><div><h1>Flujo del bot de Enlace</h1><p>Saludo, preguntas de a una y un cierre que lista todo. Todo en texto y botones. Es igual en WhatsApp e Instagram. Todavía no está conectado: es para revisar.</p></div></header>
 <main>
 <section><h2>Probalo como si fueras el cliente</h2><p class="b">Tocá los botones o escribí. Al lado ves cómo queda clasificado. Es una prueba simple: el bot real entiende mejor lo que escriben.</p>
@@ -34,33 +34,29 @@ footer{max-width:1200px;margin:52px auto 0;padding:22px 20px 40px;color:var(--s)
 <div class="tel" id="tel"><div class="top"><span>Enlace Import</span><button type="button" id="otra">Empezar de nuevo</button></div><div id="chat" aria-live="polite"></div><div class="ops" id="ops"></div><form id="f"><input id="t" aria-label="Tu mensaje" placeholder="Escribí tu mensaje" autocomplete="off"><button>Enviar</button></form></div></div>
 <div class="ficha"><h3>Ficha en el CRM</h3><div id="ets" style="margin-top:12px"></div><dl id="datos"></dl><p id="sig" style="margin:16px 0 0"></p></div></div></section>
 
-<section><h2>El mapa completo</h2><p class="b">Cinco preguntas y el cierre. Una más solo en algunos rubros. El cliente puede tocar los botones, poner el número o escribir.</p>
+<section><h2>El mapa completo</h2><p class="b">Cuatro pasos y el cierre. El cliente puede tocar los botones, poner el número o escribir.</p>
 <div class="map"><div class="fila">
-<div class="p o"><b>Saludo</b><span>Y abajo la primera pregunta: ¿ya realizaste alguna importación?</span></div>
-<div class="p"><b>¿A dónde y para quién?</b><span>Localidad, provincia y empresa. Antes, una línea según si ya importó.</span></div>
-<div class="p"><b>¿Qué y cuántas?</b><span>Producto y cantidad. Puede mandar link o foto. Si no sabe la cantidad, sigue igual.</span></div>
-<div class="p"><b>¿Para cuándo?</b><span>Antes, una pregunta más si es estética, eléctrico, agro o repuestos.</span></div>
-<div class="p"><b>¿Contás con proveedor?</b><span>Sí, ya tengo · No, necesito buscar</span></div>
+<div class="p o"><b>¿Sos importador?</b><span>Mara saluda y da tres opciones: soy importador, no soy importador o consulta general.</span></div>
+<div class="p"><b>Costo de referencia</b><span>Importador: FOB más 80%, sin el crédito fiscal. No importador: FOB más 120%, más IVA. ¿Querés avanzar?</span></div>
+<div class="p"><b>¿Tenés enlace, packing list o proforma?</b><span>Lo manda y sigue. Si no tiene, escribe qué quiere traer y lo buscan ustedes. La cantidad se pregunta solo con un enlace.</span></div>
+<div class="p"><b>¿De dónde sos?</b><span>Para calcular el traslado del puerto a su domicilio.</span></div>
 <div class="p f"><b>Cierre</b><span>La lista con todos los datos y qué sigue.</span></div></div></div>
 <div class="cols" style="margin-top:26px"><div class="caja"><h3>Así queda el cierre</h3><div class="g bot" style="max-width:none">Perfecto, Ana. Ya tenemos toda la información necesaria:
 
-• <b>Experiencia:</b> Primera importación
-• <b>Empresa:</b> Casa Norte
+• <b>Importador:</b> No
 • <b>Producto:</b> Termos de acero de 1 litro
 • <b>Cantidad:</b> 500 unidades
+• <b>Documentación:</b> Enlace de la publicación
 • <b>Destino:</b> Rosario, Santa Fe
-• <b>Fecha:</b> De 2 a 4 meses
-• <b>Proveedor:</b> Hay que buscarlo
-• <b>Archivos:</b> 1 foto
 
 <span id="fincierre"></span></div></div>
-<div class="caja"><h3>Casos especiales</h3><ul><li><b>Tiene una consulta:</b> se le contesta corto y se le ofrece ver un producto.</li><li><b>Ya contó su caso:</b> no se le repite nada, se pregunta solo lo que falta.</li><li><b>Pide una persona:</b> el bot corta ahí y les avisa.</li><li><b>Quiere venderles algo:</b> una respuesta amable y no sigue.</li><li><b>Ya importa y solo quiere flete o despacho:</b> se lo deriva a @gp.comex.</li><li><b>Por Instagram:</b> antes del cierre se le pide el WhatsApp, una sola vez.</li><li><b>Dice "gracias" después del cierre:</b> una línea y se despide.</li></ul></div></div></section>
+<div class="caja"><h3>Casos especiales</h3><ul><li><b>Consulta general:</b> se le contesta lo que pregunta, las veces que haga falta, y después se lo invita a ver un producto.</li><li><b>Pregunta algo en el medio:</b> Mara contesta y retoma donde estaban.</li><li><b>No quiere avanzar:</b> se despide bien y no insiste.</li><li><b>No sabe qué es el packing list o la proforma:</b> se lo explica en dos líneas.</li><li><b>El proveedor tarda:</b> puede mandar lo que tenga, aunque sea una foto del presupuesto, y se sigue igual.</li><li><b>Ya contó su caso:</b> no se le repite nada, se pregunta solo lo que falta.</li><li><b>Pide una persona:</b> el bot corta ahí y les avisa.</li><li><b>Quiere venderles algo:</b> una respuesta amable y no sigue.</li><li><b>Ya importa y solo quiere flete o despacho:</b> se lo deriva a @gp.comex.</li><li><b>Por Instagram:</b> antes del cierre se le pide el WhatsApp, una sola vez.</li><li><b>Dice "gracias" después del cierre:</b> una línea y se despide.</li></ul></div></div></section>
 
 <section><h2>Los mensajes, palabra por palabra</h2><p class="b">Esto es lo que lee el cliente. Anotá lo que cambiarías.</p>
 <table><thead><tr><th>Momento</th><th>Mensaje</th><th>Botones</th></tr></thead><tbody id="guiones"></tbody></table></section>
 
 <section><h2>Lo que pregunta una persona, no el bot</h2><p class="b">Va en la llamada o el chat con Gaby o Tomás. Pedir todo esto de entrada espanta al cliente.</p>
-<div class="cols"><div class="caja"><h3>Al cliente</h3><ul><li>Razón social, CUIT y condición frente al IVA.</li><li>¿Es para revender o para uso propio?</li><li>¿Cuánto paga hoy por esto, o cuánto quiere pagar?</li><li>¿Es una compra única o la va a repetir?</li><li>¿Cómo piensa pagar: pesos o dólares, anticipo y saldo?</li><li>Medidas, material, potencia y si acepta alternativas.</li><li>¿Quiere una muestra antes?</li></ul></div>
+<div class="cols"><div class="caja"><h3>Al cliente</h3><ul><li>Razón social, CUIT y condición frente al IVA.</li><li>¿Para qué fecha lo necesita?</li><li>Permisos según el rubro: ANMAT, seguridad eléctrica, nuevo o usado.</li><li>¿Es para revender o para uso propio?</li><li>¿Cuánto paga hoy por esto, o cuánto quiere pagar?</li><li>¿Es una compra única o la va a repetir?</li><li>¿Cómo piensa pagar: pesos o dólares, anticipo y saldo?</li><li>Medidas, material, potencia y si acepta alternativas.</li><li>¿Quiere una muestra antes?</li></ul></div>
 <div class="caja"><h3>Al proveedor y al despachante</h3><ul><li>Proforma: precio, moneda, Incoterm y puerto de salida.</li><li>Peso bruto, volumen y cantidad de bultos.</li><li>Plazo de producción y validez de la oferta.</li><li>Hoja de seguridad si hay baterías, líquidos o químicos.</li><li>Posición arancelaria y permisos: los confirma el despachante.</li></ul><p style="margin:12px 0 0">Con lo del bot sale una <b>estimación</b>. Con esto, la <b>cotización firme</b>.</p></div></div></section>
 
 <section><h2>Cómo queda clasificado</h2><p class="b">Cada persona lleva dos etiquetas: si importa o no, y qué tan lista está.</p>
@@ -71,15 +67,16 @@ footer{max-width:1200px;margin:52px auto 0;padding:22px 20px 40px;color:var(--s)
 <tr><td><span class="et gr">No da por tamaño</span></td><td>Algo muy chico o de poco valor.</td><td>Por ahora lo marcan ustedes a mano. Con un mínimo definido, lo puede marcar el bot.</td></tr>
 <tr><td><span class="et gr">Proveedor</span></td><td>Quiere venderles algo.</td><td>Una respuesta amable y el bot no sigue.</td></tr></tbody></table></section>
 
-<section class="cols"><div class="caja"><h3>Reglas para que no aburra</h3><ul><li>Una pregunta por mensaje, de una o dos líneas.</li><li>Si ya contó algo, no se lo vuelve a preguntar. "Quiero 500 termos para Rosario" saltea tres preguntas.</li><li>Puede escribir en vez de tocar un botón.</li><li>Si pide una persona, el bot corta ahí y avisa.</li><li>Si deja de contestar, un solo recordatorio a las 2 horas.</li><li>Nunca da un precio ni asegura un plazo.</li></ul></div>
-<div class="caja"><h3>Para definir entre los dos</h3><ul><li>¿Confirma que a GP Comex van solo los que piden flete o despacho suelto?</li><li>¿Quién paga las muestras?</li><li>¿Hay una compra mínima?</li><li>¿En cuánto tiempo contesta el equipo?</li><li>¿Queda Mara como nombre del asistente?</li><li>Las respuestas a las consultas más comunes: pago, plazo, muestras y factura.</li></ul></div></section>
+<section class="cols"><div class="caja"><h3>Reglas para que no aburra</h3><ul><li>Una pregunta por mensaje.</li><li>Si ya contó algo, no se lo vuelve a preguntar. "Quiero 500 termos para Rosario" ya deja listos el producto, la cantidad y el destino.</li><li>Puede escribir en vez de tocar un botón.</li><li>Si pide una persona, el bot corta ahí y avisa.</li><li>Si deja de contestar, un solo recordatorio, a partir de las 4 horas y de 9 a 18.</li><li>Solo da el costo de referencia (80% o 120%). Nunca cotiza un producto ni asegura un plazo.</li></ul></div>
+<div class="caja"><h3>Para definir entre los dos</h3><ul><li>¿Confirma que a GP Comex van solo los que piden flete o despacho suelto?</li><li>¿Quién paga las muestras?</li><li>¿Hay una compra mínima?</li><li>¿En cuánto tiempo contesta el equipo?</li><li>¿El 80% y el 120% ya incluyen el honorario de Enlace y las certificaciones?</li><li>Las respuestas a las consultas más comunes: pago, plazo, muestras y factura.</li></ul></div></section>
 </main>
 <footer>De dónde salen las decisiones: varias guías de empresas de mensajería recomiendan entre 3 y 6 preguntas y botones para las simples (<a href="https://resources.rework.com/guides/chat-funnel-setup/conversational-qualification">Rework</a>, <a href="https://www.codewords.ai/blog/whatsapp-lead-qualification-bots.md">CodeWords</a>). Son recomendaciones, no estudios. WhatsApp permite hasta 3 botones por mensaje (<a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages">Meta</a>), e Instagram, textos de hasta 20 letras por botón (<a href="https://developers.facebook.com/documentation/business-messaging/instagram-messaging/features/quick-replies">Meta</a>).</footer>
 <script>
 const $=s=>document.querySelector(s),chat=$('#chat'),ops=$('#ops');let canal='wa',paso,d;
-const A={"saludo": "Hola, gracias por comunicarte con Enlace Import. Soy Mara, asistente virtual de la empresa.", "nunca": "Perfecto. No necesitás ser importador: nos ocupamos de buscar la fábrica, gestionar los trámites y entregar la mercadería en tu depósito, con factura.", "yaimporta": "Perfecto. Entonces avanzamos directamente con los datos de la operación.", "cierre": "El equipo de Enlace Import va a analizar tu caso y se va a comunicar con vos a la brevedad para enviarte una primera estimación, con todos los costos hasta tu depósito. La cotización definitiva se confirma con los datos del proveedor. Si querés agregar un enlace, una foto o la cotización de tu proveedor, podés enviarlo por este medio."};
-const exp=v=>{const x=v.toLowerCase().trim();return /consulta|pregunta|duda|\?|^3$/.test(x)?'Consulta':/^no\b|nunca|primera|^2$/.test(x)?'No importa':'Ya importa'};
-const EX=['Sí, ya importé','No, nunca importé','Tengo una consulta'];
+const A={"saludo": "Hola, ¿cómo estás? Soy Mara, asistente virtual de Enlace Import. Gracias por comunicarte con nosotros.", "nunca": "Perfecto. No necesitás ser importador: nos ocupamos de la operación completa.\n\nComo referencia, el producto puesto en Argentina cuesta aproximadamente su valor FOB más un 120%, más IVA. El FOB es el precio del producto cargado en el puerto de origen. Por ejemplo, un producto de USD 1.000 FOB queda en unos USD 2.200 más IVA.\n\nEs un valor orientativo: el definitivo depende del producto, la cantidad y el origen.", "yaimporta": "Perfecto. Como referencia, el producto puesto en Argentina cuesta aproximadamente su valor FOB más un 80%, ya descontado el crédito fiscal. Por ejemplo, un producto de USD 1.000 FOB queda en unos USD 1.800.\n\nEs un valor orientativo: el definitivo depende del producto, la cantidad y el origen.", "cierre": "El equipo de Enlace Import va a analizar tu caso y se va a comunicar con vos a la brevedad para enviarte una primera estimación, con todos los costos hasta tu depósito. La cotización definitiva se confirma con el packing list y la factura proforma. Si querés agregar un enlace, una foto o un documento, podés enviarlo por este medio."};
+const exp=v=>{const x=v.toLowerCase().trim();return /^no\b|nunca|primera|^2$/.test(x)?'No importador':/consulta|pregunta|duda|\?|^3$/.test(x)?'Consulta':'Importador'};
+const EX=['Soy importador','No soy importador','Consulta general'],AV=['Sí, avancemos','Tengo una duda','No por ahora'];
+const si=v=>/^s[ií](?![a-záéíóúñ])|avan|^1$/i.test(v.trim());
 // Separa cantidad y producto: "maquinas dos", "2 máquinas", "una docena de termos de 1 litro"
 const NUM={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,doce:12,quince:15,veinte:20,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100,doscientos:200,doscientas:200,trescientos:300,trescientas:300,quinientos:500,quinientas:500,mil:1000,par:2,docena:12,docenas:12};
 function separar(v){if(/https?:/.test(v))return['',v];const ps=v.trim().split(/\s+/),lim=x=>(x||'').toLowerCase().replace(/[.,;:!]+$/,''),medida=/^(litros?|lts?|l|ml|cm|mm|m|metros?|kg|kilos?|w|kw|v|volts?|hp|pulgadas?)$/;
@@ -90,39 +87,47 @@ function separar(v){if(/https?:/.test(v))return['',v];const ps=v.trim().split(/\
   const q=[...ps.slice(0,i),...ps.slice(f)].join(' ').replace(/^(hola,?\s*)?(quiero|necesito|busco)(\s+(traer|importar))?\s+/i,'').replace(/[\s,]+$/,'');
   return[n.toLocaleString('es-AR',{useGrouping:'always'})+(n===1?' unidad':' unidades'),q&&q[0].toUpperCase()+q.slice(1)]}
  return['',v]}
-const SN=['Ya está gestionado','Hay que gestionarlo','No lo sé'],RUB=[
- [/repuesto|autoparte/i,'Equipo','¿Cuál es la marca y el modelo del equipo? Si tenés una foto de la placa o de la pieza, podés enviarla por este medio.',[],'Repuestos'],
- [/depila|radiofrecuencia|luz pulsada|\bipl\b|hifu|crio|est[eé]tic/i,'Registro ANMAT','¿El registro ANMAT del equipo ya está gestionado o hay que gestionarlo?',SN,'Equipos de estética'],
- [/tractor|cosechadora|sembradora|pulverizadora|tolva|agr[ií]col/i,'Estado','¿La maquinaria es nueva o usada?',['Nueva','Usada'],'Maquinaria agrícola'],
- [/panel|inversor|bater[ií]a|el[eé]ctric|solar|cargador|generador|taladro|l[aá]mpara|\bled\b/i,'Seguridad eléctrica','¿El certificado de seguridad eléctrica del producto ya está gestionado o hay que gestionarlo?',SN,'Eléctricos y energía']];
-const rubro=()=>{const x=RUB.find(r=>r[0].test(d.producto||''));return x&&{e:x[1],t:x[2],o:x[3]}},trasCant=()=>rubro()?'rubro':'fecha';
+const cant=v=>{const [n,q]=separar(v);if(n)d.cantidad=n;return q||v};
 const P={
- inicio:{a:'saludo',t:'Para comenzar, ¿ya realizaste alguna importación?',o:EX,r:v=>{d.perfil=exp(v);return d.perfil==='Consulta'?'consulta':'destino'}},
- destino:{a:()=>d.perfil==='No importa'?'nunca':'yaimporta',t:'¿En qué localidad y provincia recibirías la mercadería, y para qué empresa es?',o:[],r:v=>{const m=v.match(/^(.*?)[\s,.;]*\b(?:para|empresa)\s+(?:la empresa\s+|es\s+)?(.+)$/i);if(m&&m[1]){d.destino=m[1];d.empresa=m[2];return'producto'}d.destino=v;return'empresa'}},
- empresa:{t:'¿Para qué empresa es la importación?',o:['Todavía sin empresa'],r:v=>{d.empresa=v;return'producto'}},
- producto:{t:'¿Qué producto querés importar y en qué cantidad estimada? Si tenés un enlace o una foto, podés enviarlo por este medio.',o:[],r:v=>{const [c,q]=separar(v);d.producto=q||v;if(c){d.cantidad=c;return trasCant()}return'cantidad'}},
- cantidad:{t:'¿Qué cantidad estimás importar?',o:['Una unidad','A definir'],r:v=>{d.cantidad=/no s[eé]|ni idea/i.test(v)?'A definir':separar(v)[0]||v;return trasCant()}},
- rubro:{t:()=>rubro().t,o:()=>rubro().o,r:v=>{const n=+v,o=rubro().o;d.rubro=o[n-1]||(o===SN&&/^s[ií]\b/i.test(v)?SN[0]:o===SN&&/^no$/i.test(v.trim())?SN[1]:v);return'fecha'}},
- fecha:{t:'¿Para qué fecha necesitás la mercadería?',o:['Menos de 2 meses','De 2 a 4 meses','Sin fecha definida'],r:v=>{d.fecha=v;return'proveedor'}},
- proveedor:{t:'¿Ya contás con un proveedor?',o:['Sí, ya tengo','No, necesito buscar'],r:v=>{d.proveedor=/^s[ií]|tengo|^1$/i.test(v)&&!/^no/i.test(v)?'Ya tiene':'Hay que buscarlo';return canal==='ig'?'tel':'fin'}},
+ inicio:{a:'saludo',t:'Para orientarte mejor, ¿sos importador?',o:EX,r:v=>{d.perfil=exp(v);return d.perfil==='Consulta'?'consulta':'costo'}},
+ costo:{a:()=>d.perfil==='Importador'?'yaimporta':'nunca',t:'Teniendo eso en cuenta, ¿querés avanzar?',o:AV,r:v=>/duda|\?|^2$/i.test(v)?'duda':/^no\b|^3$/i.test(v.trim())?'noav':'docs'},
+ duda:{t:'Por supuesto. ¿Cuál es tu duda?',o:[],r:v=>{d.consulta=v;return'trasduda'}},
+ trasduda:{t:'(Acá Mara contesta la duda.)\n\n¿Querés avanzar?',o:[AV[0],AV[2]],r:v=>si(v)?'docs':'noav'},
+ docs:{t:'Perfecto. Envianos por este medio el enlace de la publicación, el packing list o la factura proforma. Si todavía no tenés ninguno, indicanos qué producto querés traer y en qué cantidad.',sim:['📎 Enlace','📎 Packing list','📎 Proforma'],o:[],r:v=>docs(v)},
+ queson:{t:'El packing list detalla los productos, las unidades, los pesos y las medidas. La factura proforma indica el valor unitario en dólares y si el precio es EXW o FOB. Los dos los envía el proveedor. Si no los tenés, alcanza con el enlace del producto.',sim:['📎 Enlace','📎 Packing list','📎 Proforma'],o:[],r:v=>docs(v)},
+ espera:{t:'Perfecto. Quedamos a la espera del archivo o el enlace.',sim:['📎 Enlace','📎 Packing list','📎 Proforma'],o:[],r:v=>docs(v)},
+ tarda:{t:'Podés enviar lo que tengas, aunque sea una foto del presupuesto. Mientras tanto, ¿qué producto es y qué cantidad estimás importar?',o:[],r:v=>{d.docs='Pendiente de envío';d.producto=cant(v);return'destino'}},
+ cantidad:{t:'Excelente. ¿Qué cantidad estimás importar?',o:['Una unidad','A definir'],r:v=>{d.cantidad=/no s[eé]|ni idea/i.test(v)?'A definir':separar(v)[0]||v;return'destino'}},
+ producto:{t:'¿Qué producto te interesa traer y en qué cantidad estimada? Nosotros nos ocupamos de buscarlo.',o:[],r:v=>{d.docs='Nuestro equipo busca el producto';d.producto=cant(v);return d.cantidad?'destino':'cantidad2'}},
+ cantidad2:{t:'¿Qué cantidad estimás importar?',o:['Una unidad','A definir'],r:v=>P.cantidad.r(v)},
+ destino:{t:()=>(d.exc?'Excelente. ':'')+'¿De dónde sos? Con la localidad y la provincia calculamos el traslado desde el puerto hasta tu domicilio.',o:[],r:v=>{d.destino=v;return canal==='ig'?'tel':'fin'}},
  tel:{t:'Por último, ¿a qué número de WhatsApp podemos contactarte?',o:['Prefiero Instagram'],r:v=>{d.whatsapp=v;return'fin'}},
  consulta:{t:'Por supuesto. ¿Cuál es tu consulta?',o:[],r:v=>{d.consulta=v;return'resp'}},
- resp:{t:'(Acá va la respuesta corta que confirme Gaby.)\n\n¿Querés que analicemos la importación de un producto?',o:['Sí, avancemos','No, gracias'],r:v=>{if(/^s[ií]|^1$/i.test(v)){d.perfil='';return'otra'}return'chau'}},
- otra:{t:'Perfecto. ¿Ya realizaste alguna importación?',o:EX.slice(0,2),r:v=>{d.perfil=exp(v)==='No importa'?'No importa':'Ya importa';return'destino'}},
- fin:{t:()=>'Perfecto. Ya tenemos toda la información necesaria:\n\n'+[['Experiencia',d.perfil==='No importa'?'Primera importación':'Ya importa'],['Empresa',/sin empresa/i.test(d.empresa)?'':d.empresa],['Producto',d.producto],['Cantidad',d.cantidad],[rubro()?.e,d.rubro],['Destino',d.destino],['Fecha',d.fecha],['Proveedor',d.proveedor]].filter(x=>x[1]).map(([a,b])=>`• ${a}: ${b}`).join('\n')+'\n\n'+A.cierre,o:[]},
+ resp:{t:'(Acá Mara contesta la consulta.)\n\n¿Querés que analicemos la importación de un producto?',o:['Sí, avancemos','No, gracias'],r:v=>{if(si(v)){d.perfil='';return'otra'}return/^no\b|^2$/i.test(v.trim())?'chau':'resp'}},
+ otra:{t:'Perfecto. ¿Sos importador?',o:EX.slice(0,2),r:v=>{d.perfil=exp(v)==='No importador'?'No importador':'Importador';return'costo'}},
+ fin:{t:()=>'Perfecto. Ya tenemos toda la información necesaria:\n\n'+[['Importador',d.perfil==='Importador'?'Sí':'No'],['Producto',d.producto],['Cantidad',d.cantidad],['Documentación',d.docs],['Destino',d.destino]].filter(x=>x[1]).map(([a,b])=>`• ${a}: ${b}`).join('\n')+'\n\n'+A.cierre,o:[]},
+ noav:{t:'Entendido. Si más adelante querés analizar un producto, podés escribirnos por este medio. Gracias por comunicarte con Enlace Import.',o:[]},
  chau:{t:'Gracias por comunicarte con Enlace Import. Quedamos a tu disposición.',o:[]}};
+function docs(v){const x=v.toLowerCase().trim();
+ if(/qu[eé] (son|es)/.test(x))return'queson';
+ if(/tarda|despu[eé]s|m[aá]s tarde|ped[ií]r/.test(x))return'tarda';
+ if(/^(s[ií](?![a-záéíóúñ])|tengo)/.test(x)&&!/https?:/.test(x))return'espera';
+ if(/^(todav[ií]a )?no( tengo.*| todav[ií]a)?$|^ningun/.test(x))return'producto';
+ if(/proforma|packing|factura/.test(x)){d.docs=/packing/.test(x)?'Packing list':'Factura proforma';d.exc=1;return'destino'}
+ if(/https?:|www\.|enlace|foto|📎/.test(x)){d.docs=/foto/.test(x)?'Foto':'Enlace de la publicación';return'cantidad'}
+ d.docs='Nuestro equipo busca el producto';d.producto=cant(v);return d.cantidad?'destino':'cantidad2'}
 $('#fincierre').textContent=A.cierre;
-$('#guiones').innerHTML=[['Saludo',A.saludo+'\n\n'+P.inicio.t,EX],['Destino, si nunca importó',A.nunca+'\n\n'+P.destino.t],['Destino, si ya importa',A.yaimporta+'\n\n'+P.destino.t],['Empresa, solo si no la dijo',P.empresa.t,P.empresa.o],['Producto',P.producto.t],['Cantidad, solo si no la dijo',P.cantidad.t,P.cantidad.o],...RUB.map(r=>['Solo para: '+r[4].toLowerCase(),r[2],r[3]]),['Fecha',P.fecha.t,P.fecha.o],['Proveedor',P.proveedor.t,P.proveedor.o],['WhatsApp, solo en Instagram',P.tel.t],['Cierre','Perfecto, [nombre]. Ya tenemos toda la información necesaria:\n\n[la lista con los datos]\n\n'+A.cierre],['Si tiene una consulta',P.consulta.t],['Después de contestarle','¿Querés que analicemos la importación de un producto?',P.resp.o]].map(([a,b,c])=>`<tr><td><b>${a}</b></td><td style="white-space:pre-line">${b}</td><td>${(c||[]).map(x=>`<span class="et">${x}</span>`).join('')||'—'}</td></tr>`).join('');
-const sinCant=()=>d.cantidad==='A definir';
+d={};$('#guiones').innerHTML=[['Saludo',A.saludo+'\n\n'+P.inicio.t,EX],['Si es importador',A.yaimporta+'\n\n'+P.costo.t,AV],['Si no es importador',A.nunca+'\n\n'+P.costo.t,AV],['Si tiene una duda',P.duda.t],['Si no quiere avanzar',P.noav.t],['Documentación',P.docs.t,P.docs.o],['Si pregunta qué son',P.queson.t,P.queson.o],['Si dice que tiene y no lo mandó',P.espera.t],['Si el proveedor tarda',P.tarda.t],['Solo si mandó un enlace y no dijo la cantidad',P.cantidad.t,P.cantidad.o],['Si no tiene nada',P.producto.t],['Destino',P.destino.t()],['WhatsApp, solo en Instagram',P.tel.t],['Cierre','Perfecto, [nombre]. Ya tenemos toda la información necesaria:\n\n[la lista con los datos]\n\n'+A.cierre],['Consulta general',P.consulta.t],['Después de contestarle','¿Querés que analicemos la importación de un producto?',P.resp.o]].map(([a,b,c])=>`<tr><td><b>${a}</b></td><td style="white-space:pre-line">${b}</td><td>${(c||[]).map(x=>`<span class="et">${x}</span>`).join('')||'—'}</td></tr>`).join('');
+const sinCant=()=>d.cantidad==='A definir'||d.docs==='Pendiente de envío';
 function globo(c,t){const e=document.createElement('div');e.className='g '+c;e.textContent=t;chat.append(e);chat.scrollTop=chat.scrollHeight}
-function ir(k){paso=k;const p=P[k],a=typeof p.a==='function'?p.a():p.a;globo('bot',(a?A[a]+'\n\n':'')+(typeof p.t==='function'?p.t():p.t));ops.replaceChildren(...(typeof p.o==='function'?p.o():p.o).map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>decir(x);return b}));ficha()}
+function ir(k){paso=k;const p=P[k],a=typeof p.a==='function'?p.a():p.a;globo('bot',(a?A[a]+'\n\n':'')+(typeof p.t==='function'?p.t():p.t));ops.replaceChildren(...(typeof p.o==='function'?p.o():p.o).map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>decir(x);return b}),...(p.sim?[Object.assign(document.createElement('small'),{textContent:'Solo para probar, simulá que mandás:'}),...p.sim.map(x=>{const b=document.createElement('button');b.type='button';b.className='sim';b.textContent=x;b.onclick=()=>decir(x);return b})]:[]));ficha()}
 function decir(v){v=v.trim();if(!v||!P[paso].r)return;globo('yo',v);ir(P[paso].r(v))}
 function ficha(){const fin=paso==='fin',e=[];if(d.perfil)e.push([d.perfil,'z']);
- if(fin)e.push(sinCant()?['Falta definir','a']:['Listo para cotizar','v']);else if(d.producto)e.push(['Falta definir','a']);
+ if(fin)e.push(sinCant()?['Falta definir','a']:['Listo para cotizar','v']);else if(d.producto||d.docs)e.push(['Falta definir','a']);else if(paso==='noav')e.push(['No avanza por ahora','gr']);
  $('#ets').replaceChildren(...(e.length?e:[['Nuevo','gr']]).map(([t,c])=>{const s=document.createElement('span');s.className='et '+c;s.textContent=t;return s}));
- const n={empresa:'Empresa',producto:'Producto',cantidad:'Cantidad',rubro:rubro()?.e||'Rubro',fecha:'Fecha',proveedor:'Proveedor',destino:'Destino',whatsapp:'WhatsApp',consulta:'Consulta'};
+ const n={producto:'Producto',cantidad:'Cantidad',docs:'Documentación',destino:'Destino',whatsapp:'WhatsApp',consulta:'Consulta'};
  $('#datos').replaceChildren(...[['Canal',canal==='wa'?'WhatsApp':'Instagram'],...Object.keys(n).filter(k=>d[k]).map(k=>[n[k],d[k]])].map(([a,b])=>{const w=document.createElement('div'),x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;w.append(x,y);return w}));
- $('#sig').textContent=fin?(sinCant()?'Qué sigue: le escriben y lo ayudan a definir la cantidad.':'Qué sigue: les llega el aviso y le escriben con la estimación.'):paso==='chau'?'Qué sigue: queda guardado, sin aviso.':'Conversación en curso.'}
+ $('#sig').textContent=fin?(sinCant()?'Qué sigue: le escriben y le piden lo que falta.':'Qué sigue: les llega el aviso y le escriben con la estimación.'):/^(chau|noav)$/.test(paso)?'Qué sigue: queda guardado, sin aviso.':'Conversación en curso.'}
 function empezar(){d={};chat.replaceChildren();$('#tel').classList.toggle('ig',canal==='ig');ir('inicio')}
 $('#f').onsubmit=e=>{e.preventDefault();decir($('#t').value);$('#t').value=''};$('#otra').onclick=empezar;
 document.querySelectorAll('[data-c]').forEach((b,_,bs)=>b.onclick=()=>{canal=b.dataset.c;bs.forEach(o=>o.setAttribute('aria-pressed',o===b));empezar()});empezar();

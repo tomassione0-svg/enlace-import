@@ -177,6 +177,17 @@ body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);
 .pil{font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--gris);white-space:nowrap}.pil.rev{background:var(--amber-light);color:var(--amber)}
 .docf{display:flex;align-items:center;gap:4px;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:8px;margin-bottom:6px}.docf button{background:none;border:0;cursor:pointer;font-family:inherit;color:var(--texto)}.docf .a{flex:1;min-width:0;display:flex;gap:10px;align-items:center;text-align:left;padding:11px 12px;font-size:13.5px;font-weight:500;overflow-wrap:anywhere}.docf small{display:block;font-weight:400;color:var(--muted);font-size:12px}.docf .e{padding:11px 14px;font-size:16px;color:var(--muted)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.dos>label{min-width:0}.modal label[hidden]{display:none}
+/* Solapas del Hub */
+.hub-t{overflow-x:auto;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:10px;-webkit-overflow-scrolling:touch}.hub-alto{max-height:380px;overflow-y:auto}.hub-t table{width:100%;border-collapse:collapse;font-size:12.5px}.hub-t th,.hub-t td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--gris-borde);vertical-align:top;min-width:70px}.hub-t th{font-size:11px;color:var(--muted);position:sticky;top:0;background:var(--card-bg);white-space:nowrap}.hub-t .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.hub-t input{width:20px;height:20px;accent-color:var(--marca)}.hub-t td:first-child,.hub-t th:first-child{min-width:0}
+.hub-v{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}@media(min-width:600px){.hub-v{flex-wrap:wrap}}.hub-v button{font:500 13px inherit;font-family:inherit;white-space:nowrap;flex-shrink:0;padding:8px 13px;border-radius:18px;border:1px solid var(--gris-borde);background:#fff;color:var(--texto);cursor:pointer}.hub-v [aria-selected=true]{background:var(--marca);border-color:var(--marca);color:#fff}
+.hub-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 12px}.hub-k div{background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted);min-width:0;overflow-wrap:anywhere}.hub-k b{display:block;font-size:16px;color:var(--texto)}
+.hub-s{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}.hub-s label{flex:1 1 220px;min-width:0}.hub-n{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 10px}.hub-b{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hub-b a{text-decoration:none}.hub-h{font-size:20px;margin:4px 0 6px;overflow-wrap:anywhere}
+.hub-s label,.hub-g label,.hub-l label,.hub-e{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.hub-s select,.hub-g :is(input,select,textarea),.hub-l :is(input,select),.hub-e select,.hub-a{display:block;width:100%;margin-top:4px;border:1px solid var(--gris-borde);border-radius:7px;padding:9px 11px;font-size:16px;font-family:inherit;background:#fff;color:var(--texto);min-height:42px}.hub-e{margin-bottom:12px}.hub-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px;align-items:end}.hub-todo{grid-column:1/-1}
+.hub-l{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px;align-items:end;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:10px;padding:10px;margin-bottom:8px}.hub-l>*{min-width:0}.hub-ln{display:flex;align-items:center;gap:8px;font-size:13px}.hub-x{background:none;border:0;font-size:16px;color:var(--muted);cursor:pointer;min-width:40px;min-height:42px}.hub-i{position:relative;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:10px;padding:12px 44px 2px 12px;margin-bottom:8px}.hub-i .hub-x{position:absolute;top:4px;right:2px}.hub-i .hub-g{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.hub-pc{border-top:1px solid var(--gris-borde);margin-top:9px;padding-top:9px}
+.hub-c{display:flex;gap:10px;align-items:center;font-size:14px;padding:8px 0;cursor:pointer}.hub-c input{width:20px;height:20px;flex-shrink:0;accent-color:var(--marca)}.hub-d{font-size:13px;line-height:1.7;margin:12px 0}.hub-d summary{cursor:pointer}
+.hub-venc{display:flex;gap:8px;width:100%;text-align:left;font:13px inherit;font-family:inherit;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:8px;padding:11px 12px;margin-bottom:6px;cursor:pointer;color:var(--texto)}.hub-venc span:first-of-type{flex:1;min-width:0}.hub-venc .m{color:var(--muted);white-space:nowrap}.hub-op{display:block;width:100%;text-align:left;font-family:inherit;color:var(--texto);cursor:pointer}.hub-op strong{display:block;font-size:15px;font-weight:600}.hub-op .m{display:block}.hub-op .pil{align-self:flex-start}.hub-p{display:block;height:5px;border-radius:3px;background:var(--gris);margin:9px 0 5px;overflow:hidden}.hub-p i{display:block;height:100%;background:var(--marca)}
+@media(max-width:599px){.hub-l{grid-template-columns:1fr 1fr}.hub-l>label:first-child{grid-column:1/-1}}
 /* Section label */
 .section-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:14px 0 5px;border-bottom:1px solid var(--gris-borde);margin-bottom:8px;}
 .attach-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
@@ -291,7 +302,7 @@ body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);
     <button class="salir-btn" onclick="logout()">⊘ Salir</button>
   </div>
 </div>
-<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-comex" class="on" aria-selected="true" onclick="irAPagina('comex')">Presupuesto</button><button type="button" role="tab" id="tab-proveedores" aria-selected="false" onclick="irAPagina('proveedores')">Proveedores</button><button type="button" role="tab" id="tab-documentos" aria-selected="false" onclick="irAPagina('documentos')">Documentos</button><button type="button" role="tab" id="tab-clientes" aria-selected="false" onclick="irAPagina('clientes')">Clientes</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-softrade" aria-selected="false" onclick="irAPagina('softrade')">Prospectos</button><button type="button" role="tab" id="tab-mercado" aria-selected="false" onclick="irAPagina('mercado')">Mercado</button><button type="button" role="tab" id="tab-clientes" aria-selected="false" onclick="irAPagina('clientes')">Clientes</button><button type="button" role="tab" id="tab-proveedores" aria-selected="false" onclick="irAPagina('proveedores')">Proveedores</button><button type="button" role="tab" id="tab-comex" class="on" aria-selected="true" onclick="irAPagina('comex')">Presupuesto</button><button type="button" role="tab" id="tab-operaciones" aria-selected="false" onclick="irAPagina('operaciones')">Operaciones</button><button type="button" role="tab" id="tab-documentos" aria-selected="false" onclick="irAPagina('documentos')">Documentos</button></div>
 <div class="main">
 <!-- ══ PROVEEDORES ══ -->
 <div id="page-proveedores" hidden>
@@ -1916,13 +1927,16 @@ function cliSugerenciasBlur(){
 function irAPagina(p){
   var com = p==='comex';
   document.querySelector('#app .main').hidden = com;
-  ['comex','proveedores','documentos','clientes'].forEach(function(k){
-    var b=document.getElementById('tab-'+k); b.classList.toggle('on', k===p); b.setAttribute('aria-selected', String(k===p));
+  ['comex','proveedores','documentos','clientes','operaciones','mercado','softrade','despacho'].forEach(function(k){
+    var b=document.getElementById('tab-'+k), on=k===(p==='despacho'?'operaciones':p); // Despacho se abre desde una operación: no tiene solapa propia
+    if(b){ b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }
     document.getElementById('page-'+k).hidden = k!==p;
   });
   if(com) _comexCargar();
   if(p==='proveedores') loadProv();
   if(p==='documentos') loadDocs();
+  if(/^(operaciones|mercado|softrade|despacho)$/.test(p)) hubAbrir(p);
+  var act=document.querySelector('.tabs .on'); act.parentNode.scrollLeft=act.offsetLeft-act.parentNode.clientWidth/2+act.offsetWidth/2;
   window.scrollTo(0,0);
 }
 function irACliente(id){
@@ -2724,6 +2738,7 @@ function renderClientes() {
           <button class="edit-btn" onclick="toggleFijar('${c.id}')" title="${c.fijado?'Quitar de fijados':'Fijar arriba'}" style="font-size:14px;${c.fijado?'':'opacity:.3'}">📌</button>
           ${puedeVerAdjuntos()?`<button class="edit-btn" onclick="openAdjuntosCliente('${c.id}')" title="Fotos y archivos" style="font-size:14px">📎${nAdj?`<span style="font-size:9px;font-weight:700;color:var(--marca);vertical-align:super">${nAdj}</span>`:''}</button>`:''}
           ${(esProv||!(c.cz_prod||c.cz_t))?'':`<button class="edit-btn" onclick="event.stopPropagation();pdfTarjeta('${c.id}')" title="Ver el PDF del último presupuesto" aria-label="Ver el PDF del último presupuesto" style="font-size:14px">📄</button>`}
+          ${esProv||!(c.op_r||c.cz_prod||/Producto: /.test(c.resumen||'')||/Importa: /.test(c.notas||''))?'':`<button class="edit-btn" onclick="event.stopPropagation();hubCliente('${c.id}')" title="Ver el mercado de lo que importa" aria-label="Ver el mercado de lo que importa" style="font-size:14px">📊</button>`}
           <button class="edit-btn" onclick="waOpen('${c.id}')" title="Conversación" style="font-size:14px">💬</button>
           ${(c.estado==='enviado')?`<button class="edit-btn" onclick="event.stopPropagation();toggleSeguimientoPpto('${c.id}')" title="${c.ppto_seguido_at?'Volver a marcar: Hacer seguimiento':'Seguimiento pendiente (clic para sacarlo)'}" style="font-size:14px;${c.ppto_seguido_at?'opacity:.3':''}">🔔</button>`:''}
           <button class="edit-btn" onclick="event.stopPropagation();toggleReunion('${c.id}')" title="${c.reunion_at?'Agendó reunión (clic para desmarcar)':'Marcar: el cliente agendó reunión'}" style="font-size:14px;${c.reunion_at?'':'opacity:.3'}">📅</button>
@@ -3314,7 +3329,7 @@ function clearVozCli(){_vcText='';_vcActive=false;if(_vcRec)try{_vcRec.abort();}
 // ── INICIO ──
 async function init(){
   llenarSelectTipos();
-  irAPagina('comex'); // se entra siempre por Presupuesto
+  irAPagina('softrade'); // se entra siempre por Prospectos
   setSyncState('ok');
   try { await Promise.all([loadClientes(), loadAdjuntos()]); } catch(e){ setSyncState('error'); }
   // Realtime + respaldo: se arman UNA SOLA VEZ por carga de página. init() corre en cada login; sin
@@ -3330,6 +3345,536 @@ async function init(){
   setInterval(function(){ if (document.visibilityState==='visible' && _permUser) loadClientes(true); }, 180000);
 }
 
+</script>
+<script>
+// ══ SOLAPAS DEL HUB: Prospectos (id softrade) · Mercado · Operaciones, con Despacho adentro ══
+// Las cuentas y la lectura de planillas se hacen en el navegador: no gastan saldo ni servidor.
+(function(){
+const E = escHtml, $ = function(i){ return document.getElementById(i); };
+const num = function(x){ const v = typeof x === 'number' ? x : parseFloat(String(x == null ? '' : x).trim()); return isFinite(v) ? v : 0; };
+const nf = function(x, d){ return num(x).toLocaleString('es-AR', { minimumFractionDigits:d||0, maximumFractionDigits:d||0 }); };
+const usd = function(x){ return 'USD ' + nf(x, Math.abs(num(x)) < 1000 && num(x) % 1 ? 2 : 0); };
+const fecha = function(f){ return f ? String(f).slice(0,10).split('-').reverse().join('/') : ''; };
+const hoy = function(){ const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const faltaTabla = function(e){ return /^(PGRST205|42P01)$/.test(e && e.code || ''); };
+const errCarga = function(e){ return _vacio(faltaTabla(e) ? 'Esta solapa todavía no está activada.' : 'No se pudo cargar. Volvé a abrir la solapa.'); };
+const ops = function(o, v){ return Object.keys(o).map(function(k){ return '<option value="' + E(k) + '"' + (String(k) === String(v == null ? '' : v) ? ' selected' : '') + '>' + E(o[k]) + '</option>'; }).join(''); };
+const campo = function(k, t, v, x){ return '<label>' + t + '<input data-k="' + k + '" value="' + E(v == null ? '' : v) + '" ' + (x||'type="text"') + '></label>'; };
+const NUM = 'type="number" inputmode="decimal" min="0" step="any"';
+function bajar(nombre, blob){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.append(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000); }
+function csv(nombre, filas){
+  const c = function(x){ if (typeof x === 'number') return String(Math.round(x*100)/100).replace('.', ','); x = String(x == null ? '' : x); if (/^[=+\-@\t\r]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g,'""') + '"'; };
+  bajar(nombre + '.csv', new Blob(['\ufeff' + filas.map(function(f){ return f.map(c).join(';'); }).join('\r\n')], { type:'text/csv' }));
+}
+
+// ── Lector de Excel (.xlsx) ──
+async function inflar(u){ return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); }
+const xml = function(t){ return t.indexOf('&') < 0 ? t : t.replace(/&(#x?[0-9a-f]+|lt|gt|quot|apos|amp);/gi, function(m, e){ return e[0] === '#' ? String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2),16) : parseInt(e.slice(1),10)) : { lt:'<', gt:'>', quot:'"', apos:"'", amp:'&' }[e.toLowerCase()]; }); };
+async function leerXlsx(file, cual){
+  const u = new Uint8Array(await file.arrayBuffer()), v = new DataView(u.buffer), td = new TextDecoder(), z = {};
+  let e = u.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('No es un Excel .xlsx. Abrilo y guardalo como .xlsx.');
+  let p = v.getUint32(e + 16, true);
+  for (let n = v.getUint16(e + 10, true); n--;) { const a = v.getUint16(p + 28, true); z[td.decode(u.subarray(p + 46, p + 46 + a))] = [v.getUint16(p + 10, true), v.getUint32(p + 20, true), v.getUint32(p + 42, true)]; p += 46 + a + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); }
+  const parte = async function(n){
+    if (!z[n]) return ''; const m = z[n][0], t = z[n][1], o = z[n][2], i = o + 30 + v.getUint16(o + 26, true) + v.getUint16(o + 28, true), d = u.subarray(i, i + t);
+    const x = m ? await inflar(d) : td.decode(d); return /^(<\?[^>]*>\s*)?<\w+:/.test(x) ? x.replace(/<(\/?)\w+:/g, '<$1') : x;
+  };
+  const at = function(s, n){ const m = s.match(new RegExp('(?:^|\\s)' + n + '\\s*=\\s*["\']([^"\']*)')); return m ? xml(m[1]) : ''; };
+  const txt = function(s){ let o = ''; for (const m of s.replace(/<rPh[\s>][\s\S]*?<\/rPh>/g,'').matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)) o += xml(m[1]); return o; };
+  const S = []; for (const m of (await parte('xl/sharedStrings.xml')).matchAll(/<si(?:\s[^>]*)?(?:\/>|>([\s\S]*?)<\/si>)/g)) S.push(txt(m[1]||''));
+  const R = {}; for (const m of (await parte('xl/_rels/workbook.xml.rels')).matchAll(/<Relationship\s([^>]*)>/g)) R[at(m[1],'Id')] = at(m[1],'Target');
+  const hojas = {};
+  for (const h of (await parte('xl/workbook.xml')).matchAll(/<sheet\s([^>]*)>/g)) {
+    const nom = at(h[1],'name'); if (cual && !cual(nom)) continue;
+    const x = await parte(('xl/' + (R[at(h[1],'\\w+:id')]||'')).replace(/^xl\/\/?xl\//,'xl/')), filas = [];
+    for (const f of x.matchAll(/<row\b[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g)) {
+      const fila = []; let sig = 0;
+      for (const c of (f[1]||'').matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+        const r = at(c[1],'r').replace(/\d+/g,''); let k = sig; if (r) { k = 0; for (const l of r) k = k*26 + l.charCodeAt(0) - 64; k--; } sig = k + 1;
+        const w = at(c[1],'t'), q = (c[2]||'').match(/<v(?:\s[^>]*)?>([\s\S]*?)<\/v>/), val = w === 'inlineStr' ? txt(c[2]||'') : !q ? '' : w === 's' ? S[+q[1]] : w === 'str' || w === 'b' || w === 'e' ? xml(q[1]) : +q[1];
+        if (val !== '' && val != null) fila[k] = val;
+      }
+      if (fila.length) filas.push(fila);
+    }
+    hojas[nom] = filas;
+  }
+  return hojas;
+}
+const aFecha = function(v){
+  if (typeof v === 'number') return v > 20000 && v < 80000 ? new Date(Math.round((v - 25569) * 864e5)).toISOString().slice(0,10) : '';
+  const s = String(v||'').trim(); let m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/); if (m) return m[3] + '-' + m[2].padStart(2,'0') + '-' + m[1].padStart(2,'0');
+  m = s.match(/^\d{4}-\d{2}-\d{2}/); return m ? m[0] : '';
+};
+const aNum = function(v){ if (typeof v === 'number') return v; let s = String(v||'').replace(/[^\d.,\-]/g,''); if (!s) return 0; if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g,'').replace(',','.'); else s = s.replace(/,/g,''); return num(s); };
+
+// ══ PLANILLAS DE SOFTRADE (las comparten Mercado y Softrade) ══
+// Fila: [despacho, ítem, subítem, fecha, código, importador, localidad, vía, origen, cantidad, FOB unitario, FOB, CIF, kg, marca, código de producto, descripción, modelo, despachos (solo resumidas)]
+const F = { de:0, it:1, su:2, f:3, n:4, i:5, l:6, v:7, o:8, q:9, u:10, fob:11, cif:12, kg:13, m:14, c:15, a:16, md:17, nd:18 };
+let merc = null, mSel = null, mFilas = [], mVista = 'i', mQ = '', mMas = 50, mOcup = false, taxes = {};
+async function planillaSoftrade(file){
+  const h = await leerXlsx(file, function(n){ return /^(detalle|par[aá]metros)$/i.test(n.trim()); }), det = h[Object.keys(h).find(function(k){ return /^detalle$/i.test(k.trim()); })];
+  if (!det) throw new Error('le falta la hoja «Detalle». Tiene que ser la planilla de Softrade sin cambios.');
+  const ic = det.findIndex(function(r){ return r.includes('Importador') && r.includes('NCM-SIM'); }); if (ic < 0) throw new Error('no encontré las columnas de Softrade.');
+  const cab = Array.from(det[ic], function(x){ return String(x == null ? '' : x).trim(); }), col = function(n, vez){ let k = -1; for (let j = 0; j <= (vez||0); j++) { k = cab.indexOf(n, k + 1); if (k < 0) return -1; } return k; };
+  const C = [col('Identificador'), col('Item'), col('Item',1), col('Fecha'), col('NCM-SIM'), col('Importador'), col('Localidad'), col('Via Transporte'), col('País de Origen'), col('Cantidad'), col('U$S Unitario'), col('U$S FOB'), col('U$S CIF'), col('Kgs. Netos'), col('Marca - Sufijos'), col('Marca o Descripcion'), col('Descripcion Arancelaria'), col('Modelo')];
+  const falta = [['Identificador',0],['Fecha',3],['U$S FOB',11],['U$S CIF',12]].filter(function(x){ return C[x[1]] < 0; }); if (falta.length) throw new Error('le faltan columnas: ' + falta.map(function(x){ return x[0]; }).join(', ') + '.');
+  const T = function(v){ v = String(v == null ? '' : v).replace(/^(Ã¿|ÿ)/,'').replace(/\s+/g,' ').trim(); return v === 'No disponible' ? '' : v; };
+  const filas = det.slice(ic + 1).filter(function(r){ return r[C[4]] || r[C[5]]; }).map(function(r){
+    const g = function(k){ return C[k] < 0 ? '' : r[C[k]]; }, desc = String(g(15)||''), ai = desc.match(/AI\(([^)]+)\)/);
+    return [T(g(0)), T(g(1)), T(g(2)), aFecha(g(3)), T(g(4)), T(g(5)) || 'No disponible', T(g(6)), T(g(7)), T(g(8)), aNum(g(9)), aNum(g(10)), aNum(g(11)), aNum(g(12)), aNum(g(13)), T(String(g(14)||'').replace('MARCA:','')).replace(/^(AH|AJ)\(.*$/,''), ai ? ai[1].replace(/^[`\s]+|[`\s]+$/g,'') : '', T(g(16)), T(g(17))];
+  });
+  const par = Object.keys(h).find(function(k){ return /^par/i.test(k.trim()); }); let per = '';
+  (par ? h[par] : []).forEach(function(r){ r.forEach(function(x){ if (!per && /periodo|período/i.test(String(x))) per = String(x).split(':').slice(1).join(':').trim(); }); });
+  return { filas:filas, periodo:per };
+}
+// El panel de prospección que ya tenía Gaby (panel_prospeccion.html): trae totales por importador, sin fechas ni origen.
+async function panelViejo(file){
+  const m = (await file.text()).match(/const DATA = (\{.*\});?\s*\n/); if (!m) throw new Error('no es el panel de prospección.');
+  const d = JSON.parse(m[1]), desc = {}; (d.partidas||[]).forEach(function(p){ desc[p[0]] = p[1]; });
+  const T = function(s){ s = String(s||'').replace(/^Ã¿/,''); return s; };
+  return { periodo:'', filas:(d.imp_par||[]).map(function(r){ const f = Array(19).fill(''); f[F.n] = r[0]; f[F.i] = T(r[1]) || 'No disponible'; f[F.l] = r[3] === 'Interior' ? '' : r[3]; f[F.q] = f[F.u] = f[F.fob] = f[F.kg] = 0; f[F.cif] = num(r[5]); f[F.a] = T(desc[r[0]]); f[F.nd] = num(r[4]); return f; }) };
+}
+async function cargarMerc(){
+  if (merc) return true;
+  const r = await db.from('enl_mercado').select('id,titulo,periodo,filas,ruta').order('created_at', { ascending:false });
+  if (r.error) { ['merc-v','soft-v'].forEach(function(i){ $(i).innerHTML = errCarga(r.error); }); return false; }
+  merc = r.data || []; return true;
+}
+async function abrirMerc(id){
+  const a = merc.find(function(x){ return String(x.id) === String(id); }); if (!a) { mSel = null; mFilas = []; pintarSoft(); return; }
+  mSel = a; mFilas = []; fam = new Set(); mOcup = true; pintarSoft();
+  try {
+    const r = await db.storage.from('enl-documentos').download(a.ruta); if (r.error) throw r.error;
+    const d = JSON.parse(await new Response(r.data.stream().pipeThrough(new DecompressionStream('gzip'))).text()); if (mSel === a) mFilas = d.filas;
+  } catch(e){ if (mSel === a) mSel = null; toast('⚠ No se pudo abrir la planilla'); }
+  mOcup = false; mMas = 50; if (cDat) famDeCli(); pintarSoft();
+}
+async function subirMerc(inp){
+  const fs = [].slice.call(inp.files); inp.value = ''; if (!fs.length || mOcup || !(await cargarMerc())) return;
+  mOcup = true; pintarSoft('Leyendo ' + (fs.length > 1 ? fs.length + ' planillas' : 'la planilla') + '… puede tardar unos segundos.');
+  await new Promise(function(r){ setTimeout(r, 30); });
+  let error = '';
+  try {
+    let filas = [], per = []; const visto = new Set();
+    for (const f of fs) {
+      let d; try { d = await (/\.html?$/i.test(f.name) ? panelViejo(f) : planillaSoftrade(f)); } catch(e){ throw new Error(f.name + ': ' + e.message); }
+      if (d.periodo) per.push(d.periodo);
+      d.filas.forEach(function(x){ if (x[F.de]) { const k = x[F.de] + '|' + x[F.it] + '|' + x[F.su]; if (visto.has(k)) return; visto.add(k); } filas.push(x); });
+    }
+    if (!filas.length) throw new Error('La planilla no tiene operaciones.');
+    const fe = filas.map(function(x){ return x[F.f]; }).filter(Boolean).sort(), periodo = [...new Set(per)].join(' · ') || (fe.length ? fecha(fe[0]) + ' a ' + fecha(fe[fe.length-1]) : '');
+    const tit = (prompt('Nombre para esta planilla', fs[0].name.replace(/\.[a-z0-9]+$/i,'').replace(/[_-]+/g,' ')) || '').trim(); if (!tit) throw new Error('');
+    const gz = await new Response(new Blob([JSON.stringify({ v:1, filas:filas })]).stream().pipeThrough(new CompressionStream('gzip'))).blob();
+    if (gz.size > 20*1024*1024) throw new Error('Es demasiado grande. Bajala de Softrade en períodos más cortos.');
+    const ruta = 'mercado/' + crypto.randomUUID() + '.json.gz', up = await db.storage.from('enl-documentos').upload(ruta, gz, { contentType:'application/gzip' }); if (up.error) throw new Error('No se pudo guardar. Probá de nuevo.');
+    const r = await db.from('enl_mercado').insert({ titulo:tit, periodo:periodo, filas:filas.length, ruta:ruta }).select('id,titulo,periodo,filas,ruta').single();
+    if (r.error || !r.data) { await db.storage.from('enl-documentos').remove([ruta]); throw new Error('No se pudo guardar. Probá de nuevo.'); }
+    merc.unshift(r.data); mSel = r.data; mFilas = filas; fam = new Set(); mMas = 50; if (cDat) famDeCli(); toast('Guardada ✓');
+  } catch(e){ error = e.message; }
+  mOcup = false; pintarSoft(error);
+}
+async function borrarMerc(){
+  if (!mSel || !confirm('¿Eliminar «' + mSel.titulo + '»? No se puede recuperar.')) return;
+  const a = mSel, r = await db.from('enl_mercado').delete().eq('id', a.id); if (r.error) { toast('⚠ No se pudo eliminar'); return; }
+  await db.storage.from('enl-documentos').remove([a.ruta]); merc = merc.filter(function(x){ return x !== a; }); mSel = null; mFilas = []; pintarSoft(); toast('Eliminada');
+}
+const cod = function(n){ return String(n||'').replace(/[A-Za-z]$/,''); };
+function agrupar(filas, clave){
+  const M = new Map();
+  for (const x of filas) {
+    const k = clave(x); if (!k) continue; let g = M.get(k);
+    if (!g) M.set(k, g = { k:k, d:new Set(), nd:0, q:0, fob:0, cif:0, kg:0, i:new Set(), o:new Map(), m:new Set(), n:new Set(), me:new Set(), a:'', l:'', u:[] });
+    if (x[F.de]) g.d.add(x[F.de]); g.nd += num(x[F.nd]); g.q += x[F.q]; g.fob += x[F.fob]; g.cif += x[F.cif]; g.kg += x[F.kg];
+    g.i.add(x[F.i]); if (x[F.o]) g.o.set(x[F.o], (g.o.get(x[F.o])||0) + x[F.cif]); if (x[F.m]) g.m.add(x[F.m]); g.n.add(x[F.n]); if (x[F.f]) g.me.add(x[F.f].slice(0,7)); if (!g.a) g.a = x[F.a]; if (!g.l) g.l = x[F.l]; if (x[F.u] > 0) g.u.push(x[F.u]);
+  }
+  return [...M.values()].map(function(g){ g.desp = g.d.size + g.nd; return g; }).sort(function(a,b){ return b.cif - a.cif; });
+}
+const lista = function(s, n){ const a = [...s]; return a.slice(0,n).join(', ') + (a.length > n ? ' y ' + (a.length-n) + ' más' : ''); };
+const origenes = function(g){ return [...g.o].sort(function(a,b){ return b[1]-a[1]; }).slice(0,3).map(function(x){ return x[0]; }).join(', '); };
+const mm = function(a){ let mi = Infinity, ma = 0, s = 0; for (const x of a) { if (x < mi) mi = x; if (x > ma) ma = x; s += x; } return a.length ? { mi:mi, ma:ma, pr:s/a.length } : null; };
+const VISTAS = { i:'Importadores', n:'Códigos', p:'Productos', m:'Marcas', o:'Países', f:'Meses', t:'Impuestos', c:'Cruzar un pedido' };
+function tablaMerc(v, fl){
+  const tot = fl.reduce(function(a,x){ return a + x[F.cif]; }, 0);
+  if (v === 'i') return [['Importador','Localidad','Marcas','Países','#Despachos','#CIF USD'], agrupar(fl, function(x){ return x[F.i]; }).map(function(g){ return [g.k, g.l, lista(g.m,5), origenes(g), g.desp, g.cif]; })];
+  if (v === 'n') return [['Código','Descripción','#Importadores','#Despachos','#Cantidad','#CIF USD'], agrupar(fl, function(x){ return x[F.n]; }).map(function(g){ return [g.k, g.a, g.i.size, g.desp, g.q, g.cif]; })];
+  if (v === 'p') return [['Producto','Importadores','#Cantidad','#FOB mínimo','#FOB promedio','#FOB máximo','#FOB total'], agrupar(fl, function(x){ return [x[F.m], x[F.c] || x[F.md]].filter(Boolean).join(' '); }).filter(function(g){ return g.u.length; }).map(function(g){ const u = mm(g.u); return [g.k, lista(g.i,3), g.q, u.mi, u.pr, u.ma, g.fob]; })];
+  if (v === 'm') return [['Marca','Importadores','Países','#Cantidad','#FOB USD'], agrupar(fl, function(x){ return x[F.m]; }).map(function(g){ return [g.k, lista(g.i,4), origenes(g), g.q, g.fob]; })];
+  if (v === 'o') return [['País de origen','#Importadores','#Despachos','#CIF USD','#% del total'], agrupar(fl, function(x){ return x[F.o]; }).map(function(g){ return [g.k, g.i.size, g.desp, g.cif, tot ? g.cif/tot*100 : 0]; })];
+  if (v === 'f') return [['Mes','#Importadores','#Despachos','#FOB USD','#CIF USD'], agrupar(fl, function(x){ return x[F.f].slice(0,7); }).sort(function(a,b){ return a.k.localeCompare(b.k); }).map(function(g){ return [g.k.split('-').reverse().join('/'), g.i.size, g.desp, g.fob, g.cif]; })];
+  return [[],[]];
+}
+const decs = function(t){ return /FOB (mín|pro|máx)|%/.test(t) ? 2 : 0; };
+function tabla(cab, filas, max){
+  return '<div class="hub-t"><table><thead><tr>' + cab.map(function(t){ return '<th' + (t[0] === '#' ? ' class="r"' : '') + '>' + E(t.replace('#','')) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    filas.slice(0,max).map(function(f){ return '<tr>' + f.map(function(x,j){ return '<td' + (cab[j][0] === '#' ? ' class="r">' + nf(x, decs(cab[j])) : '>' + E(x)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+    (filas.length > max ? '<button type="button" class="btn btn-secondary" data-mas style="margin-top:8px">Ver más (' + nf(filas.length - max) + ')</button>' : '');
+}
+const texto = new WeakMap();
+function filtrar(q){ const p = sinTildes(q).split(/\s+/).filter(Boolean); if (!p.length) return mFilas; return mFilas.filter(function(x){ let t = texto.get(x); if (t == null) texto.set(x, t = sinTildes([x[F.n],x[F.i],x[F.o],x[F.m],x[F.c],x[F.a],x[F.md]].join(' '))); return p.every(function(w){ return t.includes(w); }); }); }
+function kpis(fl){ const g = agrupar(fl, function(){ return 'x'; })[0]; if (!g) return ''; const k = function(t,v){ return '<div><b>' + v + '</b>' + t + '</div>'; }; return '<div class="hub-k">' + k('Importadores', nf(g.i.size)) + k('Despachos', nf(g.desp)) + k('Códigos', nf(g.n.size)) + k('CIF total', usd(g.cif)) + '</div>'; }
+function selector(aviso){
+  return '<div class="hub-s"><label>Planilla<select data-merc><option value="">' + (merc.length ? 'Elegí una' : 'Todavía no hay ninguna') + '</option>' + merc.map(function(a){ return '<option value="' + a.id + '"' + (mSel === a ? ' selected' : '') + '>' + E(a.titulo) + ' · ' + nf(a.filas) + ' filas</option>'; }).join('') + '</select></label><button type="button" class="btn btn-primary" data-subir' + (mOcup ? ' disabled' : '') + '>＋ Subir planilla</button>' + (mSel ? '<button type="button" class="btn btn-secondary" data-borrar aria-label="Eliminar la planilla">🗑</button>' : '') + '</div>' +
+    (aviso ? '<div class="aviso" role="status">' + E(aviso) + '</div>' : '') + (mSel && mSel.periodo ? '<p class="hub-n">Período: ' + E(mSel.periodo) + '</p>' : '') + (mOcup && !aviso ? '<p class="hub-n">Abriendo…</p>' : '');
+}
+const VACIO_SOFT = '<div class="empty">Subí la planilla que bajás de Softrade (Excel, con la hoja «Detalle»). Podés subir varias juntas.<br>También sirve el archivo panel_prospeccion.html del Hub.</div>';
+function pintarSoft(aviso){ if (!$('page-mercado').hidden) pintarMerc(aviso); if (!$('page-softrade').hidden) pintarPros(aviso); }
+function pintarMerc(aviso){
+  if (!merc) return; const c = $('merc-v');
+  const cli = barraCli('Ver lo que importa un cliente') + panelCli();
+  if (!mFilas.length) { c.innerHTML = cli + selector(aviso) + (mOcup ? '' : mSel ? '' : VACIO_SOFT); return; }
+  c.innerHTML = cli + selector(aviso) + '<input class="buscar" data-q type="search" aria-label="Filtrar" placeholder="🔎 Filtrar por producto, marca, importador, país o código…" value="' + E(mQ) + '"><div class="hub-v" role="tablist">' + Object.keys(VISTAS).map(function(k){ return '<button type="button" role="tab" aria-selected="' + (k === mVista) + '" data-vista="' + k + '">' + VISTAS[k] + '</button>'; }).join('') + '</div><div id="merc-r"></div>';
+  aLaVista(c); pintarRes();
+}
+// En el celular, la opción elegida queda a la vista.
+function aLaVista(c){ c.querySelectorAll('.hub-v').forEach(function(v){ const b = v.querySelector('[aria-selected=true]'); if (b) v.scrollLeft = b.offsetLeft - v.offsetLeft - (v.clientWidth - b.offsetWidth)/2; }); }
+let mTabla = null, pedido = '';
+async function pintarRes(){
+  const c = $('merc-r'); if (!c) return; const fl = filtrar(mQ), v = mVista; mTabla = null;
+  if (!fl.length) { c.innerHTML = '<div class="empty">No hay operaciones con ese filtro.</div>'; return; }
+  const bot = '<div class="hub-b"><button type="button" class="btn btn-secondary" data-csv>Bajar esta tabla (Excel)</button><button type="button" class="btn btn-secondary" data-inf>Informe en PDF</button>' + (mQ.trim().length > 2 ? [['Alibaba','https://www.alibaba.com/trade/search?SearchText='],['MercadoLibre','https://listado.mercadolibre.com.ar/'],['Google','https://www.google.com/search?q=']].map(function(x){ return '<a class="btn btn-secondary" target="_blank" rel="noopener" href="' + x[1] + encodeURIComponent(mQ.trim()) + '">Buscar en ' + x[0] + '</a>'; }).join('') : '') + '</div>';
+  if (v === 'c') { c.innerHTML = '<p class="hub-n">Pegá lo que pide el cliente, un producto por renglón (marca, modelo o palabras). Te muestro quién lo importa y a qué precio.</p><textarea class="hub-a" data-ped rows="5" aria-label="Pedido del cliente" placeholder="bomba centrifuga&#10;philips lampara led">' + E(pedido) + '</textarea><div class="hub-b"><button type="button" class="btn btn-primary" data-cruzar>Cruzar</button><button type="button" class="btn btn-secondary" data-pedx>Traer de un Excel</button></div><div id="merc-c"></div>'; if (pedido) cruzar(); return; }
+  if (v === 't') {
+    const g = agrupar(fl, function(x){ return cod(x[F.n]); }).slice(0, 60), pide = g.map(function(x){ return x.k; }).filter(function(k){ return !(k in taxes); });
+    c.innerHTML = '<p class="hub-n">Buscando los impuestos…</p>';
+    if (pide.length) { const r = await db.from('enl_ncm').select('sim,die,te,iva,ivaa,gan,iibb,se,du,aviso').in('sim', pide); if (mVista !== 't' || !$('merc-r')) return; if (r.error) { c.innerHTML = _vacio(faltaTabla(r.error) ? 'La tabla de códigos todavía no está cargada.' : 'No se pudo buscar. Probá de nuevo.'); return; } pide.forEach(function(k){ taxes[k] = null; }); (r.data||[]).forEach(function(x){ taxes[x.sim] = x; }); }
+    mTabla = [['Código','Descripción','#Derecho %','#Tasa %','#IVA %','#IVA adic. %','#Ganancias %','#IIBB %','Avisos'], g.map(function(x){ const t = taxes[x.k]; return t ? [x.k, x.a, num(t.die), num(t.te), num(t.iva), num(t.ivaa), num(t.gan), num(t.iibb), [t.aviso, t.se ? 'Seguridad eléctrica' : '', t.du ? 'Puede tener antidumping' : ''].filter(Boolean).join(' · ')] : [x.k, x.a, '', '', '', '', '', '', 'No está en la tabla de Tarifar']; })];
+    c.innerHTML = '<p class="hub-n">Los 60 códigos con más movimiento. Para calcular un costo, usá Presupuesto.</p>' + tabla(mTabla[0], mTabla[1], 60).replace(/<td class="r">0,00<\/td>(?=(?:<td class="r">0,00<\/td>){0,5}<td>No está)/g,'<td class="r">–</td>') + bot; return;
+  }
+  mTabla = tablaMerc(v, fl);
+  c.innerHTML = kpis(fl) + (mTabla[1].length ? tabla(mTabla[0], mTabla[1], mMas) : '<div class="empty">Esta planilla no trae ese dato.</div>') + bot;
+}
+function cruzar(){
+  const l = pedido.split('\n').map(function(x){ return x.trim(); }).filter(Boolean).slice(0,200);
+  mTabla = [['Pedido','Quién lo importa','Países','#Operaciones','#FOB mínimo','#FOB promedio','#FOB máximo'], l.map(function(p){ const h = filtrar(p), g = agrupar(h, function(){ return 'x'; })[0]; if (!g) return [p, 'Sin resultados', '', 0, 0, 0, 0]; const u = mm(g.u) || { mi:0, pr:0, ma:0 }; return [p, lista(g.i,5), origenes(g), h.length, u.mi, u.pr, u.ma]; })];
+  $('merc-c').innerHTML = l.length ? tabla(mTabla[0], mTabla[1], 200) + '<div class="hub-b"><button type="button" class="btn btn-secondary" data-csv>Bajar esta tabla (Excel)</button></div>' : '';
+}
+async function pedidoExcel(inp){
+  const f = inp.files[0]; inp.value = ''; if (!f) return;
+  try {
+    const h = await leerXlsx(f), out = [];
+    Object.keys(h).forEach(function(k){ const r = h[k], ic = r.slice(0,8).findIndex(function(x){ return x.some(function(c){ return /producto|descripci|modelo|marca/i.test(String(c||'')); }); }); if (ic < 0) return;
+      const cab = Array.from(r[ic], function(x){ return String(x||''); }), a = cab.findIndex(function(x){ return /marca/i.test(x); }), m = cab.findIndex(function(x){ return /modelo/i.test(x); }), p = cab.findIndex(function(x){ return /producto|descripci/i.test(x); });
+      r.slice(ic+1).forEach(function(x){ const t = [a < 0 ? '' : x[a], m < 0 ? (p < 0 ? '' : x[p]) : x[m] || (p < 0 ? '' : x[p])].filter(Boolean).join(' ').replace(/\s+/g,' ').trim(); if (t) out.push(t); }); });
+    if (!out.length) return toast('⚠ No encontré columnas de producto, marca o modelo', 3500);
+    pedido = out.join('\n'); pintarRes();
+  } catch(e){ toast('⚠ ' + e.message, 3500); }
+}
+function informe(){
+  const fl = filtrar(mQ), w = window.open('', '_blank'); if (!w) return toast('⚠ El navegador bloqueó la ventana');
+  const sec = function(v, n){ const t = tablaMerc(v, fl); return t[1].length ? '<h2>' + VISTAS[v] + '</h2>' + tabla(t[0], t[1].slice(0,n), n) : ''; };
+  w.document.write('<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Investigación de mercado</title><style>body{font:12px Arial,sans-serif;color:#1a1a1a;margin:24px}h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:22px 0 6px;break-after:avoid}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid #ddd;vertical-align:top}th{font-size:10px;text-transform:uppercase}.r{text-align:right;white-space:nowrap}tr{break-inside:avoid}.hub-k{display:flex;gap:24px;margin:14px 0}.hub-k b{display:block;font-size:16px}p{color:#555}</style><h1>Investigación de mercado</h1><p>' + E([mQ.trim() && '«' + mQ.trim() + '»', mSel.periodo && 'Período: ' + mSel.periodo, 'Fuente: Softrade'].filter(Boolean).join(' · ')) + '</p>' + kpis(fl) + sec('i',15) + sec('p',15) + sec('m',10) + sec('o',10) + sec('n',10) + sec('f',24) + '</html>');
+  w.document.close(); setTimeout(function(){ w.focus(); w.print(); }, 300);
+}
+
+// ══ LO QUE YA SE SABE DEL CLIENTE, en Mercado y en Prospectos ══
+// Sale de su presupuesto, de la proforma que mandó por WhatsApp, de lo que le contó al bot y de sus notas. No usa IA: una consulta chica por cliente.
+let cSel = '', cDat = null, famIni = new Set(); const cGuard = {};
+const CORTAS = /^(para|con|sin|los|las|del|una|uno|unos|unas|por|que|tipo|varios|varias|otros|otras|producto|productos)$/;
+const raiz = function(w){ return w.length < 5 ? w : /[lrndz]es$/.test(w) ? w.slice(0,-2) : w.replace(/s$/,''); };
+const palabras = function(t){ return sinTildes(t).split(/[^a-z0-9]+/).filter(function(w){ return w.length > 2 && !CORTAS.test(w) && !/^\d+$/.test(w); }).map(raiz); };
+const nomEmp = function(n){ return sinTildes(n).replace(/[.,]/g,'').replace(/\b(s ?a ?s|s ?r ?l|s ?a|sociedad anonima|ltda)\s*$/,'').replace(/\s+/g,' ').trim(); };
+const esCli = function(){ return new Set((clientes||[]).filter(function(c){ return c.nombre && c.tipo !== 'Proveedor'; }).map(function(c){ return nomEmp(c.nombre); })); };
+async function datosCli(id){
+  const c = (clientes||[]).find(function(x){ return String(x.id) === String(id); }); if (!c) return null;
+  const r = await db.from('enl_clientes').select('resumen, notas, op:operacion->d, pi:cotizaciones->0->p->it, mon:cotizaciones->0->p->>mon, cx:cotizaciones->0->p->>cx').eq('id', id).maybeSingle();
+  if (r.error || !r.data) { toast('⚠ No se pudieron traer los datos del cliente'); return cGuard[id] || null; }
+  const x = r.data, P = [], sumar = function(d, ncm, pu, de){ d = String(d||'').trim(); if (!d && !ncm) return; const k = palabras(d).join(' '), ya = P.find(function(p){ return (k && p.k === k) || (ncm && p.ncm === ncm); }); if (ya) { ya.ncm = ya.ncm || ncm; ya.pu = ya.pu || pu; } else P.push({ k:k, d:d || ncm, ncm:ncm||'', pu:pu||0, de:de }); };
+  const cx = !x.mon || x.mon === 'USD' ? 1 : num(x.cx);
+  (Array.isArray(x.pi) ? x.pi : []).forEach(function(i){ sumar(i.d, String(i.ncm||'').replace(/\D/g,''), num(i.pu)*cx, 'presupuesto'); });
+  if (x.op) (Array.isArray(x.op.items) ? x.op.items : []).forEach(function(i){ sumar(i.d, String(i.hs||'').replace(/\D/g,''), !x.op.moneda || x.op.moneda === 'USD' ? num(i.pu) : 0, 'proforma'); });
+  const m = String(x.resumen||'').match(/Producto: (.+)/), n = String(x.notas||'').match(/Importa: ([^.\n]+)/);
+  if (!P.length) [[m, 'lo que contó'], [n, 'Prospectos']].forEach(function(y){ if (y[0]) y[0][1].split(/[,;+\/]| y /).slice(0,8).forEach(function(t){ sumar(t, '', 0, y[1]); }); });
+  return cGuard[id] = { id:c.id, nombre:c.nombre, prods:P.slice(0,20) };
+}
+// Primero por código de aduana. Si no hay, por nombre: todas las palabras y, si no aparece, las dos primeras o la primera.
+function filasDe(p){
+  for (const n of [8,6,4]) if (p.ncm.length >= n) { const k = p.ncm.slice(0,n), l = mFilas.filter(function(x){ return String(x[F.n]).replace(/\D/g,'').startsWith(k); }); if (l.length) return { l:l, como:'por código ' + k }; }
+  const w = palabras(p.d); for (const n of [w.length, 2, 1]) if (n && n <= w.length) { const l = filtrar(w.slice(0,n).join(' ')); if (l.length) return { l:l, como:'por «' + w.slice(0,n).join(' ') + '»' }; }
+  return { l:[], como:'' };
+}
+function famDeCli(){ fam = new Set(); if (!cDat) return; cDat.prods.forEach(function(p){ agrupar(filasDe(p).l, grupoCod).slice(0,2).forEach(function(g){ fam.add(g.k); }); }); pMas = 40; famIni = new Set(fam); }
+async function ponerCli(id){
+  cSel = String(id||''); cDat = null; if (!cSel) { fam = new Set(); return pintarSoft(); }
+  const quien = cSel, d = await datosCli(cSel); if (quien !== cSel) return; cDat = d; if (!d) cSel = '';
+  if (d && !provs) await loadProv();
+  if (!mFilas.length && merc && merc.length && !mOcup) return abrirMerc(merc[0].id);
+  famDeCli(); pintarSoft();
+}
+window.hubCliente = async function(id){ irAPagina('mercado'); if (await cargarMerc()) ponerCli(id); };
+function barraCli(t){ const l = (clientes||[]).filter(function(c){ return c.nombre && c.tipo !== 'Proveedor'; }).sort(function(a,b){ return a.nombre.localeCompare(b.nombre); }); return l.length ? '<div class="hub-s"><label>' + t + '<select data-cli><option value="">Elegí un cliente</option>' + l.map(function(c){ return '<option value="' + c.id + '"' + (String(c.id) === cSel ? ' selected' : '') + '>' + E(c.nombre) + '</option>'; }).join('') + '</select></label></div>' : ''; }
+const SINPROD = function(){ return '<div class="aviso">Todavía no sabemos qué importa ' + E(cDat.nombre) + '. Se completa solo cuando le cuenta al bot, manda una proforma o le hacés un presupuesto.</div>'; };
+function panelCli(){
+  if (!cDat) return ''; if (!cDat.prods.length) return SINPROD();
+  const yo = nomEmp(cDat.nombre), suyas = mFilas.filter(function(x){ return nomEmp(x[F.i]) === yo; }), g = agrupar(suyas, function(){ return 'x'; })[0];
+  return '<div class="prov"><h3>' + E(cDat.nombre) + '</h3>' + (g ? '<div>Ya importa: <b>' + nf(g.desp) + (g.desp === 1 ? ' despacho' : ' despachos') + '</b> por ' + usd(g.cif) + (origenes(g) ? ', desde ' + E(origenes(g)) : '') + '.</div>' : '') +
+    cDat.prods.map(function(p){
+      const f = filasDe(p), a = agrupar(f.l, function(){ return 'x'; })[0], u = a && mm(a.u), sinN = a && a.i.delete('No disponible'), w = palabras(p.d), pv = (provs||[]).filter(function(v){ const t = sinTildes([v.productos, v.rubro].join(' ')); return w.length && t.includes(w[0]); }).map(function(v){ return v.nombre; });
+      return '<div class="hub-pc"><b>' + E(p.d) + '</b> <span class="m">' + E(p.de) + '</span>' + (a ? '<div>' + nf(a.i.size) + (a.i.size === 1 ? ' empresa lo importa' : ' empresas lo importan') + (sinN ? ' (más otras sin nombre)' : '') + (u ? ' · FOB por unidad de ' + usd(u.mi) + ' a ' + usd(u.ma) + ', promedio ' + usd(u.pr) : '') + '</div><div class="m">' + E(lista(a.i,4)) + ' · ' + E(f.como) + '</div>' : '<div class="m">' + (mFilas.length ? 'No aparece en esta planilla.' : 'Subí una planilla de Softrade para ver precios.') + '</div>') +
+        (p.pu ? '<div>A tu cliente le sale <b>' + usd(p.pu) + '</b> FOB por unidad' + (u ? ': ' + (Math.abs(p.pu/u.pr-1) < .05 ? 'igual que el promedio' : nf(Math.abs(p.pu/u.pr-1)*100) + '% ' + (p.pu < u.pr ? 'menos' : 'más') + ' que el promedio') : '') + '.</div>' : '') + (pv.length ? '<div>Proveedores que ya tenés: ' + E(pv.slice(0,4).join(', ')) + '</div>' : '') + '</div>'; }).join('') +
+    '<div class="b"><button type="button" data-cparec>🔎 Buscar empresas parecidas</button><button type="button" data-cppto>🧮 Hacer presupuesto</button><button type="button" data-cficha>👤 Ver la ficha</button></div></div>';
+}
+
+// ══ PROSPECTOS: a quién contactar, desde la planilla de Softrade ══
+const SEG = function(c){ return c >= 5e6 ? 'A · más de 5 M' : c >= 1e6 ? 'B · 1 a 5 M' : c >= 2e5 ? 'C · 200 mil a 1 M' : c >= 5e4 ? 'D · 50 a 200 mil' : 'E · menos de 50 mil'; };
+const PRIOSEG = { A:'baja', B:'alta', C:'media', D:'baja', E:'baja' };
+const FREC = function(d, m){ return d >= 100 || m >= 10 ? 'Muy frecuente' : d >= 30 || m >= 6 ? 'Frecuente' : d >= 10 || m >= 3 ? 'Ocasional' : 'Esporádico'; };
+const PEST = { sin_contactar:'📋 Sin contactar', contactado:'📞 Contactado', interesado:'💬 Interesado', cliente:'🤝 Pasó a Clientes', descartado:'❌ Descartado' };
+let pros = null, pModo = 'f', fam = new Set(), pQ = '', pVer = 'buscar', pMas = 40, pId = null, pImp = [];
+async function cargarPros(){ if (pros) return true; const r = await db.from('enl_prospectos').select('*').order('created_at', { ascending:false }); if (r.error) { $('soft-v').innerHTML = errCarga(r.error); return false; } pros = r.data || []; return true; }
+const grupoCod = function(x){ const c = String(x[F.n]||''); return pModo === 'f' ? c.replace(/\D/g,'').slice(0,4) : c; };
+function pintarPros(aviso){
+  if (!merc || !pros) return; const c = $('soft-v');
+  const tabs = '<div class="hub-v" role="tablist"><button type="button" role="tab" data-ver="buscar" aria-selected="' + (pVer === 'buscar') + '">Buscar importadores</button><button type="button" role="tab" data-ver="lista" aria-selected="' + (pVer === 'lista') + '">Mi lista (' + pros.length + ')</button></div>';
+  if (pVer === 'lista') { c.innerHTML = tabs + '<div class="hub-b" style="margin:0 0 10px"><button type="button" class="btn btn-primary" data-pnuevo>＋ Cargar a mano</button>' + (pros.length ? '<button type="button" class="btn btn-secondary" data-pcsv>Bajar la lista (Excel)</button>' : '') + '</div><div id="soft-l"></div>'; pintarLista(); return; }
+  const cli = barraCli('Buscar parecidas a un cliente') + (cDat && !cDat.prods.length ? SINPROD() : '');
+  if (!mFilas.length) { c.innerHTML = tabs + cli + selector(aviso) + (mOcup || mSel ? '' : VACIO_SOFT); return; }
+  c.innerHTML = tabs + cli + selector(aviso) + '<p class="hub-n">' + (cDat && cDat.prods.length ? (fam.size ? 'Tildé los rubros de lo que importa ' + E(cDat.nombre) + '. Podés sacar o sumar.' : 'Lo que importa ' + E(cDat.nombre) + ' no aparece en esta planilla. Elegí los rubros a mano.') : 'Tildá los rubros que te interesan. Abajo aparecen las empresas que los importan.') + '</p><div class="hub-v" role="tablist"><button type="button" role="tab" data-modo="f" aria-selected="' + (pModo === 'f') + '">Por familia (4 dígitos)</button><button type="button" role="tab" data-modo="p" aria-selected="' + (pModo === 'p') + '">Por código completo</button></div><input class="buscar" data-pq type="search" aria-label="Buscar rubro" placeholder="🔎 Buscar por código o descripción…" value="' + E(pQ) + '"><div id="soft-f"></div><div id="soft-i"></div>';
+  pintarFam(); pintarImp();
+}
+function pintarFam(){
+  const p = sinTildes(pQ).split(/\s+/).filter(Boolean), g = agrupar(mFilas, grupoCod).filter(function(x){ const t = sinTildes(x.k + ' ' + x.a); return p.every(function(w){ return t.includes(w); }); }); if (cDat && fam.size) g.sort(function(a,b){ return famIni.has(b.k) - famIni.has(a.k); });
+  $('soft-f').innerHTML = !g.length ? '<div class="empty">No hay rubros con esa búsqueda.</div>' : '<div class="hub-t hub-alto"><table><thead><tr><th></th><th>Código</th><th>Descripción</th><th class="r">Importadores</th><th class="r">Despachos</th><th class="r">CIF USD</th></tr></thead><tbody>' + g.slice(0,300).map(function(x){ return '<tr><td><input type="checkbox" data-fam="' + E(x.k) + '" aria-label="Elegir ' + E(x.k) + '"' + (fam.has(x.k) ? ' checked' : '') + '></td><td><b>' + E(x.k) + '</b></td><td>' + E(x.a) + '</td><td class="r">' + nf(x.i.size) + '</td><td class="r">' + nf(x.desp) + '</td><td class="r">' + nf(x.cif) + '</td></tr>'; }).join('') + '</tbody></table></div>' + (g.length > 300 ? '<p class="hub-n">Se ven los 300 con más movimiento. Usá el buscador para el resto.</p>' : '');
+}
+let segTot = { de:null, m:null };
+function pintarImp(){
+  const c = $('soft-i'); if (!c) return; if (!fam.size) { c.innerHTML = ''; pImp = []; return; }
+  if (segTot.de !== mFilas) segTot = { de:mFilas, m:new Map(agrupar(mFilas, function(x){ return x[F.i]; }).map(function(g){ return [g.k, g]; })) };
+  const cl = esCli(), ya = new Set(pros.map(function(p){ return sinTildes(p.nombre); }));
+  pImp = agrupar(mFilas.filter(function(x){ return fam.has(grupoCod(x)) && x[F.i] !== 'No disponible'; }), function(x){ return x[F.i]; }).map(function(g){ const t = segTot.m.get(g.k); return { nombre:g.k, localidad:t.l, segmento:SEG(t.cif), frec:t.me.size ? FREC(t.desp, t.me.size) : '', productos:lista(new Set(mFilas.filter(function(x){ return x[F.i] === g.k && fam.has(grupoCod(x)) && x[F.a]; }).map(function(x){ return x[F.a]; })),3), desp:g.desp, cif:g.cif, ya:ya.has(sinTildes(g.k)), cli:cl.has(nomEmp(g.k)) }; });
+  const nuevos = pImp.filter(function(x){ return !x.ya && !x.cli; }).length;
+  c.innerHTML = '<div class="pag-cab" style="margin-top:16px"><div class="pag-tit">' + nf(pImp.length) + ' importadores en ' + fam.size + (fam.size === 1 ? ' rubro' : ' rubros') + '</div>' + (nuevos ? '<button type="button" class="btn btn-primary" data-todos>＋ Agregar todos (' + nuevos + ')</button>' : '') + '</div>' + pImp.slice(0,pMas).map(function(x, j){
+    return '<div class="prov"><div class="c"><div style="min-width:0"><h3>' + E(x.nombre) + '</h3><div class="m">' + E([x.localidad, 'tamaño ' + x.segmento, x.frec].filter(Boolean).join(' · ')) + '</div></div><div class="p"><b>' + usd(x.cif) + '</b><span class="m">' + nf(x.desp) + (x.desp === 1 ? ' despacho' : ' despachos') + '</span></div></div><div class="m">' + E(x.productos) + '</div><div class="b">' + (x.cli ? '<span class="pil">✓ Ya es cliente</span>' : x.ya ? '<span class="pil">✓ En tu lista</span>' : '<button type="button" data-sumar="' + j + '">＋ Agregar a mi lista</button>') + '</div></div>'; }).join('') + (pImp.length > pMas ? '<button type="button" class="btn btn-secondary" data-masi>Ver más (' + nf(pImp.length - pMas) + ')</button>' : '');
+}
+async function sumar(l){
+  l = l.filter(function(x){ return !x.ya && !x.cli; }); if (!l.length) return; if (l.length > 50 && !confirm('¿Agregar ' + l.length + ' empresas a tu lista?')) return;
+  const r = await db.from('enl_prospectos').upsert(l.map(function(x){ return { nombre:x.nombre, localidad:x.localidad||null, segmento:x.segmento, productos:x.productos.slice(0,300), prioridad:PRIOSEG[x.segmento[0]] }; }), { onConflict:'nombre', ignoreDuplicates:true }).select();
+  if (r.error) return toast('⚠ No se pudo guardar'); pros = (r.data||[]).concat(pros); toast(l.length === 1 ? 'Agregada ✓' : l.length + ' agregadas ✓'); pintarPros();
+}
+function pintarLista(){
+  const o = { alta:0, media:1, baja:2 }, fin = { descartado:2, cliente:1 };
+  $('soft-l').innerHTML = pros.slice().sort(function(a,b){ return (fin[a.estado]||0)-(fin[b.estado]||0) || String(a.fecha||'9').localeCompare(String(b.fecha||'9')) || o[a.prioridad]-o[b.prioridad] || a.nombre.localeCompare(b.nombre); }).map(function(p){
+    const q = encodeURIComponent('"' + p.nombre + '" Argentina contacto'), venc = p.fecha && p.fecha <= hoy() && !fin[p.estado];
+    return '<div class="prov"><div class="c"><div style="min-width:0"><h3>' + E(p.nombre) + '</h3><div class="m">' + E([p.contacto, p.localidad, p.segmento && 'tamaño ' + p.segmento].filter(Boolean).join(' · ')) + '</div></div><div class="p"><span class="pil">' + (PROV_PRIO[p.prioridad]||'') + '</span><span class="pil">' + (PEST[p.estado]||'') + '</span></div></div>' + (p.productos ? '<div class="m">' + E(p.productos) + '</div>' : '') + (p.proxima || p.fecha ? '<div>' + (venc ? '🔔 ' : '') + E([p.proxima || 'Próximo paso', fecha(p.fecha)].filter(Boolean).join(' · ')) + '</div>' : '') + (p.notas ? '<div class="m">' + E(p.notas) + '</div>' : '') +
+      '<div class="b">' + (p.telefono ? '<a href="tel:' + E(p.telefono.replace(/[^\d+]/g,'')) + '">📞 ' + E(p.telefono) + '</a>' : '') + (p.email ? '<a href="mailto:' + E(p.email) + '">✉ ' + E(p.email) + '</a>' : '') + (p.telefono || p.email ? '' : '<a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener">🔎 Buscar contacto</a>') + '<button type="button" data-ped="' + p.id + '">✎ Editar</button>' + (p.estado === 'cliente' ? '' : '<button type="button" data-pcli="' + p.id + '">→ Pasar a Clientes</button>') + '</div></div>'; }).join('') || '<div class="empty">Tu lista está vacía. Agregá empresas desde Buscar importadores.</div>';
+}
+function prosAbrir(id){
+  pId = id; const p = id ? pros.find(function(x){ return x.id === id; }) : { prioridad:'media', estado:'sin_contactar' }; if (!p) return;
+  $('hub-modal-c').innerHTML = '<h2>' + (id ? 'Editar empresa' : 'Nueva empresa') + '</h2><div id="pros-f">' + campo('nombre','Empresa',p.nombre) + '<div class="dos">' + campo('contacto','Persona',p.contacto) + campo('telefono','Teléfono',p.telefono,'type="tel"') + campo('email','Mail',p.email,'type="email"') + campo('web','Web',p.web) + campo('localidad','Localidad',p.localidad) + '<label>Prioridad<select data-k="prioridad">' + ops(PROV_PRIO,p.prioridad) + '</select></label><label>Estado<select data-k="estado">' + ops(PEST,p.estado) + '</select></label>' + campo('fecha','Fecha del próximo paso',p.fecha,'type="date"') + '</div>' + campo('proxima','Próximo paso',p.proxima) + '<label>Notas<textarea data-k="notas">' + E(p.notas||'') + '</textarea></label></div><div class="modal-actions">' + (id ? '<button type="button" class="btn btn-delete" data-pborrar style="margin-right:auto">Eliminar</button>' : '') + '<button type="button" class="btn btn-secondary" data-cerrar>Cancelar</button><button type="button" class="btn btn-primary" data-pguardar>Guardar</button></div>'; openOverlay('hub-modal');
+}
+async function prosGuardar(){
+  const d = {}; $('pros-f').querySelectorAll('[data-k]').forEach(function(e){ d[e.dataset.k] = e.value.trim() || null; }); if (!d.nombre) return toast('Poné el nombre de la empresa');
+  const q = db.from('enl_prospectos'), r = await (pId ? q.update(d).eq('id', pId) : q.insert(d)).select().single();
+  if (r.error || !r.data) return toast(r.error && r.error.code === '23505' ? '⚠ Esa empresa ya está en tu lista' : '⚠ No se pudo guardar', 3000);
+  pros = pros.filter(function(x){ return x.id !== r.data.id; }).concat(r.data); closeModal('hub-modal'); pintarPros(); toast('Guardado ✓');
+}
+async function prosCliente(id){
+  const p = pros.find(function(x){ return x.id === id; }); if (!p || !confirm('¿Crear una ficha en Clientes para ' + p.nombre + '?')) return;
+  const n = sinTildes(p.nombre).trim(), ya = (clientes||[]).find(function(c){ return sinTildes(c.nombre||'').trim() === n; }); let cid = ya && ya.id;
+  if (!cid) { const a = await db.from('enl_clientes').insert({ nombre:p.nombre, telefono:p.telefono||'', contacto:p.telefono||'', email:p.email||'', direccion:p.localidad||'', estado:'consulta', fuente:'manual', notas:['Viene de Softrade.', p.contacto && 'Contacto: ' + p.contacto + '.', p.productos && 'Importa: ' + p.productos + '.', p.notas].filter(Boolean).join(' ') }).select('id').single(); if (a.error || !a.data) return toast('⚠ No se pudo crear la ficha'); cid = a.data.id; await loadClientes(); }
+  const r = await db.from('enl_prospectos').update({ estado:'cliente', cliente_id:cid }).eq('id', id).select().single(); if (r.data) pros = pros.map(function(x){ return x.id === id ? r.data : x; });
+  pintarPros(); toast(ya ? 'Ya tenía ficha: la marqué ✓' : 'Ficha creada en Clientes ✓');
+}
+
+// ══ OPERACIONES ══
+const EST = { OC_EMITIDA:'Orden de compra emitida', DOC_PRELIMINAR_REVISION:'Documentación preliminar en revisión', DOC_DEFINITIVA_RECIBIDA:'Documentación definitiva recibida', FLETE_COTIZACION:'Flete en cotización', CERTIFICADOS_TRAMITE:'Certificados en trámite', PRESUPUESTO_CLIENTE_ENVIADO:'Presupuesto enviado al cliente', EN_TRANSITO:'Mercadería en tránsito', DOC_ORIGINAL_RETIRADA:'Documentación original retirada', OK_OFICIALIZAR:'OK del cliente para oficializar', OFICIALIZADO:'Oficializado', FACTURADO:'Facturado', ENTREGADO:'Entregado', CERRADO_COSTEADO:'Cerrado y costeado' };
+const CANAL = { PENDIENTE:'Sin canal todavía', VERDE:'🟢 Verde', NARANJA:'🟠 Naranja', ROJO:'🔴 Rojo' };
+const TFEC = { FECHA_OC:'Fecha de la orden', PLAZO_DOC_DEFINITIVA:'Plazo documentación definitiva', ETD:'Salida (ETD)', ETA:'Llegada (ETA)', VENCIMIENTO_PAGO_PROVEEDOR:'Vence pago al proveedor', VENCIMIENTO_PAGO_CLIENTE:'Vence pago del cliente', RETIRO_DOC_ORIGINAL:'Retiro de documentación original', OFICIALIZACION:'Oficialización', ENTREGA_CLIENTE:'Entrega al cliente', OTRO:'Otra' };
+const TDOC = { OC:'Orden de compra', FACTURA_PROFORMA:'Factura proforma', PACKING_LIST_PRELIMINAR:'Packing list preliminar', FACTURA_DEFINITIVA:'Factura definitiva', PACKING_LIST_DEFINITIVO:'Packing list definitivo', CERTIFICADO_ORIGEN:'Certificado de origen', CARTA_AEROLINEA:'Carta de la aerolínea', COTIZACION_FLETE:'Cotización de flete', AWB_BL:'Documento de transporte (AWB o BL)', PRESUPUESTO_CLIENTE:'Presupuesto al cliente', OTRO:'Otro' };
+const EDOC = { PENDIENTE:'Pendiente', EN_REVISION:'En revisión', APROBADO:'Aprobado', RECHAZADO:'Rechazado' };
+const CHK = [['Factura comercial: requisitos legales', { a1:'Dice que es original (no proforma)', a2:'Número de orden de compra', a3:'Lugar y fecha de emisión', a4:'Datos completos de comprador y vendedor', a5:'Cantidad y unidad de medida de cada ítem', a6:'Descripción de la mercadería y referencias de catálogo', a7:'Precios unitarios y totales', a8:'Moneda de facturación', a9:'Condiciones de pago, entrega e incoterm', a10:'Idioma español, inglés o portugués', a11:'Notas de crédito o débito, si corresponde' }],
+  ['Control de los documentos', { b1:'CUIT correcto en Bill To y Ship To', b2:'Mails de contacto correctos', b3:'Condición de pago como se acordó', b4:'Incoterm con el lugar', b5:'Descripción en lenguaje claro', b6:'País de origen declarado', b7:'Dice Commercial Invoice', b8:'Lote, serie y vencimiento coinciden con el rótulo', b9:'Foto del rótulo pedida', b10:'Código HS a 6 dígitos' }],
+  ['Flete y origen', { f1:'Certificado de origen', f2:'Documentación de tránsito', f3:'Seguro de la carga' }]];
+const COST = [['fob','FOB (USD)'],['flete','Flete (USD)'],['seguro','Seguro (USD)'],['unid','Unidades'],['aran','Derecho y tasa (%)'],['iva','IVA (%)'],['tc','Dólar ($)'],['vep','VEP pagado (USD)'],['anmat','ANMAT u organismos ($)'],['banco','Gastos bancarios ($)'],['zf','Recargo de zona franca ($)'],['forw','Factura del forwarder ($)'],['desp','Gastos del despachante ($)'],['iibb','Ingresos Brutos ($)'],['sim','SIM ($)']];
+let oper = null, opA = null, opT = null, opCerr = false, opCola = Promise.resolve(), opSucio = false;
+async function cargarOper(){ if (oper) return true; const r = await db.from('enl_operaciones').select('id,cliente,cliente_id,estado,updated_at,po:d->>po,fac:d->>fac,prod:d->>prod,canal:d->>canal,fechas:d->fechas').order('created_at', { ascending:false }); if (r.error) { $('oper-v').innerHTML = errCarga(r.error); return false; } oper = r.data || []; return true; }
+const dias = function(f){ return Math.round((new Date(f + 'T00:00') - new Date(hoy() + 'T00:00')) / 864e5); };
+function pintarOper(){
+  if (!oper) return; const c = $('oper-v'); if (opA) return pintarFicha();
+  const v = []; oper.forEach(function(o){ if (o.estado !== 'CERRADO_COSTEADO') (o.fechas||[]).forEach(function(f){ if (f.p && !f.r && dias(f.p) <= 10) v.push([dias(f.p), f, o]); }); }); v.sort(function(a,b){ return a[0]-b[0]; });
+  const l = oper.filter(function(o){ return opCerr || o.estado !== 'CERRADO_COSTEADO'; }), cerr = oper.length - oper.filter(function(o){ return o.estado !== 'CERRADO_COSTEADO'; }).length;
+  c.innerHTML = '<div class="pag-cab"><div class="pag-tit">Operaciones</div><button type="button" class="btn btn-primary" data-onueva>＋ Nueva</button></div>' +
+    (v.length ? '<div class="section-label">Vencimientos</div>' + v.map(function(x){ const d = x[0]; return '<button type="button" class="hub-venc" data-op="' + x[2].id + '">' + (d < 0 ? '🔴' : d <= 2 ? '🟠' : '🟡') + ' <span><b>' + E(TFEC[x[1].t]||x[1].t) + '</b> · ' + E(x[2].cliente) + '</span><span class="m">' + (d < 0 ? 'venció hace ' + -d + (d === -1 ? ' día' : ' días') : d ? 'en ' + d + (d === 1 ? ' día' : ' días') : 'hoy') + '</span></button>'; }).join('') : '') +
+    (l.length ? '<div class="section-label">En curso</div>' : '') + l.map(function(o){ const n = Object.keys(EST).indexOf(o.estado) + 1; return '<button type="button" class="prov hub-op" data-op="' + o.id + '"><span class="c"><span style="min-width:0"><strong>' + E(o.cliente) + '</strong><span class="m">' + E([o.prod, o.po && 'OC ' + o.po, o.fac && 'Factura ' + o.fac].filter(Boolean).join(' · ')) + '</span></span><span class="pil">' + (o.canal && o.canal !== 'PENDIENTE' ? CANAL[o.canal] : n + ' de 13') + '</span></span><span class="hub-p"><i style="width:' + n/13*100 + '%"></i></span><span>' + E(EST[o.estado]||o.estado) + '</span></button>'; }).join('') +
+    (oper.length ? '' : '<div class="empty">Todavía no hay operaciones. Creá la primera desde un cliente con presupuesto y se completa sola.</div>') + (cerr ? '<label class="hub-c"><input type="checkbox" data-ocerr' + (opCerr ? ' checked' : '') + '> Ver las cerradas (' + cerr + ')</label>' : '');
+}
+function operNueva(){
+  const l = (clientes||[]).filter(function(c){ return c.nombre && c.tipo !== 'Proveedor'; }).sort(function(a,b){ return a.nombre.localeCompare(b.nombre); });
+  $('hub-modal-c').innerHTML = '<h2>Nueva operación</h2><label>Cliente<select id="on-c"><option value="">Escribir el nombre</option>' + l.map(function(c){ return '<option value="' + c.id + '">' + E(c.nombre) + (c.cz_prod || c.cz_t ? ' · con presupuesto' : '') + '</option>'; }).join('') + '</select></label><label id="on-nl">Nombre<input id="on-n" type="text"></label><p class="hub-n">Si el cliente tiene un presupuesto guardado, se traen el proveedor, los productos y los valores.</p><div class="modal-actions"><button type="button" class="btn btn-secondary" data-cerrar>Cancelar</button><button type="button" class="btn btn-primary" data-ocrear>Crear</button></div>';
+  $('on-c').onchange = function(){ $('on-nl').hidden = !!this.value; }; openOverlay('hub-modal');
+}
+async function delPresupuesto(id){
+  const f = await _czLeer(id), q = f && f.cotizaciones.find(function(x){ return x.p; }); if (!q) return null; const p = q.p, cx = p.mon === 'USD' ? 1 : num(p.cx), its = (p.it||[]).filter(function(i){ return i.d || num(i.qty); });
+  const fob = its.reduce(function(a,i){ return a + num(i.qty)*num(i.pu)*cx; }, 0), flete = num(p.fcot), seg = num(p.segf) || (/^(CIF|DAP|DDP)$/.test(p.inc) ? 0 : (fob + num(p.gor) + (num(p.fad)||flete)) * num(p.segp) / 100);
+  return { p:p, q:q, its:its, cx:cx, fob:fob, flete:flete, seg:Math.round(seg*100)/100 };
+}
+async function operCrear(){
+  const id = $('on-c').value, c = id && clientes.find(function(x){ return String(x.id) === id; }), nom = c ? c.nombre : $('on-n').value.trim(); if (!nom) return toast('Elegí un cliente o escribí el nombre');
+  const d = { canal:'PENDIENTE', fechas:[], chk:{}, docs:[], hist:[{ e:'OC_EMITIDA', f:hoy() }], cost:{ iva:21, unid:1 } }, b = id ? await delPresupuesto(id) : null;
+  if (b) { Object.assign(d, { prov:b.p.prov||'', fac:b.p.fact||'', po:b.p.oc||'', prod:b.its.map(function(i){ return i.d; }).filter(Boolean).slice(0,3).join(', '), ppto:b.q.num||'' }); Object.assign(d.cost, { fob:Math.round(b.fob*100)/100, flete:b.flete||'', seguro:b.seg||'', tc:num(b.p.tc)||'', unid:b.its.reduce(function(a,i){ return a+num(i.qty); },0)||1 }); if (b.p.emb) d.fechas.push({ t:'ETD', p:b.p.emb }); if (b.p.arr) d.fechas.push({ t:'ETA', p:b.p.arr }); d.sim = simDe(b); }
+  const r = await db.from('enl_operaciones').insert({ cliente:nom, cliente_id:id ? +id : null, d:d }).select().single(); if (r.error || !r.data) return toast('⚠ No se pudo crear');
+  closeModal('hub-modal'); alDia(r.data); opA = r.data; opT = 'datos'; pintarOper(); window.scrollTo(0,0); toast(b ? 'Creada con los datos del presupuesto ✓' : 'Creada ✓');
+}
+function alDia(o){ const x = { id:o.id, cliente:o.cliente, cliente_id:o.cliente_id, estado:o.estado, updated_at:o.updated_at, po:o.d.po, fac:o.d.fac, prod:o.d.prod, canal:o.d.canal, fechas:o.d.fechas }, i = (oper||[]).findIndex(function(y){ return y.id === o.id; }); if (i < 0) (oper = oper||[]).unshift(x); else oper[i] = x; }
+async function operLeer(id){ const r = await db.from('enl_operaciones').select('*').eq('id', id).maybeSingle(); if (r.error || !r.data) { toast('⚠ No se pudo abrir'); return null; } return r.data; }
+async function operAbrir(id){ await opCola; const o = await operLeer(id); if (!o) return; opA = o; opT = 'datos'; pintarOper(); window.scrollTo(0,0); }
+let opReloj = null;
+// Se guarda sola. Si la otra persona la cambió mientras tanto, no la pisa: avisa y la vuelve a traer.
+function guardarOp(o, ya){ opSucio = true; estadoOp('Guardando…'); clearTimeout(opReloj); const va = function(){ opReloj = null; opCola = opCola.then(function(){ return mandarOp(o); }); return opCola; }; if (ya) return va(); opReloj = setTimeout(va, 700); }
+function estadoOp(t){ ['op-est','sim-est'].forEach(function(i){ if ($(i)) $(i).textContent = t; }); }
+async function mandarOp(o){
+  const at = new Date().toISOString(), r = await db.from('enl_operaciones').update({ cliente:o.cliente, estado:o.estado, d:o.d, updated_at:at }).eq('id', o.id).eq('updated_at', o.updated_at).select('updated_at');
+  if (r.error) { estadoOp('⚠ No se guardó. Revisá la conexión y cambiá cualquier dato para reintentar.'); return; }
+  if (!(r.data||[]).length) { opSucio = false; const n = await operLeer(o.id); if (n) { Object.keys(n).forEach(function(k){ o[k] = n[k]; }); alDia(o); if (opA === o) pintarOper(); if (simO === o) { sim = o.d.sim || simNuevo(); pintarSim(); } } toast('La cambió otra persona. Te muestro la última versión.', 4000); return; }
+  o.updated_at = r.data[0].updated_at; alDia(o); if (!opReloj) { opSucio = false; estadoOp('Guardado ✓'); }
+}
+window.addEventListener('beforeunload', function(e){ if (opSucio) e.preventDefault(); });
+function costeo(c){
+  const n = function(k){ return num(c[k]); }, cif = n('fob')+n('flete')+n('seguro'), der = cif*n('aran')/100, base = cif+der, loc = base*n('iva')/100, cred = loc*n('tc')+n('iibb')+n('sim'), er = n('fob')*n('tc')+n('vep')*n('tc')+n('anmat')+n('banco')+n('zf')+n('forw')+n('desp'), ci = (n('forw')+n('desp')+n('banco')+n('zf'))*.21, op = er-cred-ci;
+  return { cif:cif, der:der, base:base, loc:loc, er:er, cred:cred+ci, op:op, un:op/(n('unid')||1) };
+}
+function pintarFicha(){
+  const o = opA, d = o.d, T = { datos:'Datos', fechas:'Fechas', docs:'Documentos', control:'Controles', costeo:'Costeo' };
+  let h = '';
+  if (opT === 'datos') h = '<div class="hub-g" data-en="d">' + campo('prod','Producto',d.prod) + campo('prov','Proveedor',d.prov) + campo('po','Orden de compra (PO)',d.po) + campo('so','Orden del proveedor (SO)',d.so) + campo('fac','Factura',d.fac) + campo('desp','Número de despacho',d.desp) + '<label>Canal de aduana<select data-k="canal">' + ops(CANAL,d.canal) + '</select></label></div><div class="hub-g" data-en="d">' + campo('mail1','Asunto del mail: inicio',d.mail1) + campo('mail2','Asunto del mail: flete',d.mail2) + campo('mail3','Asunto del mail: seguimiento',d.mail3) + '<label class="hub-todo">Notas<textarea data-k="notas" rows="3">' + E(d.notas||'') + '</textarea></label></div><div class="section-label">Flete que le vendés al cliente</div><div class="hub-g" data-en="d">' + campo('fc','Costo (USD)',d.fc,NUM) + campo('fm','Margen (%)',d.fm,NUM) + '</div><p id="op-fl"></p>' + '<details class="hub-d"><summary>Historial</summary>' + (d.hist||[]).map(function(x){ return '<div>' + fecha(x.f) + ' · ' + E(EST[x.e]||x.e) + '</div>'; }).join('') + '</details>';
+  if (opT === 'fechas') h = (d.fechas||[]).map(function(f, j){ return '<div class="hub-l" data-en="fechas" data-j="' + j + '"><label>Qué<select data-k="t">' + ops(TFEC,f.t) + '</select></label>' + campo('p','Prevista',f.p,'type="date"') + campo('r','Cumplida el',f.r,'type="date"') + '<button type="button" class="hub-x" data-quitar="fechas" aria-label="Quitar">✕</button></div>'; }).join('') + '<button type="button" class="btn btn-secondary" data-mas1="fechas">＋ Agregar fecha</button><p class="hub-n">Las que vencen en 10 días aparecen arriba de todo en Operaciones.</p>';
+  if (opT === 'docs') h = (d.docs||[]).map(function(f, j){ const u = /^https?:\/\//i.test(f.u||'') ? urlSegura(f.u) : ''; return '<div class="hub-l" data-en="docs" data-j="' + j + '"><label>Documento<select data-k="t">' + ops(TDOC,f.t) + '</select></label><label>Estado<select data-k="e">' + ops(EDOC,f.e) + '</select></label>' + campo('u','Link',f.u,'type="url" placeholder="https://"') + '<span class="hub-ln">' + (u ? '<a href="' + u + '" target="_blank" rel="noopener">Abrir</a>' : '') + '<button type="button" class="hub-x" data-quitar="docs" aria-label="Quitar">✕</button></span></div>'; }).join('') + '<button type="button" class="btn btn-secondary" data-mas1="docs">＋ Agregar documento</button><p class="hub-n">Pegá el link de Drive o de donde lo tengas guardado.</p>';
+  if (opT === 'control') h = CHK.map(function(g){ const k = Object.keys(g[1]); return '<div class="section-label">' + g[0] + ' · ' + k.filter(function(x){ return (d.chk||{})[x]; }).length + ' de ' + k.length + '</div>' + k.map(function(x){ return '<label class="hub-c"><input type="checkbox" data-chk="' + x + '"' + ((d.chk||{})[x] ? ' checked' : '') + '> ' + g[1][x] + '</label>'; }).join(''); }).join('') + '<div class="section-label">ANMAT</div><label class="hub-c"><input type="checkbox" data-chk="anmat"' + ((d.chk||{}).anmat ? ' checked' : '') + '> Aviso presentado, si corresponde</label>';
+  if (opT === 'costeo') h = '<p class="hub-n">Lo que se pagó de verdad, para saber cuánto costó la operación.</p><div class="hub-g" data-en="cost">' + COST.map(function(x){ return campo(x[0],x[1],(d.cost||{})[x[0]],NUM); }).join('') + '</div><div id="op-co"></div>';
+  $('oper-v').innerHTML = '<div class="pag-cab"><button type="button" class="btn btn-secondary" data-volver>← Volver</button><span class="hub-n" id="op-est" role="status"></span></div><h2 class="hub-h">' + E(o.cliente) + '</h2>' + (d.ppto ? '<p class="hub-n">Presupuesto ' + E(d.ppto) + '</p>' : '') + '<label class="hub-e">En qué está<select data-estado>' + ops(EST,o.estado) + '</select></label><div class="hub-v" role="tablist">' + Object.keys(T).map(function(k){ return '<button type="button" role="tab" data-ot="' + k + '" aria-selected="' + (k === opT) + '">' + T[k] + '</button>'; }).join('') + '</div><div id="op-c">' + h + '</div><div class="hub-b"><button type="button" class="btn btn-secondary" data-asim>📄 Armar el despacho</button><button type="button" class="btn btn-delete" data-oborrar>Eliminar</button></div>';
+  aLaVista($('oper-v')); cuentasOp();
+}
+function cuentasOp(){
+  const d = opA.d; if ($('op-fl')) { const v = num(d.fc)*(1+num(d.fm)/100); $('op-fl').innerHTML = num(d.fc) ? 'Se lo vendés a <b>' + usd(v) + '</b>. Te quedan <b>' + usd(v-num(d.fc)) + '</b>.' : ''; }
+  if ($('op-co')) { const r = costeo(d.cost||{}), p = function(x){ return '$ ' + nf(x); }; $('op-co').innerHTML = '<div class="hub-k"><div><b>' + usd(r.cif) + '</b>Valor en aduana (CIF)</div><div><b>' + p(r.er) + '</b>Total pagado</div><div><b>' + p(r.cred) + '</b>Crédito fiscal</div><div><b>' + p(r.op) + '</b>Costo de la operación</div><div><b>' + p(r.un) + '</b>Costo por unidad</div></div>' + (num(d.cost && d.cost.tc) ? '' : '<p class="hub-n">Falta el dólar.</p>'); }
+}
+
+// ══ DESPACHO: archivo para MiSIM ══
+const SIMC = [['desp','CUIT del despachante'],['icuit','CUIT del importador'],['inom','Razón social del importador'],['idom','Domicilio del importador'],['iini','Inicio de actividad (dd/mm/aaaa)'],['iloc','Localidad y provincia, como en MiSIM'],['subr','Subrégimen'],['adu','Aduana'],['div','Divisa'],['inc','Incoterm'],['iva','IVA (S o N)'],['carp','Referencia de carpeta'],['int','Referencia interna'],['gas','Gastos a FOB'],['fle','Flete'],['seg','Seguro (monto, o 1% FOB)'],['peso','Peso neto total (kg)']];
+const SIMI = [['ncm','Código'],['desc','Descripción'],['cant','Cantidad'],['vu','Valor unitario'],['marca','Marca'],['modelo','Modelo'],['cod','Código de producto'],['ori','Origen'],['fac','Factura']];
+const itSim = function(){ return { ncm:'', desc:'', cant:'', vu:'', marca:'', modelo:'', cod:'', ori:'310', fac:'' }; };
+const simNuevo = function(){ return { desp:'', subr:'IC04', adu:'001', div:'DOL', inc:'FOB', iva:'S', it:[itSim()] }; };
+let sim = null, simO = null, simNcm = {};
+function simDe(b){
+  const p = b.p, s = simNuevo(); Object.assign(s, { inom:p.quien === 'cliente' ? p.cliN||'' : '', icuit:p.quien === 'cliente' ? String(p.cuit||'').replace(/\D/g,'') : '', idom:p.quien === 'cliente' ? p.dir||'' : '', inc:p.inc||'FOB', gas:p.inc === 'EXW' ? num(p.gor)||'' : '', fle:num(p.fad)||num(p.fcot)||'', seg:b.seg||'' });
+  s.it = b.its.map(function(i){ return Object.assign(itSim(), { ncm:i.ncm||'', desc:i.d||'', cant:num(i.qty)||'', vu:Math.round(num(i.pu)*b.cx*1e4)/1e4||'', cod:i.sku||'', fac:p.fact||'', ori:/^china$/i.test(p.pais||'') ? '310' : '' }); }); if (!s.it.length) s.it = [itSim()]; return s;
+}
+function pintarSim(aviso){
+  if (!simO) return irAPagina('operaciones'); const c = $('sim-v');
+  c.innerHTML = '<div class="pag-cab"><button type="button" class="btn btn-secondary" data-aop>← Volver a la operación</button><span class="hub-n" id="sim-est" role="status"></span></div><h2 class="hub-h">Despacho para MiSIM</h2><p class="hub-n">' + E([simO.cliente, simO.d.prod].filter(Boolean).join(' · ')) + '</p><div class="hub-b"><button type="button" class="btn btn-secondary" data-simx>Traer la planilla del Hub</button></div>' + (aviso ? '<div class="aviso">' + E(aviso) + '</div>' : '') +
+    '<div class="hub-g" data-en="sim">' + SIMC.map(function(x){ return campo(x[0],x[1],sim[x[0]]); }).join('') + '</div><div class="section-label">Productos</div>' + sim.it.map(function(i, j){ return '<div class="hub-i" data-en="simit" data-j="' + j + '"><div class="hub-g">' + SIMI.map(function(x){ return campo(x[0],x[1],i[x[0]],/^(cant|vu)$/.test(x[0]) ? NUM : ''); }).join('') + '</div><button type="button" class="hub-x" data-simq="' + j + '" aria-label="Quitar producto">✕</button></div>'; }).join('') + '<div class="hub-b"><button type="button" class="btn btn-secondary" data-simm>＋ Agregar producto</button></div><p class="hub-n">Origen: código de país de aduana. China es 310.</p><div class="hub-b"><button type="button" class="btn btn-primary" data-simg>Revisar y generar el archivo</button></div><div id="sim-r"></div>';
+}
+// Redondeo igual al del programa original: los empates exactos van al par.
+function fmt(x, dec){ x = num(x); const e = Math.pow(10,dec), y = Math.abs(x)*e; if (Number.isInteger(Math.abs(x)*Math.pow(2,dec+1)) && y % 1 === .5) { const a = Math.floor(y); return (x < 0 ? '-' : '') + ((a % 2 ? a+1 : a)/e).toFixed(dec); } return x.toFixed(dec); }
+const red = function(x){ return +fmt(x,2); };
+const ascii20 = function(s){ return String(s||'').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').replace(/[^A-Za-z0-9 .\-]/g,' ').split(/\s+/).filter(Boolean).join(' ').slice(0,20).trim(); };
+const formatoNcm = function(s){ s = String(s||'').trim().replace(/[A-Za-z]$/,''); const d = s.replace(/\D/g,''); return d.length === 11 ? d.slice(0,4)+'.'+d.slice(4,6)+'.'+d.slice(6,8)+'.'+d.slice(8) : s; };
+function armarTxt(s, nom){
+  const T = function(k){ return String(s[k] == null ? '' : s[k]).trim(); }, its = s.it.filter(function(i){ return String(i.ncm||'').trim(); }).map(function(i){ return Object.assign({}, i, { ncm:formatoNcm(i.ncm), cant:num(i.cant), exw:red(num(i.vu)*num(i.cant)) }); });
+  const gas = num(s.gas), fle = num(s.fle), base = its.reduce(function(a,i){ return a+i.exw; },0) || 1, fob = red(its.reduce(function(a,i){ return a+i.exw; },0) + gas), pct = /^1%(\s*(del)?\s*fob)?$/i.test(T('seg')), seg = pct ? red(fob*.01) : num(s.seg), peso = num(s.peso) || null;
+  let af = 0, ap = 0; its.forEach(function(i, k){ if (k < its.length-1) { const p = i.exw/base; i.fob = red(i.exw + gas*p); af += i.fob; if (peso) { i.kg = red(peso*p); ap += i.kg; } } else { i.fob = red(base + gas - af); if (peso) i.kg = red(peso - ap); } i.kg = i.kg||0; });
+  const B = [], bl = function(n, c){ B.push('[' + n + ']\r\n' + c.map(function(x){ return x[0] + '=' + x[1]; }).join('\r\n')); }, ref = ('U' + T('icuit') + ' ' + T('int')).trim();
+  let ddt = [['CDDTAGR',T('desp')],['ISTA',T('subr')],['CDDTBUR',T('adu')],['CDDTDEVFOB',T('div')],['MDDTFOB',fmt(fob,2)]];
+  if (fle) ddt.push(['CDDTDEVFLE',T('div')],['MDDTFLE',fmt(fle,2)]); if (seg) ddt.push(['CDDTDEVASS',T('div')],['MDDTASS',fmt(seg,2)]);
+  bl('DDT', ddt.concat([['CDDTIVA',T('iva')],['CDDTINCOTE',T('inc')],['LDDTNOMFOD',T('carp')],['NDDTIMMIOE',T('icuit')],['LDDTNOMIOE',T('inom')],['IEXT',ref]]));
+  [['DOMICIL.ESTABLEC','idom'],['FECHA INIC.ACTIV','iini'],['LOCALIDAD/PROVIN','iloc']].forEach(function(x){ if (T(x[1])) bl('CPL', [['NART','0000'],['CCPL',x[0]],['MCPL',T(x[1])],['ICPLDIF','D']]); });
+  const fs = [...new Set(its.map(function(i){ return String(i.fac||'').trim(); }).filter(Boolean))]; (fs.length ? fs : ['']).forEach(function(f){ bl('DVD', [['NART','0000'],['CDVDDOC','FACTURACOMERCIAL'],['LDVDREFDOC',f]]); });
+  const G = new Map(); its.forEach(function(i){ if (!G.has(i.ncm)) G.set(i.ncm, []); G.get(i.ncm).push(i); });
+  const suf = function(i, r){ const ma = String(i.marca||'').trim() || 'S/M', mo = String(i.modelo||'').trim(), co = String(i.cod||'').trim(), V = { AA:ma, AB:mo, AI:co }, p = String(r.suf||'').split(',').filter(function(k){ return V[k]; }).map(function(k){ return k + '(' + V[k] + ')'; }); return (p.length ? p : ['AA(' + ma + ')'].concat(co ? 'AI(' + co + ')' : mo ? 'AB(' + mo + ')' : [])).join('-') + '-'; };
+  let n = 0; G.forEach(function(l, ncm){
+    const r = nom[ncm]||{}, a = String(++n).padStart(4,'0'), S = function(k){ return l.reduce(function(t,i){ return t+i[k]; },0); }, est = function(c, k){ return r.ue === '01' ? k : c; }, tc = S('cant'), tk = red(S('kg')), var1 = l.length > 1;
+    bl('ART', [['NART',a],['IESPNCE',ncm + (r.dv||'?')],['MARTFOB',fmt(red(S('fob')),2)],['CARTUNTDCL','07'],['QARTUNTDCL',fmt(tc,2)],['QARTUNTEST',fmt(est(tc,tk),2)],['QARTKGRNET',fmt(tk,3)],['CARTUSO','2'],['CARTPAYORI',String(l[0].ori||'').trim()],['CARTPAYPRC',String(l[0].ori||'').trim()],['CARTSBITEM',var1 ? 'S' : 'N'],['NARTEXT',a],['CARTTYP','N'],['CARTPAGREG','N'],['CARTCALDST','N'],['IEXT',var1 ? ascii20(ref) : ascii20(l[0].desc)]]);
+    l.forEach(function(i, k){ bl('SBT', var1 ? [['NART',a],['ISBT',String(k+1).padStart(4,'0')],['CSBTSVL',suf(i,r)],['MSBTFOB',fmt(i.fob,2)],['QSBTUNTDCL',fmt(i.cant,2)],['QSBTUNTEST',fmt(est(i.cant,i.kg),2)],['IEXT',ascii20(String(i.cod||'').trim() || i.desc)]] : [['NART',a],['ISBT','0000'],['CSBTSVL',suf(i,r)],['IEXT',ascii20(i.desc)]]); });
+  });
+  return { txt:B.join('\r\n\r\n') + '\r\n', its:its, fob:fob, seg:seg, arts:G.size };
+}
+async function generarSim(){
+  const c = $('sim-r'), its = sim.it.filter(function(i){ return String(i.ncm||'').trim() || String(i.desc||'').trim(); }), f = [];
+  if (!/^\d{11}$/.test(String(sim.desp||'').trim())) f.push('El CUIT del despachante tiene que tener 11 números, sin guiones.');
+  if (!/^\d{11}$/.test(String(sim.icuit||'').trim())) f.push('El CUIT del importador tiene que tener 11 números, sin guiones.');
+  if (!String(sim.inom||'').trim()) f.push('Falta la razón social del importador.');
+  ['subr','adu','div','inc','iva'].forEach(function(k){ if (!String(sim[k]||'').trim()) f.push('Falta: ' + SIMC.find(function(x){ return x[0] === k; })[1] + '.'); });
+  const sg = String(sim.seg||'').trim(); if (sg && !/^1%(\s*(del)?\s*fob)?$/i.test(sg) && !/^\d+(\.\d+)?$/.test(sg)) f.push('El seguro va en número (con punto) o como «1% FOB».');
+  ['gas','fle','peso'].forEach(function(k){ const v = String(sim[k]||'').trim(); if (v && !/^\d+(\.\d+)?$/.test(v)) f.push(SIMC.find(function(x){ return x[0] === k; })[1] + ': poné solo el número, con punto para los decimales.'); });
+  if (!its.length) f.push('Falta cargar un producto.');
+  its.forEach(function(i, j){ const q = 'Producto ' + (j+1) + ': '; if (!/^\d{4}\.\d\d\.\d\d\.\d{3}$/.test(formatoNcm(i.ncm))) f.push(q + 'falta el código completo, de 11 números.'); if (!num(i.cant)) f.push(q + 'falta la cantidad.'); if (!num(i.vu)) f.push(q + 'falta el valor unitario.'); if (!/^\d{3}$/.test(String(i.ori||'').trim())) f.push(q + 'el origen es un código de 3 números.'); });
+  const av = []; let ok = !f.length;
+  if (ok) {
+    const cs = [...new Set(its.map(function(i){ return formatoNcm(i.ncm); }))], pide = cs.filter(function(k){ return !simNcm[k]; }); c.innerHTML = '<p class="hub-n">Revisando los códigos…</p>';
+    if (pide.length) { const r = await db.from('enl_ncm').select('sim,dv,ue,suf,se,du,aviso').in('sim', pide); if (r.error) { c.innerHTML = '<div class="aviso">⚠ ' + (faltaTabla(r.error) ? 'La tabla de códigos todavía no está cargada.' : 'No se pudieron revisar los códigos. Probá de nuevo.') + '</div>'; return; } (r.data||[]).forEach(function(x){ simNcm[x.sim] = x; }); }
+    cs.forEach(function(k){ const x = simNcm[k]; if (!x || !x.dv) { f.push('El código ' + k + ' no está en el nomenclador de ARCA.'); ok = false; return; } const t = [x.aviso, x.se && 'pide seguridad eléctrica', x.du && 'puede tener antidumping'].filter(Boolean).join(' · '); if (t) av.push(k + ': ' + t); });
+    if (!num(sim.peso) && cs.some(function(k){ return simNcm[k] && simNcm[k].ue === '01'; })) { f.push('Falta el peso neto total: hay códigos que se declaran por kilo.'); ok = false; }
+  }
+  if (!ok) { c.innerHTML = '<div class="aviso">⚠ Antes de generarlo:<br>' + f.map(E).join('<br>') + '</div>'; return; }
+  const r = armarTxt(sim, simNcm), nom = (ascii20(sim.int) || 'despacho').replace(/ /g,'_');
+  const raro = r.txt.match(/[^\x00-\xff]/g); if (raro) { c.innerHTML = '<div class="aviso">⚠ Hay caracteres que MiSIM no acepta: ' + E([...new Set(raro)].join(' ')) + '. Sacalos y probá de nuevo.</div>'; return; }
+  c.innerHTML = '<div class="hub-k"><div><b>' + nf(r.fob,2) + '</b>FOB total</div><div><b>' + r.arts + '</b>' + (r.arts === 1 ? 'Artículo' : 'Artículos') + '</div><div><b>' + r.its.length + '</b>' + (r.its.length === 1 ? 'Producto' : 'Productos') + '</div></div>' + (av.length ? '<div class="aviso">⚠ Para verificar antes de oficializar:<br>' + av.map(E).join('<br>') + '</div>' : '') + tabla(['Producto','Código','#Cantidad','#FOB total','#Kg netos'], r.its.map(function(i){ return [i.desc, i.ncm + simNcm[i.ncm].dv, i.cant, i.fob, i.kg]; }), 500) + '<div class="hub-b"><button type="button" class="btn btn-primary" id="sim-baja">Bajar ' + E(nom) + '.TXT</button></div><p class="hub-n">En MiSIM: «Ingresar archivo interfaz». Los sufijos técnicos (tensión, polos y otros) se completan ahí. Lo revisa y presenta el despachante.</p>';
+  $('sim-baja').onclick = function(){ bajar(nom + '.TXT', new Blob([Uint8Array.from(r.txt, function(x){ return x.charCodeAt(0); })], { type:'text/plain' })); };
+}
+async function simPlanilla(inp){
+  const file = inp.files[0]; inp.value = ''; if (!file) return;
+  try {
+    const h = await leerXlsx(file), o = h.Operacion || h['Operación'], it = h.Items; if (!o || !it) throw new Error('Tiene que ser la planilla del Hub, con las hojas Operacion e Items.');
+    const M = { 'despachante cuit':'desp','subregimen':'subr','aduana':'adu','divisa':'div','incoterm':'inc','iva':'iva','importador cuit':'icuit','importador razon social':'inom','importador domicilio':'idom','importador fecha inicio actividad':'iini','importador localidad/provincia':'iloc','referencia carpeta':'carp','interno':'int','gastos a fob':'gas','flete':'fle','seguro':'seg','peso total (kg)':'peso' }, n = simNuevo(), k = function(x){ return sinTildes(String(x||'')).trim().replace(/:$/,''); };
+    o.forEach(function(r){ const c = M[k(r[0])]; if (c && r[1] != null && r[1] !== '') n[c] = c === 'iini' ? fecha(aFecha(r[1])) || String(r[1]) : String(r[1]).trim(); });
+    const ic = it.findIndex(function(r){ return r.some(function(x){ return /^(ncm|posicion( arancelaria)?|hs( ?code)?)$/.test(k(x)); }); }); if (ic < 0) throw new Error('No encontré la columna NCM en la hoja Items.');
+    const cab = Array.from(it[ic], k), g = function(r){ for (let j = 1; j < arguments.length; j++) { const p = cab.indexOf(arguments[j]); if (p >= 0 && r[p] != null && r[p] !== '') return r[p]; } return ''; };
+    n.it = it.slice(ic+1).map(function(r){ const q = aNum(g(r,'cantidad','cant')) || 1; return { ncm:String(g(r,'ncm','posicion','posicion arancelaria','hs code','hs','hscode')).trim(), desc:String(g(r,'descripcion')), cant:q, vu:aNum(g(r,'valor unitario','valor unit','unitario')) || aNum(g(r,'valor total','valor exw','valor','fob'))/q || '', marca:String(g(r,'marca')), modelo:String(g(r,'modelo')), cod:String(g(r,'codigo','code','sku')), ori:String(g(r,'origen','pais origen')), fac:String(g(r,'factura','factura nro','invoice')) }; }).filter(function(i){ return i.ncm; });
+    if (!n.it.length) throw new Error('La hoja Items no tiene productos con código.'); sim = n; if (simO) { simO.d.sim = sim; guardarOp(simO); } pintarSim('Planilla cargada: ' + n.it.length + (n.it.length === 1 ? ' producto.' : ' productos.') + ' Revisá los datos.');
+  } catch(e){ toast('⚠ ' + e.message, 4000); }
+}
+
+// ══ Pantallas y eventos ══
+document.querySelector('#app .main').insertAdjacentHTML('beforeend', '<div id="page-operaciones" hidden><div id="oper-v"><div class="empty">Cargando…</div></div></div><div id="page-mercado" hidden><div class="pag-cab"><div class="pag-tit">Investigación de mercado</div></div><div id="merc-v"><div class="empty">Cargando…</div></div></div><div id="page-softrade" hidden><div class="pag-cab"><div class="pag-tit">Prospectos · A quién contactar</div></div><div id="soft-v"><div class="empty">Cargando…</div></div></div><div id="page-despacho" hidden><div id="sim-v"></div></div><input type="file" id="hub-f1" accept=".xlsx,.html" multiple hidden><input type="file" id="hub-f2" accept=".xlsx" hidden><input type="file" id="hub-f3" accept=".xlsx" hidden>');
+document.body.insertAdjacentHTML('beforeend', '<div class="modal-overlay" id="hub-modal"><div class="modal" id="hub-modal-c"></div></div>');
+$('hub-modal').addEventListener('click', function(e){ if (e.target === this) closeModal('hub-modal'); });
+$('hub-f1').onchange = function(){ subirMerc(this); }; $('hub-f2').onchange = function(){ pedidoExcel(this); }; $('hub-f3').onchange = function(){ simPlanilla(this); };
+window.hubAbrir = async function(p){
+  if (p === 'operaciones' && await cargarOper()) pintarOper();
+  if (p === 'mercado' && await cargarMerc()) pintarSoft();
+  if (p === 'softrade' && await cargarMerc() && await cargarPros()) pintarSoft();
+  if (p === 'despacho') pintarSim();
+};
+document.addEventListener('click', async function(e){
+  const b = e.target.closest('button,[data-op]'); if (!b || !b.closest('#page-operaciones,#page-mercado,#page-softrade,#page-despacho,#hub-modal')) return; const d = b.dataset;
+  if ('cerrar' in d) return closeModal('hub-modal');
+  if ('subir' in d) return $('hub-f1').click(); if ('borrar' in d) return borrarMerc();
+  if (d.vista) { mVista = d.vista; mMas = 50; return pintarMerc(); } if ('mas' in d) { mMas += 200; return pintarRes(); }
+  if ('csv' in d && mTabla) return csv(('mercado ' + VISTAS[mVista] + ' ' + mQ).trim(), [mTabla[0].map(function(x){ return x.replace('#',''); })].concat(mTabla[1])); if ('inf' in d) return informe();
+  if ('cparec' in d) { pVer = 'buscar'; pModo = 'f'; famDeCli(); return irAPagina('softrade'); } if ('cppto' in d) return pptoNuevo(cDat.id); if ('cficha' in d) return irACliente(cDat.id);
+  if ('cruzar' in d) return cruzar(); if ('pedx' in d) return $('hub-f2').click();
+  if (d.ver) { pVer = d.ver; return pintarPros(); } if (d.modo) { pModo = d.modo; famDeCli(); return pintarPros(); }
+  if (d.sumar) return sumar([pImp[+d.sumar]]); if ('todos' in d) return sumar(pImp); if ('masi' in d) { pMas += 100; return pintarImp(); }
+  if ('pnuevo' in d) return prosAbrir(null); if (d.ped) return prosAbrir(+d.ped); if ('pguardar' in d) return prosGuardar(); if (d.pcli) return prosCliente(+d.pcli);
+  if ('pcsv' in d) return csv('prospectos', [['Empresa','Localidad','Tamaño','Productos','Prioridad','Estado','Persona','Teléfono','Mail','Web','Próximo paso','Fecha','Notas']].concat(pros.map(function(p){ return [p.nombre,p.localidad,p.segmento,p.productos,p.prioridad,(PEST[p.estado]||'').replace(/^\S+ /,''),p.contacto,p.telefono,p.email,p.web,p.proxima,fecha(p.fecha),p.notas]; })));
+  if ('pborrar' in d) { if (!confirm('¿Eliminar esta empresa de tu lista?')) return; const r = await db.from('enl_prospectos').delete().eq('id', pId); if (r.error) return toast('⚠ No se pudo eliminar'); pros = pros.filter(function(x){ return x.id !== pId; }); closeModal('hub-modal'); return pintarPros(); }
+  if ('onueva' in d) return operNueva(); if ('ocrear' in d) { b.disabled = true; await operCrear(); b.disabled = false; return; } if (d.op) return operAbrir(+d.op);
+  if ('volver' in d) { if (opReloj) guardarOp(opA, true); opA = null; return pintarOper(); } if (d.ot) { opT = d.ot; return pintarFicha(); }
+  if (d.mas1) { (opA.d[d.mas1] = opA.d[d.mas1]||[]).push(d.mas1 === 'fechas' ? { t:'ETA', p:'' } : { t:'FACTURA_PROFORMA', e:'PENDIENTE', u:'' }); guardarOp(opA); return pintarFicha(); }
+  if (d.quitar) { opA.d[d.quitar].splice(+b.closest('[data-j]').dataset.j, 1); guardarOp(opA); return pintarFicha(); }
+  if ('oborrar' in d) { if (!confirm('¿Eliminar la operación de ' + opA.cliente + '? No se puede recuperar.')) return; clearTimeout(opReloj); opReloj = null; await opCola; const r = await db.from('enl_operaciones').delete().eq('id', opA.id); if (r.error) return toast('⚠ No se pudo eliminar'); opSucio = false; oper = oper.filter(function(x){ return x.id !== opA.id; }); if (simO && simO.id === opA.id) { simO = null; sim = null; } opA = null; return pintarOper(); }
+  if ('asim' in d) { if (opReloj) await guardarOp(opA, true); simO = opA; sim = opA.d.sim || (opA.d.sim = simNuevo()); return irAPagina('despacho'); }
+  if ('aop' in d) return irAPagina('operaciones');
+  if ('simx' in d) return $('hub-f3').click(); if ('simm' in d) { sim.it.push(itSim()); if (simO) guardarOp(simO); return pintarSim(); } if (d.simq) { sim.it.splice(+d.simq,1); if (!sim.it.length) sim.it.push(itSim()); if (simO) guardarOp(simO); return pintarSim(); } if ('simg' in d) return generarSim();
+});
+let qReloj;
+document.addEventListener('input', function(e){
+  const t = e.target, d = t.dataset; if (!d) return;
+  if ('q' in d && t.closest('#merc-v')) { mQ = t.value; mMas = 50; clearTimeout(qReloj); qReloj = setTimeout(pintarRes, 250); return; }
+  if ('pq' in d) { pQ = t.value; clearTimeout(qReloj); qReloj = setTimeout(pintarFam, 250); return; } if ('ped' in d && t.tagName === 'TEXTAREA') { pedido = t.value; return; }
+  const z = t.closest('[data-en]'); if (!z || !d.k) return; const en = z.dataset.en, v = t.value;
+  if (en === 'sim' || en === 'simit') { (en === 'sim' ? sim : sim.it[z.dataset.j])[d.k] = v; $('sim-r').innerHTML = ''; if (simO) guardarOp(simO); return; }
+  if (!opA) return; const o = en === 'd' ? opA.d : en === 'cost' ? (opA.d.cost = opA.d.cost||{}) : opA.d[en][z.dataset.j]; o[d.k] = v; guardarOp(opA); cuentasOp();
+});
+document.addEventListener('change', function(e){
+  const t = e.target, d = t.dataset; if (!d) return;
+  if ('cli' in d) return ponerCli(t.value); if ('merc' in d) return abrirMerc(t.value); if ('fam' in d) { t.checked ? fam.add(d.fam) : fam.delete(d.fam); pMas = 40; return pintarImp(); }
+  if ('ocerr' in d) { opCerr = t.checked; return pintarOper(); }
+  if ('estado' in d && opA) { opA.estado = t.value; (opA.d.hist = opA.d.hist||[]).push({ e:t.value, f:hoy() }); guardarOp(opA); return pintarFicha(); }
+  if (d.chk && opA) { (opA.d.chk = opA.d.chk||{})[d.chk] = t.checked; guardarOp(opA); const s = $('op-c').querySelectorAll('.section-label'); CHK.forEach(function(g, j){ const k = Object.keys(g[1]); s[j].textContent = g[0] + ' · ' + k.filter(function(x){ return opA.d.chk[x]; }).length + ' de ' + k.length; }); }
+});
+window.__hub = { armarTxt:armarTxt, costeo:costeo, leerXlsx:leerXlsx, planillaSoftrade:planillaSoftrade };
+})();
 </script>
 </body>
 </html>

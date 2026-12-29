@@ -184,6 +184,7 @@ body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);
 .hub-s{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}.hub-s label{flex:1 1 220px;min-width:0}.hub-n{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 10px}.hub-b{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hub-b a{text-decoration:none}.hub-h{font-size:20px;margin:4px 0 6px;overflow-wrap:anywhere}
 .hub-s label,.hub-g label,.hub-l label,.hub-e{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.hub-s select,.hub-g :is(input,select,textarea),.hub-l :is(input,select),.hub-e select,.hub-a{display:block;width:100%;margin-top:4px;border:1px solid var(--gris-borde);border-radius:7px;padding:9px 11px;font-size:16px;font-family:inherit;background:#fff;color:var(--texto);min-height:42px}.hub-e{margin-bottom:12px}.hub-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px;align-items:end}.hub-todo{grid-column:1/-1}
 .hub-l{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px;align-items:end;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:10px;padding:10px;margin-bottom:8px}.hub-l>*{min-width:0}.hub-ln{display:flex;align-items:center;gap:8px;font-size:13px}.hub-x{background:none;border:0;font-size:16px;color:var(--muted);cursor:pointer;min-width:40px;min-height:42px}.hub-i{position:relative;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:10px;padding:12px 44px 2px 12px;margin-bottom:8px}.hub-i .hub-x{position:absolute;top:4px;right:2px}.hub-i .hub-g{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.hub-f{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-top:1px solid var(--gris-borde);padding:10px 0}.hub-f .im{width:64px;height:64px;border-radius:8px;background:var(--gris);overflow:hidden}.hub-f img{width:100%;height:100%;object-fit:cover;display:block}.hub-f a{color:var(--texto);overflow-wrap:anywhere}.hub-f .pr{font-size:15px;font-weight:600}.hub-fe{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.hub-fe img{width:56px;height:56px;object-fit:cover;border-radius:8px}@media(max-width:599px){.hub-f{grid-template-columns:64px minmax(0,1fr)}.hub-f>button{grid-column:2;justify-self:start}}
 .hub-pc{border-top:1px solid var(--gris-borde);margin-top:9px;padding-top:9px}
 .hub-c{display:flex;gap:10px;align-items:center;font-size:14px;padding:8px 0;cursor:pointer}.hub-c input{width:20px;height:20px;flex-shrink:0;accent-color:var(--marca)}.hub-d{font-size:13px;line-height:1.7;margin:12px 0}.hub-d summary{cursor:pointer}
 .hub-venc{display:flex;gap:8px;width:100%;text-align:left;font:13px inherit;font-family:inherit;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:8px;padding:11px 12px;margin-bottom:6px;cursor:pointer;color:var(--texto)}.hub-venc span:first-of-type{flex:1;min-width:0}.hub-venc .m{color:var(--muted);white-space:nowrap}.hub-op{display:block;width:100%;text-align:left;font-family:inherit;color:var(--texto);cursor:pointer}.hub-op strong{display:block;font-size:15px;font-weight:600}.hub-op .m{display:block}.hub-op .pil{align-self:flex-start}.hub-p{display:block;height:5px;border-radius:3px;background:var(--gris);margin:9px 0 5px;overflow:hidden}.hub-p i{display:block;height:100%;background:var(--marca)}
@@ -2608,7 +2609,7 @@ async function pdfBajar(){
   var l = document.createElement('a'); l.href = _pdfUrl; l.download = _pdfDoc.nom; document.body.appendChild(l); l.click(); l.remove();
 }
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.getElementById('modal-pdf').classList.contains('open')) pdfCerrar(); });
-function pptoNuevo(id){ irAPagina('comex'); _comexMandar({ tipo:'enl-comex-abrir', cli:_pptoCliente(id) }); }
+function pptoNuevo(id, p){ irAPagina('comex'); _comexMandar({ tipo:'enl-comex-abrir', cli:id ? _pptoCliente(id) : null, p:p }); }
 // Desde la ficha: primero guarda lo que hayas escrito en ella, así no se pierde.
 async function pptoDesdeFicha(i, copia){
   var id = document.getElementById('cli-id').value; if (!id) return;
@@ -3617,6 +3618,50 @@ function panelCli(){
     '<div class="b"><button type="button" data-cparec>🔎 Buscar empresas parecidas</button><button type="button" data-cppto>🧮 Hacer presupuesto</button><button type="button" data-cficha>👤 Ver la ficha</button></div></div>';
 }
 
+// ══ BUSCAR PRECIOS CON UNA FOTO, en Mercado ══
+// La misma función que usa la web, con cupo propio (5 por mes). No usa IA. La foto se achica acá y la función la borra al terminar.
+let fJpg = null, fUrl = '', fRes = null, fMsj = '', fOcup = false, fTurno = 0;
+const SITIOS = { alibaba:'Alibaba', '1688':'1688', mercadolibre:'Mercado Libre' };
+const precio = function(a){ return a.moneda === 'USD' ? 'USD ' + nf(a.precio, 2) : '$ ' + nf(a.precio); };
+const seguro = function(u){ return /^https:\/\//.test(u||'') ? u : '#'; };
+async function fotoElegir(a){
+  if (!a || fOcup) return; if (!/^image\//.test(a.type)) return toast('⚠ Ese archivo no es una foto');
+  const t = ++fTurno, u = URL.createObjectURL(a);
+  try {
+    const i = new Image(); i.src = u; await i.decode(); const k = Math.min(1, 1000/Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth*k); c.height = Math.round(i.naturalHeight*k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(i,0,0,c.width,c.height); const j = await new Promise(function(r){ c.toBlob(r,'image/jpeg',.85); });
+    if (t !== fTurno) return URL.revokeObjectURL(u); if (fUrl) URL.revokeObjectURL(fUrl); fJpg = j; fUrl = u; fRes = null; fMsj = ''; pintarFoto();
+  } catch(e){ URL.revokeObjectURL(u); toast('⚠ No se pudo abrir esa foto'); }
+}
+async function fotoBuscar(){
+  if (!fJpg || fOcup) return; fOcup = true; fRes = null; fMsj = 'Comparando precios. Puede tardar hasta un minuto.'; pintarFoto();
+  try {
+    const s = await db.auth.getSession(), tok = s && s.data && s.data.session && s.data.session.access_token;
+    const r = await fetch(SUPA_URL + '/functions/v1/enl-comparar-foto', { method:'POST', headers:{ 'content-type':'image/jpeg', authorization:'Bearer ' + (tok || SUPA_KEY), apikey:SUPA_KEY }, body:fJpg, signal:AbortSignal.timeout(9e4) });
+    if (r.status === 429) fMsj = 'Se terminaron las 5 búsquedas del CRM de este mes. Se renuevan a principio de mes.'; else if (r.status === 401) fMsj = 'Se venció la sesión. Volvé a entrar al CRM.'; else if (!r.ok) throw 0; else { fRes = await r.json(); fMsj = ''; }
+  } catch(e){ fMsj = 'No se pudieron comparar los precios. Probá de nuevo en un rato.'; }
+  fOcup = false; pintarFoto();
+}
+function pintarFoto(){
+  const c = $('merc-f'); if (!c) return; let h = '';
+  if (fRes) {
+    const o = (fRes.origen||[]).filter(function(a){ return SITIOS[a.sitio]; }).sort(function(a,b){ return a.precio-b.precio; }), l = (fRes.local||[]).slice().sort(function(a,b){ return a.precio-b.precio; }), fa = fRes.fallas||[];
+    // entra al menos el más barato de cada sitio, y se completa hasta 8
+    const junta = function(x, ks){ const p = ks.map(function(k){ return x.find(function(a){ return a.sitio === k; }); }).filter(Boolean); return p.concat(x.filter(function(a){ return !p.includes(a); })).slice(0,8).sort(function(a,b){ return a.precio-b.precio; }); };
+    fRes.v = junta(o, ['alibaba','1688']); const v2 = junta(l, ['mercadolibre']);
+    const fila = function(a, j){ return '<div class="hub-f"><div class="im">' + (seguro(a.foto) === '#' ? '' : '<img src="' + E(a.foto) + '" alt="" loading="lazy" referrerpolicy="no-referrer">') + '</div><div><div class="pr">' + precio(a) + '</div><a href="' + E(seguro(a.link)) + '" target="_blank" rel="noopener noreferrer">' + E(a.titulo) + '</a><div class="m">' + E([SITIOS[a.sitio] || a.quien || 'Tienda', a.minimo ? 'mínimo ' + nf(a.minimo) + ' u.' : '', SITIOS[a.sitio] ? a.quien : ''].filter(Boolean).join(' · ')) + '</div></div>' + (j == null ? '' : '<button type="button" class="btn btn-secondary" data-fppto="' + j + '">Usar en presupuesto</button>') + '</div>'; };
+    h = !o.length && !l.length ? '<div class="empty">No aparecieron productos parecidos. Probá con el producto solo, de frente y con fondo liso.</div>' :
+      '<div class="hub-k" style="margin-top:12px">' + Object.keys(SITIOS).map(function(k){ const a = (k === 'mercadolibre' ? l : o).find(function(x){ return x.sitio === k; }); return '<div><b>' + (a ? precio(a) : fa.includes(k) ? 'No respondió' : 'Sin resultados') + '</b>' + SITIOS[k] + (a && a.minimo ? ' · mínimo ' + nf(a.minimo) + ' u.' : '') + '</div>'; }).join('') + '</div>' +
+      (fRes.v.length ? '<div class="section-label">En origen, sin flete ni impuestos</div>' + fRes.v.map(fila).join('') : '') + (v2.length ? '<div class="section-label">A cuánto se vende en Argentina</div>' + v2.map(function(a){ return fila(a); }).join('') : '') +
+      '<p class="hub-n" style="margin-top:10px">Son productos parecidos, no siempre el mismo.' + (fRes.quedan != null ? (fRes.quedan === 1 ? ' Queda 1 búsqueda' : ' Quedan ' + nf(fRes.quedan) + ' búsquedas') + ' del CRM este mes.' : '') + '</p>';
+  }
+  c.innerHTML = '<div class="prov"><h3>Comparar precios con una foto</h3><p class="hub-n" style="margin:4px 0 10px">Busca el producto en 1688, Alibaba, Mercado Libre y otras tiendas argentinas. También podés pegar la foto.</p><div class="hub-fe">' + (fUrl ? '<img src="' + fUrl + '" alt="Foto elegida">' : '') + '<button type="button" class="btn btn-secondary" data-foto' + (fOcup ? ' disabled' : '') + '>📷 ' + (fUrl ? 'Cambiar la foto' : 'Elegir foto') + '</button>' + (fJpg ? '<button type="button" class="btn btn-primary" data-fbus' + (fOcup ? ' disabled' : '') + '>' + (fOcup ? 'Buscando…' : 'Comparar precios') + '</button>' : '') + (fRes ? '<button type="button" class="btn btn-secondary" data-flim>Limpiar</button>' : '') + '</div><div aria-live="polite">' + (fMsj ? '<p class="hub-n" style="margin:10px 0 0">' + E(fMsj) + '</p>' : '') + h + '</div></div>';
+  c.querySelectorAll('.im img').forEach(function(i){ i.onerror = function(){ i.remove(); }; });
+}
+// Arma un presupuesto con ese precio. Si hay un cliente elegido en Mercado, queda a su nombre.
+function fotoPpto(a){ const de1688 = a.sitio === '1688'; pptoNuevo(cDat && cDat.id, { mon:'USD', pais:'China', prov:de1688 ? '' : a.quien || '', it:[{ d:de1688 ? '' : a.titulo, pu:String(a.precio) }] }); }
+document.addEventListener('paste', function(e){ if ($('page-mercado').hidden) return; const a = [...((e.clipboardData||{}).files||[])].find(function(x){ return /^image\//.test(x.type); }); if (a) { e.preventDefault(); fotoElegir(a); } });
+
 // ══ PROSPECTOS: a quién contactar, desde la planilla de Softrade ══
 const SEG = function(c){ return c >= 5e6 ? 'A · más de 5 M' : c >= 1e6 ? 'B · 1 a 5 M' : c >= 2e5 ? 'C · 200 mil a 1 M' : c >= 5e4 ? 'D · 50 a 200 mil' : 'E · menos de 50 mil'; };
 const PRIOSEG = { A:'baja', B:'alta', C:'media', D:'baja', E:'baja' };
@@ -3827,19 +3872,20 @@ async function simPlanilla(inp){
 }
 
 // ══ Pantallas y eventos ══
-document.querySelector('#app .main').insertAdjacentHTML('beforeend', '<div id="page-operaciones" hidden><div id="oper-v"><div class="empty">Cargando…</div></div></div><div id="page-mercado" hidden><div class="pag-cab"><div class="pag-tit">Investigación de mercado</div></div><div id="merc-v"><div class="empty">Cargando…</div></div></div><div id="page-softrade" hidden><div class="pag-cab"><div class="pag-tit">Prospectos · A quién contactar</div></div><div id="soft-v"><div class="empty">Cargando…</div></div></div><div id="page-despacho" hidden><div id="sim-v"></div></div><input type="file" id="hub-f1" accept=".xlsx,.html" multiple hidden><input type="file" id="hub-f2" accept=".xlsx" hidden><input type="file" id="hub-f3" accept=".xlsx" hidden>');
+document.querySelector('#app .main').insertAdjacentHTML('beforeend', '<div id="page-operaciones" hidden><div id="oper-v"><div class="empty">Cargando…</div></div></div><div id="page-mercado" hidden><div class="pag-cab"><div class="pag-tit">Investigación de mercado</div></div><div id="merc-f"></div><div id="merc-v"><div class="empty">Cargando…</div></div></div><div id="page-softrade" hidden><div class="pag-cab"><div class="pag-tit">Prospectos · A quién contactar</div></div><div id="soft-v"><div class="empty">Cargando…</div></div></div><div id="page-despacho" hidden><div id="sim-v"></div></div><input type="file" id="hub-f1" accept=".xlsx,.html" multiple hidden><input type="file" id="hub-f2" accept=".xlsx" hidden><input type="file" id="hub-f3" accept=".xlsx" hidden><input type="file" id="hub-f4" accept="image/*" hidden>');
 document.body.insertAdjacentHTML('beforeend', '<div class="modal-overlay" id="hub-modal"><div class="modal" id="hub-modal-c"></div></div>');
 $('hub-modal').addEventListener('click', function(e){ if (e.target === this) closeModal('hub-modal'); });
-$('hub-f1').onchange = function(){ subirMerc(this); }; $('hub-f2').onchange = function(){ pedidoExcel(this); }; $('hub-f3').onchange = function(){ simPlanilla(this); };
+$('hub-f1').onchange = function(){ subirMerc(this); }; $('hub-f2').onchange = function(){ pedidoExcel(this); }; $('hub-f3').onchange = function(){ simPlanilla(this); }; $('hub-f4').onchange = function(){ const a = this.files[0]; this.value = ''; fotoElegir(a); };
 window.hubAbrir = async function(p){
   if (p === 'operaciones' && await cargarOper()) pintarOper();
-  if (p === 'mercado' && await cargarMerc()) pintarSoft();
+  if (p === 'mercado') { if (!$('merc-f').innerHTML) pintarFoto(); if (await cargarMerc()) pintarSoft(); }
   if (p === 'softrade' && await cargarMerc() && await cargarPros()) pintarSoft();
   if (p === 'despacho') pintarSim();
 };
 document.addEventListener('click', async function(e){
   const b = e.target.closest('button,[data-op]'); if (!b || !b.closest('#page-operaciones,#page-mercado,#page-softrade,#page-despacho,#hub-modal')) return; const d = b.dataset;
   if ('cerrar' in d) return closeModal('hub-modal');
+  if ('foto' in d) return $('hub-f4').click(); if ('fbus' in d) return fotoBuscar(); if ('flim' in d) { fTurno++; URL.revokeObjectURL(fUrl); fJpg = fRes = null; fUrl = fMsj = ''; return pintarFoto(); } if (d.fppto) return fotoPpto(fRes.v[+d.fppto]);
   if ('subir' in d) return $('hub-f1').click(); if ('borrar' in d) return borrarMerc();
   if (d.vista) { mVista = d.vista; mMas = 50; return pintarMerc(); } if ('mas' in d) { mMas += 200; return pintarRes(); }
   if ('csv' in d && mTabla) return csv(('mercado ' + VISTAS[mVista] + ' ' + mQ).trim(), [mTabla[0].map(function(x){ return x.replace('#',''); })].concat(mTabla[1])); if ('inf' in d) return informe();

@@ -427,6 +427,7 @@ main{padding-top:14px}
 .avi{background:var(--fill);border-radius:8px;padding:8px 12px;font-size:14px;margin:10px 0 0}
 .gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:center;margin-bottom:8px;clear:both;padding-bottom:12px;border-bottom:1px solid var(--line)}.gs>input:first-child{grid-column:1/4}.gs .x{grid-column:4;grid-row:1}.gs>[data-k=i]{grid-column:3/5}
 .gs input,.gs select{margin:0}.gs label{display:flex;align-items:center;gap:6px;white-space:nowrap;min-height:44px}.gs input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--terra)}
+.gx{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft)}.gx input{width:110px}
 .gs .x{min-height:44px;width:36px;padding:0;border:0;color:var(--soft);font-size:20px}
 textarea{display:block;width:100%;margin-top:4px;font:16px/1.4 Inter,sans-serif;min-height:74px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--fill);color:var(--ink);resize:vertical}
 textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
@@ -517,6 +518,7 @@ details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13
     <label class=&quot;full&quot;>Moneda del presupuesto<select id=&quot;mon&quot;><option value=&quot;USD&quot;>Dólar (USD)</option><option value=&quot;EUR&quot;>Euro (EUR)</option><option value=&quot;CNY&quot;>Yuan (CNY)</option><option value=&quot;BRL&quot;>Real (BRL)</option><option value=&quot;JPY&quot;>Yen (JPY)</option><option value=&quot;CHF&quot;>Franco suizo (CHF)</option></select><small>La de la proforma. El total sale en dólares y en pesos.</small></label>
     <label class=&quot;full&quot;>Importar desde presupuesto guardado<select id=&quot;reu&quot;><option value=&quot;&quot;>— Sin presupuesto —</option></select><small>Trae un presupuesto ya guardado para modificarlo sin cargar todo de nuevo.</small></label>
     <label>Cómo viaja<select id=&quot;modo&quot;><option>Marítimo</option><option>Aéreo</option><option>Terrestre</option></select></label>
+    <label id=&quot;lcar&quot;>Contenedor<select id=&quot;carga&quot;><option value=&quot;&quot;>Elegir</option><option value=&quot;completo&quot;>Completo, solo esta carga</option><option value=&quot;compartido&quot;>Compartido con otros</option></select><small id=&quot;carT&quot;></small></label>
     <label>Quién importa<select id=&quot;quien&quot;><option value=&quot;enlace&quot;>Enlace</option><option value=&quot;cliente&quot;>El cliente, con su CUIT</option></select></label>
     <label class=&quot;full&quot;>Proveedor<input id=&quot;prov&quot; type=&quot;text&quot; list=&quot;lprov&quot; placeholder=&quot;Elegí uno de la lista o escribilo&quot;><datalist id=&quot;lprov&quot;></datalist></label>
     <label>Origen<input id=&quot;pais&quot; type=&quot;text&quot;></label>
@@ -560,8 +562,22 @@ details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13
   <fieldset><legend><span>🧾 Gastos de origen a destino</span></legend>
     <p class=&quot;note&quot; style=&quot;margin:0 0 12px;clear:both&quot;>Montos sin IVA, en dólares o pesos. El flete internacional va en el bloque anterior.</p>
     <div id=&quot;gastos&quot;></div><datalist id=&quot;lgas&quot;></datalist><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bGa&quot;>＋ Agregar gasto</button>
+    <details class=&quot;mas&quot; id=&quot;masE&quot;><summary>Gastos eventuales <span id=&quot;evT&quot;></span></summary><p class=&quot;note&quot; style=&quot;margin:0 0 12px&quot;>Pueden aparecer o no. Se muestran aparte y no suman al total.</p><div id=&quot;gastosE&quot;></div><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bGe2&quot;>＋ Agregar eventual</button></details>
     <div class=&quot;grid&quot; style=&quot;margin-top:14px&quot;><label>Arancel SIM (USD)<input id=&quot;sim&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Se paga con los impuestos.</small></label></div>
   </fieldset>
+
+  <fieldset><legend><span>🏬 Directa o por Zona Franca</span></legend><details class=&quot;mas&quot; id=&quot;masZ&quot;><summary>Comparar los dos caminos</summary><p class=&quot;note&quot; style=&quot;margin:0 0 12px&quot;>Solo para decidir: no cambia el presupuesto ni sale en el PDF. Los montos se cargan una vez y quedan recordados en esta compu.</p><div class=&quot;grid&quot;>
+    <label>Cantidad de retiros<input id=&quot;zfs&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>En partes iguales.</small></label>
+    <label>Meses de almacenaje<input id=&quot;zfn&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Hasta el último retiro.</small></label>
+    <label>Almacenaje por mes (USD)<input id=&quot;zfm&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Según los m³ de la carga.</small></label>
+    <label>Inscripción (USD)<input id=&quot;zfi&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Una sola vez. 0 si ya está.</small></label>
+    <label>Traslado a Zona Franca (USD)<input id=&quot;zft&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Gestión de ingreso (USD)<input id=&quot;zfa&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Res. 173, ingreso (USD)<input id=&quot;zfr&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Gestión por retiro (USD)<input id=&quot;zfo&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Res. 173, por retiro (USD)<input id=&quot;zfq&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Flete por retiro (USD)<input id=&quot;zff&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+  </div><div class=&quot;scroll&quot; style=&quot;margin-top:14px&quot;><table id=&quot;tZ&quot;><thead><tr><th>En dólares</th><th>Directa</th><th>Zona Franca</th><th>Diferencia</th></tr></thead><tbody></tbody></table></div><p class=&quot;note&quot; id=&quot;zfT&quot;></p></details></fieldset>
 
   <fieldset><legend><span>📈 Servicio de Enlace</span></legend><div class=&quot;grid&quot;>
     <label class=&quot;pct&quot;><span id=&quot;margL&quot;>Margen sobre el costo</span><input id=&quot;marg&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small id=&quot;margT&quot;></small></label>
@@ -592,17 +608,33 @@ details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13
 <script>
 {
 const PROV=[&quot;CABA&quot;,&quot;Buenos Aires&quot;,&quot;Catamarca&quot;,&quot;Chaco&quot;,&quot;Chubut&quot;,&quot;Córdoba&quot;,&quot;Corrientes&quot;,&quot;Entre Ríos&quot;,&quot;Formosa&quot;,&quot;Jujuy&quot;,&quot;La Pampa&quot;,&quot;La Rioja&quot;,&quot;Mendoza&quot;,&quot;Misiones&quot;,&quot;Neuquén&quot;,&quot;Río Negro&quot;,&quot;Salta&quot;,&quot;San Juan&quot;,&quot;San Luis&quot;,&quot;Santa Cruz&quot;,&quot;Santa Fe&quot;,&quot;Santiago del Estero&quot;,&quot;Tierra del Fuego&quot;,&quot;Tucumán&quot;];
-const TXT=[&quot;cliN&quot;,&quot;modo&quot;,&quot;inc&quot;,&quot;quien&quot;,&quot;tdoc&quot;,&quot;cuit&quot;,&quot;cont&quot;,&quot;dir&quot;,&quot;firma&quot;,&quot;cargo&quot;,&quot;fecha&quot;,&quot;tcf&quot;,&quot;oc&quot;,&quot;expo&quot;,&quot;impo&quot;,&quot;desp&quot;,&quot;proc&quot;,&quot;adu&quot;,&quot;tran&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;,&quot;jur&quot;,&quot;prov&quot;,&quot;fact&quot;,&quot;pais&quot;,&quot;dest&quot;,&quot;mon&quot;,&quot;pro&quot;,&quot;vali&quot;,&quot;acla&quot;];
-const NUM=[&quot;bul&quot;,&quot;ajI&quot;,&quot;ajD&quot;,&quot;cx&quot;,&quot;tc&quot;,&quot;gor&quot;,&quot;fcot&quot;,&quot;tar&quot;,&quot;fad&quot;,&quot;segp&quot;,&quot;segf&quot;,&quot;sim&quot;,&quot;marg&quot;,&quot;fee&quot;,&quot;impv&quot;];
+const TXT=[&quot;cliN&quot;,&quot;modo&quot;,&quot;inc&quot;,&quot;quien&quot;,&quot;tdoc&quot;,&quot;cuit&quot;,&quot;cont&quot;,&quot;dir&quot;,&quot;firma&quot;,&quot;cargo&quot;,&quot;fecha&quot;,&quot;tcf&quot;,&quot;oc&quot;,&quot;expo&quot;,&quot;impo&quot;,&quot;desp&quot;,&quot;proc&quot;,&quot;adu&quot;,&quot;tran&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;,&quot;jur&quot;,&quot;prov&quot;,&quot;fact&quot;,&quot;pais&quot;,&quot;dest&quot;,&quot;mon&quot;,&quot;pro&quot;,&quot;vali&quot;,&quot;acla&quot;,&quot;carga&quot;];
+const NUM=[&quot;bul&quot;,&quot;ajI&quot;,&quot;ajD&quot;,&quot;cx&quot;,&quot;tc&quot;,&quot;gor&quot;,&quot;fcot&quot;,&quot;tar&quot;,&quot;fad&quot;,&quot;segp&quot;,&quot;segf&quot;,&quot;sim&quot;,&quot;marg&quot;,&quot;fee&quot;,&quot;impv&quot;,&quot;zfs&quot;,&quot;zfn&quot;,&quot;zfm&quot;,&quot;zfi&quot;,&quot;zft&quot;,&quot;zfa&quot;,&quot;zfr&quot;,&quot;zfo&quot;,&quot;zfq&quot;,&quot;zff&quot;];
 const ITN=[&quot;qty&quot;,&quot;pu&quot;,&quot;kg&quot;,&quot;m3&quot;,&quot;die&quot;,&quot;te&quot;,&quot;iva&quot;,&quot;ivaa&quot;,&quot;gan&quot;,&quot;iibb&quot;];
 const itNuevo=()=>({d:&quot;&quot;,sku:&quot;&quot;,ob:&quot;&quot;,bu:false,ncm:&quot;&quot;,qty:&quot;&quot;,pu:&quot;&quot;,kg:&quot;&quot;,m3:&quot;&quot;,die:&quot;&quot;,te:3,iva:21,ivaa:20,gan:6,iibb:2.5,merc:false,av:&quot;&quot;});
 // Conceptos del Hub y del Excel de Gaby, en el orden en que aparecen en la operación.
-const CONC=[&quot;Búsqueda de proveedor&quot;,&quot;Verificaciones en origen&quot;,&quot;Certificaciones en origen&quot;,&quot;Gastos del forwarder en origen&quot;,&quot;Gastos del forwarder en destino&quot;,&quot;Terminal portuaria&quot;,&quot;Depósito fiscal aéreo (TCA)&quot;,&quot;Depósito fiscal&quot;,&quot;Depósito intermedio&quot;,&quot;Honorarios del despachante&quot;,&quot;Archivo y digitalización&quot;,&quot;Organismos (ANMAT, SENASA, INAL y otros)&quot;,&quot;Gastos bancarios&quot;,&quot;Transporte interno&quot;,&quot;Depósito final&quot;,&quot;Traslado a zona franca&quot;,&quot;Almacenaje en zona franca&quot;,&quot;Salida de zona franca&quot;,&quot;Gastos varios&quot;];
-const GAS=[&quot;Gastos del forwarder en destino&quot;,&quot;Honorarios del despachante&quot;,&quot;Archivo y digitalización&quot;,&quot;Terminal y depósito&quot;,&quot;Transporte interno&quot;];
+const CONC=[&quot;Búsqueda de proveedor&quot;,&quot;Verificaciones en origen&quot;,&quot;Certificaciones en origen&quot;,&quot;Gastos del forwarder en origen&quot;,&quot;Gastos del forwarder en destino&quot;,&quot;Terminal portuaria&quot;,&quot;Depósito fiscal aéreo (TCA)&quot;,&quot;Depósito fiscal&quot;,&quot;Depósito fiscal, desconsolidación&quot;,&quot;Canal rojo, verificación&quot;,&quot;Liberación fuera de forzoso&quot;,&quot;Custodia&quot;,&quot;Depósito intermedio&quot;,&quot;Honorarios del despachante&quot;,&quot;Archivo y digitalización&quot;,&quot;Organismos (ANMAT, SENASA, INAL y otros)&quot;,&quot;Gastos bancarios&quot;,&quot;Transporte interno&quot;,&quot;Depósito final&quot;,&quot;Traslado a zona franca&quot;,&quot;Almacenaje en zona franca&quot;,&quot;Salida de zona franca&quot;,&quot;Gastos varios&quot;];
+// Tarifas: NO van escritas acá, porque este archivo es público. Se cargan una vez y quedan recordadas en la compu.
+const ZFT=[&quot;zfm&quot;,&quot;zfi&quot;,&quot;zft&quot;,&quot;zfa&quot;,&quot;zfr&quot;,&quot;zfo&quot;,&quot;zfq&quot;,&quot;zff&quot;];
+const tarifas=()=>{try{return JSON.parse(localStorage.getItem(&quot;enlace-tarifas&quot;)||&quot;{}&quot;)||{}}catch(e){return{}}};
+const recordar=(k,v)=>{try{localStorage.setItem(&quot;enlace-tarifas&quot;,JSON.stringify({...tarifas(),[k]:v}))}catch(e){}};
+const zfRec=()=>{const t=tarifas();return Object.fromEntries(ZFT.map(k=>[k,t[k]??&quot;&quot;]))};
+// Cada gasto: n nombre, m monto, mo cómo se cobra (USD, ARS, CIF = % del valor en aduana, WM y WMP = por m³ o tonelada), min mínimo, i IVA, r papel.
+const gas=(n,x)=>({n,m:&quot;&quot;,mo:&quot;USD&quot;,i:0,...x});
+const gasNuevos=()=>[gas(&quot;Gastos del forwarder en destino&quot;),gas(&quot;Terminal o depósito fiscal&quot;,{r:&quot;puerto&quot;,pk:&quot;&quot;}),gas(&quot;Honorarios del despachante&quot;,{m:&quot;&quot;,min:&quot;&quot;,...tarifas().desp,mo:&quot;CIF&quot;}),gas(&quot;Archivo y digitalización&quot;),gas(&quot;Transporte interno&quot;),gas(&quot;Custodia&quot;),gas(&quot;Gastos bancarios&quot;),
+  gas(&quot;Canal rojo, verificación&quot;,{r:&quot;ev&quot;}),gas(&quot;Liberación fuera de forzoso&quot;,{r:&quot;ev&quot;}),gas(&quot;Organismos (ANMAT, SENASA, INAL y otros)&quot;,{r:&quot;ev&quot;})];
+// Contenedor completo paga la terminal. El compartido va a un depósito fiscal que separa la carga y cobra por peso o volumen.
+const PTO={&quot;&quot;:[&quot;Terminal o depósito fiscal&quot;,&quot;USD&quot;],f:[&quot;Terminal portuaria&quot;,&quot;USD&quot;],c:[&quot;Depósito fiscal, desconsolidación&quot;,&quot;WM&quot;],a:[&quot;Depósito fiscal aéreo (TCA)&quot;,&quot;USD&quot;],t:[&quot;Depósito fiscal&quot;,&quot;USD&quot;]};
+function puerto(p){
+  const k=p.modo===&quot;Aéreo&quot;?&quot;a&quot;:p.modo===&quot;Terrestre&quot;?&quot;t&quot;:p.carga===&quot;completo&quot;?&quot;f&quot;:p.carga===&quot;compartido&quot;?&quot;c&quot;:&quot;&quot;,g=p.g.find(x=>x.r===&quot;puerto&quot;);
+  if(!g||g.pk===k)return;
+  // Guarda lo cargado en cada opción, para no perderlo al ir y volver.
+  g.pv={...g.pv,[g.pk]:{m:g.m,mo:g.mo,min:g.min,i:g.i}};Object.assign(g,g.pv[k]||{m:&quot;&quot;,mo:PTO[k][1],min:&quot;&quot;,i:0,...(k===&quot;c&quot;?tarifas().fiscal:null)},{n:PTO[k][0],pk:k});
+}
 const hoy=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const firmaDe=k=>{try{return localStorage.getItem(&quot;enlace-&quot;+k)||&quot;&quot;}catch(e){return&quot;&quot;}};
 const nuevo=()=>({cliN:&quot;&quot;,tdoc:&quot;Presupuesto&quot;,cuit:&quot;&quot;,cont:&quot;&quot;,dir:&quot;&quot;,firma:firmaDe(&quot;firma&quot;),cargo:firmaDe(&quot;cargo&quot;),fecha:hoy(),tcf:&quot;&quot;,oc:&quot;&quot;,expo:&quot;&quot;,impo:&quot;&quot;,desp:&quot;&quot;,proc:&quot;&quot;,adu:&quot;&quot;,tran:&quot;&quot;,doct:&quot;&quot;,emb:&quot;&quot;,arr:&quot;&quot;,jur:&quot;&quot;,bul:&quot;&quot;,ajI:&quot;&quot;,ajD:&quot;&quot;,ben:false,quien:&quot;enlace&quot;,prov:&quot;&quot;,fact:&quot;&quot;,pais:&quot;China&quot;,dest:&quot;&quot;,mon:&quot;USD&quot;,inc:&quot;FOB&quot;,pro:&quot;v&quot;,modo:&quot;Marítimo&quot;,vali:&quot;&quot;,acla:&quot;&quot;,
-  cx:&quot;&quot;,tc:&quot;&quot;,gor:&quot;&quot;,fcot:&quot;&quot;,tar:&quot;&quot;,fad:&quot;&quot;,segp:1,segf:&quot;&quot;,sim:10,marg:&quot;&quot;,fee:&quot;&quot;,impv:4.5,it:[itNuevo()],g:GAS.map(n=>({n,m:&quot;&quot;,mo:&quot;USD&quot;,i:0}))});
+  cx:&quot;&quot;,tc:&quot;&quot;,gor:&quot;&quot;,fcot:&quot;&quot;,tar:&quot;&quot;,fad:&quot;&quot;,segp:1,segf:&quot;&quot;,sim:10,marg:&quot;&quot;,fee:&quot;&quot;,impv:4.5,it:[itNuevo()],carga:&quot;&quot;,zfs:3,zfn:3,...zfRec(),g:gasNuevos()});
 const KEY=&quot;enlace-ppto-v2&quot;;
 const $=i=>document.getElementById(i);
 const N=x=>{const v=parseFloat(x);return isFinite(v)?v:0};
@@ -626,7 +658,10 @@ function calc(p){
   const gor=p.inc===&quot;EXW&quot;?N(p.gor):0;
   const seg=[&quot;CIF&quot;,&quot;DAP&quot;,&quot;DDP&quot;].includes(p.inc)?0:(N(p.segf)>0?N(p.segf):N(p.segp)/100*(V+gor+fad));
   const aj=N(p.ajI)-N(p.ajD), cif=V+gor+fad+seg+aj, sim=V>0?N(p.sim):0;
-  const g=p.g.map(x=>{const m=x.mo===&quot;ARS&quot;?(N(p.tc)>0?N(x.m)/N(p.tc):0):N(x.m);return{n:x.n,m,iva:m*ivaDe(x)/100}});
+  const wm=p.modo===&quot;Aéreo&quot;?cob:Math.max(kg/1000,m3), pes=v=>N(p.tc)>0?v/N(p.tc):0;
+  const todos=p.g.map(x=>{const a=N(x.m),b=N(x.min);let m=x.mo===&quot;CIF&quot;?(cif>0&amp;&amp;a>0?Math.max(cif*a/100,b):0):x.mo===&quot;WM&quot;||x.mo===&quot;WMP&quot;?(a>0?Math.max(wm*a,b):0):a;
+    if(x.mo===&quot;ARS&quot;||x.mo===&quot;WMP&quot;)m=pes(m);return{n:x.n,m,mo:x.mo,pc:a,min:b,ev:x.r===&quot;ev&quot;,iva:m*ivaDe(x)/100}});
+  const g=todos.filter(x=>!x.ev), ev=todos.filter(x=>x.ev&amp;&amp;x.m>0), gev=S(ev,x=>x.m+x.iva);
   const gs=S(g,&quot;m&quot;), ivaG=S(g,&quot;iva&quot;);
   let base=its.map(i=>p.pro===&quot;kg&quot;?N(i.kg):p.pro===&quot;m3&quot;?N(i.m3):p.pro===&quot;q&quot;?N(i.qty):i.vm);
   // Si a algún producto le falta el dato elegido (el peso, por ejemplo), se reparte por valor.
@@ -645,7 +680,7 @@ function calc(p){
     i.neto=cli?i.costo+i.serv:(i.costo*(1+mg)+N(p.fee)*i.w)/(1-iv);
     i.ivaV=cli?i.serv*.21:i.neto*N(i.iva)/100;
   });
-  const t=k=>S(its,k), r={its,V,kg,m3,cob,flete,fad,gor,seg,aj,cif,sim,g,gs,ivaG,porValor,
+  const t=k=>S(its,k), r={its,V,kg,m3,cob,wm,todos,ev,gev,flete,fad,gor,seg,aj,cif,sim,g,gs,ivaG,porValor,
     di:t(&quot;di&quot;),te:t(&quot;tasa&quot;),topeado:fr<1,b:t(&quot;b&quot;),iva:t(&quot;vIva&quot;),ivaa:t(&quot;vIvaa&quot;),gan:t(&quot;vGan&quot;),iibb:t(&quot;vIibb&quot;),costo:t(&quot;costo&quot;),cred:t(&quot;cred&quot;),neto:t(&quot;neto&quot;),ivaV:t(&quot;ivaV&quot;),cli};
   r.vepG=r.di+r.te+sim; r.vepC=r.iva+r.ivaa+r.gan+r.iibb; r.vep=r.vepG+r.vepC;
   r.serv=cli?t(&quot;serv&quot;):0; r.impv=(cli?r.serv:r.neto)*iv; r.ganE=r.neto-r.costo-r.impv;
@@ -655,6 +690,15 @@ function calc(p){
   return r;
 }
 
+// La misma operación entrando por Zona Franca: los impuestos y el despachante se pagan en cada retiro.
+function zona(p,r){
+  const n=Math.max(1,Math.round(N(p.zfs))), int=x=>/(transporte|flete) interno/i.test(x.n), des=x=>x.mo===&quot;CIF&quot;||/despachante/i.test(x.n);
+  const su=a=>a.reduce((t,x)=>t+x,0), pto=su(r.g.filter(x=>!int(x)&amp;&amp;!des(x)).map(x=>x.m));
+  const desp=su(r.g.filter(des).map(x=>x.mo===&quot;CIF&quot;?(x.m>0?Math.max(r.cif/n*x.pc/100,x.min):0):x.m));
+  const prov=r.V+r.gor+r.flete+r.seg, ing=N(p.zfi)+N(p.zft)+N(p.zfa)+N(p.zfr), alm=N(p.zfm)*N(p.zfn);
+  const sal=(r.di+r.te+r.vepC)/n+r.sim+desp+N(p.zfo)+N(p.zfq)+N(p.zff), total=prov+ing+pto+sal*n+alm;
+  return{n,sal,alm,ing,pto,total,primera:prov+ing+pto+sal+Math.min(alm,N(p.zfm)),costo:total-r.vepC,dir:r.costo+r.vepC,dirC:r.costo};
+}
 let P=nuevo(), cliente=null, meta={}, R=null, sucio=false;
 // ── Pantalla ──
 $(&quot;lgas&quot;).innerHTML=CONC.map(c=>`<option>${esc(c)}</option>`).join(&quot;&quot;);
@@ -673,9 +717,11 @@ function pintarItems(){
   $(&quot;gPro&quot;).hidden=P.it.length<2;
 }
 function pintarGastos(){
-  $(&quot;gastos&quot;).innerHTML=P.g.map((g,k)=>`<div class=&quot;gs&quot; data-g=&quot;${k}&quot;><input data-k=&quot;n&quot; type=&quot;text&quot; list=&quot;lgas&quot; aria-label=&quot;Gasto&quot; value=&quot;${esc(g.n)}&quot;><input data-k=&quot;m&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot; aria-label=&quot;Monto de ${esc(g.n)}&quot; placeholder=&quot;Monto&quot; value=&quot;${esc(g.m)}&quot;><select data-k=&quot;mo&quot; aria-label=&quot;Moneda&quot;><option ${g.mo!==&quot;ARS&quot;?&quot;selected&quot;:&quot;&quot;}>USD</option><option value=&quot;ARS&quot; ${g.mo===&quot;ARS&quot;?&quot;selected&quot;:&quot;&quot;}>Pesos</option></select><select data-k=&quot;i&quot; aria-label=&quot;IVA&quot;>${[[0,&quot;Sin IVA&quot;],[10.5,&quot;+ 10,5%&quot;],[21,&quot;+ 21%&quot;]].map(([a,b])=>`<option value=&quot;${a}&quot; ${ivaDe(g)===a?&quot;selected&quot;:&quot;&quot;}>${b}</option>`).join(&quot;&quot;)}</select><button type=&quot;button&quot; class=&quot;x&quot; data-del aria-label=&quot;Quitar ${esc(g.n)}&quot;>×</button></div>`).join(&quot;&quot;);
+  const u=P.modo===&quot;Aéreo&quot;?&quot;kg&quot;:&quot;m³ o tonelada&quot;;
+  const fila=(g,k)=>{const va=[&quot;CIF&quot;,&quot;WM&quot;,&quot;WMP&quot;].includes(g.mo);return `<div class=&quot;gs&quot; data-g=&quot;${k}&quot;><input data-k=&quot;n&quot; type=&quot;text&quot; list=&quot;lgas&quot; aria-label=&quot;Gasto&quot; value=&quot;${esc(g.n)}&quot;><input data-k=&quot;m&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot; aria-label=&quot;Monto de ${esc(g.n)}&quot; placeholder=&quot;${g.mo===&quot;CIF&quot;?&quot;%&quot;:va?&quot;Tarifa&quot;:&quot;Monto&quot;}&quot; value=&quot;${esc(g.m)}&quot;><select data-k=&quot;mo&quot; aria-label=&quot;Cómo se cobra ${esc(g.n)}&quot;>${[[&quot;USD&quot;,&quot;USD&quot;],[&quot;ARS&quot;,&quot;Pesos&quot;],[&quot;CIF&quot;,&quot;% del CIF&quot;],[&quot;WM&quot;,&quot;USD por &quot;+u],[&quot;WMP&quot;,&quot;Pesos por &quot;+u]].filter(([a])=>g.r!==&quot;ev&quot;||a===&quot;USD&quot;||a===&quot;ARS&quot;).map(([a,b])=>`<option value=&quot;${a}&quot; ${(g.mo||&quot;USD&quot;)===a?&quot;selected&quot;:&quot;&quot;}>${b}</option>`).join(&quot;&quot;)}</select><select data-k=&quot;i&quot; aria-label=&quot;IVA&quot;>${[[0,&quot;Sin IVA&quot;],[10.5,&quot;+ 10,5%&quot;],[21,&quot;+ 21%&quot;]].map(([a,b])=>`<option value=&quot;${a}&quot; ${ivaDe(g)===a?&quot;selected&quot;:&quot;&quot;}>${b}</option>`).join(&quot;&quot;)}</select><button type=&quot;button&quot; class=&quot;x&quot; data-del aria-label=&quot;Quitar ${esc(g.n)}&quot;>×</button>${va?`<div class=&quot;gx&quot;><label>Mínimo<input data-k=&quot;min&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot; value=&quot;${esc(g.min)}&quot;></label><span data-gm></span></div>`:&quot;&quot;}</div>`};
+  const f=P.g.map(fila);$(&quot;gastos&quot;).innerHTML=f.filter((_,k)=>P.g[k].r!==&quot;ev&quot;).join(&quot;&quot;);$(&quot;gastosE&quot;).innerHTML=f.filter((_,k)=>P.g[k].r===&quot;ev&quot;).join(&quot;&quot;);
 }
-function pintarTodo(){for(const k of [...TXT,...NUM])$(k).value=P[k]??&quot;&quot;;$(&quot;ben&quot;).checked=!!P.ben;$(&quot;masC&quot;).open=[&quot;oc&quot;,&quot;expo&quot;,&quot;impo&quot;,&quot;desp&quot;,&quot;proc&quot;,&quot;adu&quot;,&quot;tran&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;].some(k=>P[k]);pintarItems();pintarGastos();render()}
+function pintarTodo(){puerto(P);for(const k of [...TXT,...NUM])$(k).value=P[k]??&quot;&quot;;$(&quot;ben&quot;).checked=!!P.ben;$(&quot;masC&quot;).open=[&quot;oc&quot;,&quot;expo&quot;,&quot;impo&quot;,&quot;desp&quot;,&quot;proc&quot;,&quot;adu&quot;,&quot;tran&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;].some(k=>P[k]);$(&quot;masE&quot;).open=P.g.some(g=>g.r===&quot;ev&quot;&amp;&amp;N(g.m));pintarItems();pintarGastos();render()}
 function render(){
   const r=R=calc(P), tc=N(P.tc), cli=r.cli, uno=P.it.length===1&amp;&amp;N(P.it[0].qty)>0, q=uno?N(P.it[0].qty):0;
   numerar();$(&quot;nroB&quot;).textContent=&quot;#&quot;+meta.num;if(document.activeElement!==$(&quot;num&quot;))$(&quot;num&quot;).value=meta.num;
@@ -692,6 +738,12 @@ function render(){
   $(&quot;cour&quot;).textContent=&quot;Por valor y peso podría entrar por courier (hasta USD 3.000 y 50 kg, sin permisos especiales). Tiene otra cuenta: consultalo con Gaby.&quot;;
   const fob=r.V+r.gor,ex=YAF.includes(P.inc);
   $(&quot;cad&quot;).innerHTML=(ex?[[&quot;Valor &quot;+P.inc,r.V]]:[[&quot;FOB&quot;,fob],[&quot;+ flete = CPT&quot;,fob+r.fad]]).concat(r.seg?[[&quot;+ seguro&quot;,r.seg]]:[],r.aj?[[&quot;Ajustes&quot;,r.aj]]:[]).map(x=>`<span>${x[0]}<b>${fU(x[1])}</b></span>`).join(&quot;&quot;)+`<span class=&quot;ult&quot;>Valor en aduana (CIF)<b>${fU(r.cif)}</b></span>`;
+  $(&quot;lcar&quot;).hidden=P.modo!==&quot;Marítimo&quot;; $(&quot;carT&quot;).textContent={completo:&quot;Se paga la terminal portuaria.&quot;,compartido:&quot;Va a un depósito fiscal que separa la carga. Cobra por peso o volumen.&quot;}[P.carga]||&quot;Define si se paga terminal o depósito fiscal.&quot;;
+  document.querySelectorAll(&quot;[data-gm]&quot;).forEach(e=>{const k=e.closest(&quot;[data-g]&quot;).dataset.g,x=r.todos[k];if(x)e.textContent=x.m>0?&quot;Da &quot;+fU(x.m)+(x.mo===&quot;CIF&quot;?&quot;&quot;:&quot; por &quot;+nf(r.wm,2)+(P.modo===&quot;Aéreo&quot;?&quot; kg&quot;:&quot; m³ o t&quot;)):x.mo===&quot;CIF&quot;?&quot;Se calcula con el valor en aduana.&quot;:&quot;Falta la tarifa.&quot;});
+  $(&quot;evT&quot;).textContent=r.gev>0?&quot;· &quot;+fU(r.gev):&quot;&quot;;
+  const z=zona(P,r),Z=(l,a,b,c=&quot;&quot;,d=0)=>`<tr class=&quot;${c}&quot;><td>${l}</td><td>${nf(a,d)}</td><td>${nf(b,d)}</td><td>${b>a?&quot;+&quot;:&quot;&quot;}${nf(b-a,d)}</td></tr>`;
+  const fz=ZFT.some(k=>String(P[k]??&quot;&quot;).trim()===&quot;&quot;);$(&quot;tZ&quot;).tBodies[0].innerHTML=r.V>0&amp;&amp;!fz?Z(&quot;Plata para retirar la primera parte&quot;,z.dir,z.primera,&quot;hi&quot;)+Z(&quot;Plata total&quot;,z.dir,z.total)+Z(&quot;Costo real&quot;,z.dirC,z.costo,&quot;hi&quot;)+(uno?Z(&quot;Costo real por unidad&quot;,z.dirC/q,z.costo/q,&quot;&quot;,2):&quot;&quot;):`<tr><td colspan=&quot;4&quot;>${fz?&quot;Completá todos los montos de Zona Franca para comparar. Si alguno no va, poné 0.&quot;:&quot;Cargá el producto para comparar.&quot;}</td></tr>`;
+  $(&quot;zfT&quot;).textContent=r.V>0&amp;&amp;!fz?`Cada retiro sale ${fU(z.sal)}, con sus impuestos. Sin IVA de los gastos, sin eventuales y sin el servicio de Enlace.${N(P.zfn)<z.n-1?&quot; Ojo: hay &quot;+z.n+&quot; retiros y pocos meses de almacenaje.&quot;:&quot;&quot;}`:&quot;&quot;;
   // Resultado principal
   $(&quot;rK&quot;).textContent=cli?&quot;Total que desembolsa el cliente&quot;:uno?&quot;Precio por unidad, con IVA&quot;:&quot;Precio total, con IVA&quot;;
   const gr=cli||!uno?r.final:r.final/q;
@@ -704,10 +756,10 @@ function render(){
   const F=(l,x,c=&quot;&quot;,s=&quot;&quot;)=>`<tr class=&quot;${c}&quot;><td>${l}${s?`<small style=&quot;display:block;color:var(--soft)&quot;>${s}</small>`:&quot;&quot;}</td><td>${fU(x)}</td><td>${tc>0?fA(x*tc):&quot;-&quot;}</td></tr>`;
   // Mismo orden que la hoja de Gaby: origen, destino, VEP y erogación total.
   const Gr=l=>`<tr class=&quot;gr&quot;><td colspan=&quot;3&quot;>${l}</td></tr>`;
-  $(&quot;tR&quot;).tBodies[0].innerHTML=Gr(&quot;Gastos en origen&quot;)+F(&quot;Valor de la factura&quot;,r.V)+(r.gor?F(&quot;Gastos hasta el puerto&quot;,r.gor):&quot;&quot;)+Gr(&quot;Gastos en destino&quot;)+F(&quot;Flete internacional y seguro&quot;,r.flete+r.seg)+F(&quot;Intermediarios y gestión aduanera&quot;,r.gs)+(r.ivaG?F(&quot;IVA de esos gastos&quot;,r.ivaG,&quot;cr&quot;):&quot;&quot;)+Gr(&quot;Aduana, nacionalización (VEP)&quot;)+F(&quot;Gastos&quot;,r.vepG,&quot;&quot;,&quot;Derecho, tasa de estadística y SIM&quot;)+F(&quot;Créditos&quot;,r.vepC,&quot;cr&quot;,&quot;IVA, IVA adicional, Ganancias e Ingresos Brutos&quot;)+F(&quot;Erogación total&quot;,r.caja,&quot;hi&quot;,&quot;Todo lo que hay que pagar&quot;)+F(&quot;Costo real&quot;,r.costo,&quot;hi&quot;,&quot;Sin los créditos fiscales&quot;)+(uno?F(&quot;Costo real por unidad&quot;,r.costo/q):&quot;&quot;);
+  $(&quot;tR&quot;).tBodies[0].innerHTML=Gr(&quot;Gastos en origen&quot;)+F(&quot;Valor de la factura&quot;,r.V)+(r.gor?F(&quot;Gastos hasta el puerto&quot;,r.gor):&quot;&quot;)+Gr(&quot;Gastos en destino&quot;)+F(&quot;Flete internacional y seguro&quot;,r.flete+r.seg)+F(&quot;Intermediarios y gestión aduanera&quot;,r.gs)+(r.ivaG?F(&quot;IVA de esos gastos&quot;,r.ivaG,&quot;cr&quot;):&quot;&quot;)+Gr(&quot;Aduana, nacionalización (VEP)&quot;)+F(&quot;Gastos&quot;,r.vepG,&quot;&quot;,&quot;Derecho, tasa de estadística y SIM&quot;)+F(&quot;Créditos&quot;,r.vepC,&quot;cr&quot;,&quot;IVA, IVA adicional, Ganancias e Ingresos Brutos&quot;)+F(&quot;Erogación total&quot;,r.caja,&quot;hi&quot;,&quot;Todo lo que hay que pagar&quot;)+F(&quot;Costo real&quot;,r.costo,&quot;hi&quot;,&quot;Sin los créditos fiscales&quot;)+(uno?F(&quot;Costo real por unidad&quot;,r.costo/q):&quot;&quot;)+(r.gev>0?Gr(&quot;Si aparecen los eventuales&quot;)+r.ev.map(x=>F(esc(x.n),x.m+x.iva)).join(&quot;&quot;)+F(&quot;Erogación con eventuales&quot;,r.caja+r.gev,&quot;hi&quot;):&quot;&quot;);
   $(&quot;tV&quot;).tBodies[0].innerHTML=cli
     ?F(&quot;Servicio de Enlace&quot;,r.serv)+F(&quot;Impuestos sobre la venta&quot;,r.impv)+F(&quot;Ganancia de Enlace&quot;,r.ganE,&quot;hi&quot;,&quot;Antes de Ganancias&quot;)+F(&quot;Total que desembolsa el cliente&quot;,r.final,&quot;hi&quot;,&quot;Con el servicio y su IVA&quot;)+F(&quot;Recupera como crédito fiscal&quot;,r.credT,&quot;cr&quot;)
-    :F(&quot;Precio sin IVA&quot;,r.neto)+F(&quot;Impuestos sobre la venta&quot;,r.impv)+F(&quot;Ganancia de Enlace&quot;,r.ganE,&quot;hi&quot;,&quot;Antes de Ganancias&quot;)+F(&quot;Precio con IVA&quot;,r.final,&quot;hi&quot;);
+    :F(&quot;Precio sin IVA&quot;,r.neto)+F(&quot;Impuestos sobre la venta&quot;,r.impv)+F(&quot;Ganancia de Enlace&quot;,r.ganE,&quot;hi&quot;,&quot;Antes de Ganancias&quot;)+(r.gev>0?F(&quot;Ganancia si aparecen los eventuales&quot;,r.ganE-r.ev.reduce((a,x)=>a+x.m,0),&quot;&quot;,&quot;Si los paga Enlace y no el cliente&quot;):&quot;&quot;)+F(&quot;Precio con IVA&quot;,r.final,&quot;hi&quot;);
   $(&quot;tD&quot;).tBodies[0].innerHTML=F(ex?&quot;Valor &quot;+P.inc:&quot;FOB&quot;,fob)+(ex?&quot;&quot;:F(&quot;Flete&quot;,r.fad)+F(&quot;CPT&quot;,fob+r.fad))+F(&quot;Seguro&quot;,r.seg)+(r.aj?F(&quot;Ajustes&quot;,r.aj):&quot;&quot;)+F(&quot;Valor en aduana (CIF)&quot;,r.cif,&quot;hi&quot;)+F(&quot;Derecho de importación&quot;,r.di)+F(&quot;Tasa de estadística&quot;,r.te,&quot;&quot;,r.topeado?&quot;Con el tope por operación&quot;:&quot;&quot;)+F(&quot;Arancel SIM&quot;,r.sim)+F(&quot;Base para el IVA&quot;,r.b)+F(&quot;IVA&quot;,r.iva,&quot;cr&quot;)+F(&quot;IVA adicional&quot;,r.ivaa,&quot;cr&quot;)+F(&quot;Percepción de Ganancias&quot;,r.gan,&quot;cr&quot;)+F(&quot;Percepción de Ingresos Brutos&quot;,r.iibb,&quot;cr&quot;)+F(&quot;Total a pagar en la aduana&quot;,r.vep,&quot;hi&quot;);
   $(&quot;xProd&quot;).hidden=P.it.length<2;
   $(&quot;tP&quot;).tBodies[0].innerHTML=r.its.map((i,k)=>`<tr><td>${esc(i.d||&quot;Producto &quot;+(k+1))}</td><td>${N(i.qty)?fU(i.costo/N(i.qty)):&quot;-&quot;}</td><td>${N(i.qty)?fU(i.neto/N(i.qty)):&quot;-&quot;}</td></tr>`).join(&quot;&quot;);
@@ -724,7 +776,12 @@ function faltan(r){
   if(P.it.length>1&amp;&amp;r.porValor&amp;&amp;P.pro!==&quot;v&quot;) f.push(&quot;A un producto le falta el dato para repartir: se repartió por valor.&quot;);
   if(!YAF.includes(P.inc)&amp;&amp;!r.flete) f.push(&quot;Falta el flete.&quot;);
   if((P.inc===&quot;DAP&quot;||P.inc===&quot;DDP&quot;)&amp;&amp;!N(P.ajD)) f.push(&quot;Con &quot;+P.inc+&quot; falta deducir los gastos para llegar al valor en aduana.&quot;);
-  if(!N(P.tc)&amp;&amp;P.g.some(x=>x.mo===&quot;ARS&quot;&amp;&amp;N(x.m))) f.push(&quot;Hay gastos en pesos y falta el dólar: no se están sumando.&quot;);
+  if(!N(P.tc)&amp;&amp;P.g.some(x=>(x.mo===&quot;ARS&quot;||x.mo===&quot;WMP&quot;)&amp;&amp;N(x.m))) f.push(&quot;Hay gastos en pesos y falta el dólar: no se están sumando.&quot;);
+  const pu=P.g.find(x=>x.r===&quot;puerto&quot;);
+  if(pu&amp;&amp;P.modo===&quot;Marítimo&quot;&amp;&amp;!P.carga) f.push(&quot;Falta elegir si el contenedor es completo o compartido.&quot;);
+  else if(pu&amp;&amp;!N(pu.m)) f.push(&quot;Falta el costo de &quot;+pu.n.toLowerCase()+&quot;.&quot;);
+  if(P.g.some(x=>x.mo===&quot;CIF&quot;&amp;&amp;/despachante/i.test(x.n)&amp;&amp;!N(x.m))) f.push(&quot;Falta el porcentaje del despachante.&quot;);
+  if(!r.wm&amp;&amp;P.g.some(x=>(x.mo===&quot;WM&quot;||x.mo===&quot;WMP&quot;)&amp;&amp;N(x.m))) f.push(&quot;Falta el peso o el volumen para calcular el depósito fiscal.&quot;);
   if(!r.gs) f.push(&quot;No hay gastos en destino cargados.&quot;);
   if(!N(P.marg)&amp;&amp;!N(P.fee)) f.push(&quot;Enlace no está ganando nada: falta el margen o el monto fijo.&quot;);
   if(P.it.some(i=>i.av)) f.push(&quot;Hay un producto con permisos o avisos para revisar.&quot;);
@@ -737,9 +794,11 @@ document.addEventListener(&quot;input&quot;,e=>{
   const t=e.target,k=t.dataset.k,v=t.type===&quot;checkbox&quot;?t.checked:t.value;
   const it=t.closest(&quot;[data-i]&quot;),g=t.closest(&quot;[data-g]&quot;);
   if(it&amp;&amp;k){const i=P.it[it.dataset.i];i[k]=v;if(k===&quot;ncm&quot;&amp;&amp;i.av){i.av=&quot;&quot;;it.querySelector(&quot;.avi&quot;)?.remove()}}
-  else if(g&amp;&amp;k)P.g[g.dataset.g][k]=v;
+  else if(g&amp;&amp;k){const x=P.g[g.dataset.g];x[k]=v;if(k!==&quot;n&quot;){if(x.mo===&quot;CIF&quot;&amp;&amp;/despachante/i.test(x.n))recordar(&quot;desp&quot;,{m:x.m,min:x.min});else if(x.r===&quot;puerto&quot;&amp;&amp;x.pk===&quot;c&quot;)recordar(&quot;fiscal&quot;,{m:x.m,min:x.min,mo:x.mo})}if(k===&quot;mo&quot;){pintarGastos();document.querySelector(`[data-g=&quot;${g.dataset.g}&quot;] [data-k=mo]`).focus()}}
   else if(t.id===&quot;num&quot;){meta.num=v.trim();meta.mano=!!meta.num}
   else if(t.id in P)P[t.id]=v; else return;
+  if(ZFT.includes(t.id))recordar(t.id,v);
+  if(t.id===&quot;modo&quot;||t.id===&quot;carga&quot;){puerto(P);pintarGastos()}
   if(t.id===&quot;prov&quot;){const q=provs.find(q=>norm(q.nombre)===norm(v)&amp;&amp;norm(v));if(q&amp;&amp;q.pais)$(&quot;pais&quot;).value=P.pais=q.pais;if(q&amp;&amp;q.inc&amp;&amp;!P.it.some(i=>N(i.pu)))$(&quot;inc&quot;).value=P.inc=q.inc}
   if(t.id===&quot;cliN&quot;){cliente=null;const c=clis.find(c=>norm(c.nombre)===norm(v)&amp;&amp;norm(v));if(c&amp;&amp;!P.cuit&amp;&amp;!P.cont&amp;&amp;!P.dir)return ponerCli(c);if(c)cliente={id:c.id,nombre:c.nombre,provincia:c.provincia};verCli()}
   if(t.id===&quot;firma&quot;||t.id===&quot;cargo&quot;)try{localStorage.setItem(&quot;enlace-&quot;+t.id,P[t.id])}catch(e){}
@@ -757,6 +816,7 @@ document.addEventListener(&quot;click&quot;,e=>{
 document.addEventListener(&quot;keydown&quot;,e=>{if(e.key===&quot;Enter&quot;&amp;&amp;e.target.dataset.k===&quot;ncm&quot;)buscar(+e.target.closest(&quot;[data-i]&quot;).dataset.i)});
 $(&quot;bIt&quot;).onclick=()=>{P.it.push(itNuevo());pintarItems();cambio();$(&quot;items&quot;).lastElementChild.querySelector(&quot;input&quot;).focus()};
 $(&quot;bGa&quot;).onclick=()=>{P.g.push({n:&quot;&quot;,m:&quot;&quot;,mo:&quot;USD&quot;,i:0});pintarGastos();cambio();$(&quot;gastos&quot;).lastElementChild.querySelector(&quot;input&quot;).focus()};
+$(&quot;bGe2&quot;).onclick=()=>{P.g.push(gas(&quot;&quot;,{r:&quot;ev&quot;}));pintarGastos();cambio();$(&quot;gastosE&quot;).lastElementChild.querySelector(&quot;input&quot;).focus()};
 // Precio objetivo: el total sube parejo con el margen, así que alcanza con dos puntos.
 $(&quot;bOb&quot;).onclick=()=>{const q=N($(&quot;obj&quot;).value),a=calc({...P,marg:0}).final,b=calc({...P,marg:100}).final,o=$(&quot;objT&quot;);
   if(!(a>0)){o.textContent=&quot;Primero cargá el producto y los gastos.&quot;;return}if(!(q>0)){o.textContent=&quot;Poné el precio final que querés.&quot;;return}
@@ -916,7 +976,7 @@ function paraCliente(p,r){
   if(r.cli){f.push([&quot;Valor de la factura del proveedor&quot;,r.V],[&quot;Flete internacional, seguro y origen&quot;,r.flete+r.seg+r.gor],[&quot;Gestión aduanera y gastos en Argentina&quot;,r.gs+r.serv],[&quot;Aduana: derecho, tasa y SIM&quot;,r.vepG],[&quot;Aduana: créditos fiscales&quot;,r.vepC]);
     if(r.ivaG+r.ivaV>0)f.push([&quot;IVA de los servicios, crédito fiscal&quot;,r.ivaG+r.ivaV]);
     vep.push([&quot;Valor en aduana (CIF)&quot;,r.cif],[&quot;Derecho de importación&quot;,r.di],[&quot;Tasa de estadística&quot;,r.te],[&quot;Arancel SIM&quot;,r.sim],[&quot;IVA&quot;,r.iva],[&quot;IVA adicional&quot;,r.ivaa],[&quot;Percepción de Ganancias&quot;,r.gan],[&quot;Percepción de Ingresos Brutos&quot;,r.iibb])}
-  return{prod:r.its.filter(i=>i.vm>0).map(i=>({d:(i.d||&quot;Producto&quot;)+(i.sku?&quot; (&quot;+i.sku+&quot;)&quot;:&quot;&quot;),q:N(i.qty),u:r.cli?i.vm/N(i.qty):i.neto/N(i.qty),t:r.cli?i.vm:i.neto})),filas:f,vep:vep.filter(x=>x[1]>0),neto:r.neto,iva:r.ivaV,total:r.final,cred:r.credT};
+  return{ev:r.cli?r.ev.map(x=>[x.n,x.m+x.iva]):[],prod:r.its.filter(i=>i.vm>0).map(i=>({d:(i.d||&quot;Producto&quot;)+(i.sku?&quot; (&quot;+i.sku+&quot;)&quot;:&quot;&quot;),q:N(i.qty),u:r.cli?i.vm/N(i.qty):i.neto/N(i.qty),t:r.cli?i.vm:i.neto})),filas:f,vep:vep.filter(x=>x[1]>0),neto:r.neto,iva:r.ivaV,total:r.final,cred:r.credT};
 }
 const GR=[122,100,85],TE=[180,68,24],L=18,A=192;
 // Hoja con el membrete y las herramientas para escribir. o.y es la altura del renglón.
@@ -948,7 +1008,7 @@ const incN=p=>({CFR:&quot;CFR / CPT&quot;,CIF:&quot;CIF / CIP&quot;}[p.inc]||p.i
 async function hacerPdf(P=window.__ppto.P,R=window.__ppto.R,cl=cliente,m=meta){
   const o=await hoja(m,P.tdoc||&quot;Presupuesto&quot;,P.fecha),{d,tx,sal,raya,fila}=o,c=paraCliente(P,R),tc=N(P.tc);
   tx(cl?cl.nombre:P.cliN||&quot;Presupuesto de importación&quot;,L,o.y,{s:16,b:1});o.y+=8;
-  o.datos([[&quot;CUIT&quot;,P.cuit],[&quot;Contacto&quot;,P.cont],[&quot;Dirección&quot;,P.dir]]);o.datos([[&quot;Origen&quot;,P.pais],[&quot;Destino&quot;,P.dest],[&quot;Transporte&quot;,P.modo],[&quot;Condición&quot;,incN(P)],[&quot;Proforma&quot;,P.fact],[&quot;Bultos&quot;,P.bul],[&quot;Peso&quot;,R.kg?R.kg.toLocaleString(&quot;es-AR&quot;)+&quot; kg&quot;:&quot;&quot;],[&quot;Volumen&quot;,R.m3?R.m3.toLocaleString(&quot;es-AR&quot;)+&quot; m3&quot;:&quot;&quot;]]);o.y+=2;
+  o.datos([[&quot;CUIT&quot;,P.cuit],[&quot;Contacto&quot;,P.cont],[&quot;Dirección&quot;,P.dir]]);o.datos([[&quot;Origen&quot;,P.pais],[&quot;Destino&quot;,P.dest],[&quot;Transporte&quot;,P.modo+(P.modo===&quot;Marítimo&quot;&amp;&amp;P.carga?&quot;, contenedor &quot;+P.carga:&quot;&quot;)],[&quot;Condición&quot;,incN(P)],[&quot;Proforma&quot;,P.fact],[&quot;Bultos&quot;,P.bul],[&quot;Peso&quot;,R.kg?R.kg.toLocaleString(&quot;es-AR&quot;)+&quot; kg&quot;:&quot;&quot;],[&quot;Volumen&quot;,R.m3?R.m3.toLocaleString(&quot;es-AR&quot;)+&quot; m3&quot;:&quot;&quot;]]);o.y+=2;
   const cab={s:9,b:1,c:GR};tx(&quot;Producto&quot;,L,o.y,cab);tx(&quot;Cantidad&quot;,118,o.y,{...cab,a:&quot;right&quot;});tx(R.cli?&quot;Precio de fábrica&quot;:&quot;Precio sin IVA&quot;,155,o.y,{...cab,a:&quot;right&quot;});tx(&quot;Total&quot;,A,o.y,{...cab,a:&quot;right&quot;});o.y+=2.5;raya();o.y+=6;
   for(const p of c.prod){const n=o.corta(p.d,76);sal(n.length*4.6+5);tx(p.d,L,o.y,{w:76});tx(p.q.toLocaleString(&quot;es-AR&quot;),118,o.y,{a:&quot;right&quot;});tx(fU(p.u),155,o.y,{a:&quot;right&quot;});tx(fU(p.t),A,o.y,{a:&quot;right&quot;});o.y+=n.length*4.6+1.4;raya();o.y+=6}
   if(R.cli){o.tit(&quot;Cuánto hay que pagar&quot;);c.filas.forEach(x=>fila(x[0],x[1]))}
@@ -958,6 +1018,7 @@ async function hacerPdf(P=window.__ppto.P,R=window.__ppto.R,cl=cliente,m=meta){
   if(tc)tx(fA(c.total*tc)+&quot;  (dólar &quot;+fA(tc)+(P.tcf?&quot; del &quot;+dia(P.tcf):&quot;&quot;)+&quot;)&quot;,A-5,o.y+16,{a:&quot;right&quot;,c:GR});o.y+=h+8;
   if(R.cli&amp;&amp;c.cred>0){const s=&quot;De ese total, &quot;+fU(c.cred)+&quot; son créditos fiscales. Que los puedas recuperar depende de tu situación: consultalo con tu contador.&quot;;sal(12);tx(s,L,o.y,{w:A-L});o.y+=10}
   if(c.vep.length){o.tit(&quot;Detalle de aduana&quot;);c.vep.forEach(x=>fila(x[0],x[1]));o.y+=3}
+  if(c.ev.length){sal(24+c.ev.length*6.2);o.tit(&quot;Gastos que pueden aparecer&quot;);c.ev.forEach(x=>fila(x[0],x[1]));sal(8);tx(&quot;No están en el total: se pagan solo si ocurren.&quot;,L,o.y,{c:GR});o.y+=8}
   o.bl(&quot;Aclaraciones&quot;,P.acla);
   if(P.vali)o.bl(&quot;Validez&quot;,P.vali);
   if(P.firma){sal(12);tx(P.firma,L,o.y,{b:1});o.y+=4.8;if(P.cargo){tx(P.cargo,L,o.y,{c:GR});o.y+=4.8}o.y+=3}
@@ -981,7 +1042,7 @@ $(&quot;bPdf&quot;).onclick=()=>{if(!sirve())return;
 
 window.__ppto={calc,nuevo,itNuevo,paraCliente,hacerPdf,get P(){return P},get R(){return R}};
 let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY)||&quot;null&quot;)}catch(e){}
-if(sv&amp;&amp;!sv.ej&amp;&amp;sv.P&amp;&amp;Array.isArray(sv.P.it)){P={...nuevo(),...sv.P};cliente=sv.cliente;meta=sv.meta||{};sucio=!!sv.sucio;pintarTodo();if(!N(P.tc))dolar()}else abrir({});
+if(sv&amp;&amp;!sv.ej&amp;&amp;sv.P&amp;&amp;Array.isArray(sv.P.it)){P={...nuevo(),...sv.P};if(!P.g||!P.g.some(x=>N(x.m)))P.g=nuevo().g;cliente=sv.cliente;meta=sv.meta||{};sucio=!!sv.sucio;pintarTodo();if(!N(P.tc))dolar()}else abrir({});
 if(pad)pad.postMessage({tipo:&quot;enl-comex-listo&quot;},&quot;*&quot;);
 pedirHist();
 }

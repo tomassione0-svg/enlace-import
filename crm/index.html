@@ -2796,9 +2796,9 @@ async function waOpen(id){
   _waSig = (Array.isArray(convo)?convo.length:0) + '|' + (c.bot_activo !== false) + '|' + (c.resumen||'');
   openOverlay('wa-modal');
 
-  // Refresco automático cada 4s (fallback confiable si el tiempo real no llega)
+  // Refresco automático cada 20s (fallback confiable si el tiempo real no llega)
   if(_waPoll) clearInterval(_waPoll);
-  _waPoll = setInterval(waRefrescar, 4000);
+  _waPoll = setInterval(waRefrescar, 20000);
 
   // Realtime: refrescar si llega/cambia algo de este lead
   try{

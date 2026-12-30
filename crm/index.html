@@ -303,7 +303,7 @@ body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);
     <button class="salir-btn" onclick="logout()">⊘ Salir</button>
   </div>
 </div>
-<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-softrade" aria-selected="false" onclick="irAPagina('softrade')">Prospectos</button><button type="button" role="tab" id="tab-mercado" aria-selected="false" onclick="irAPagina('mercado')">Mercado</button><button type="button" role="tab" id="tab-clientes" aria-selected="false" onclick="irAPagina('clientes')">Clientes</button><button type="button" role="tab" id="tab-proveedores" aria-selected="false" onclick="irAPagina('proveedores')">Proveedores</button><button type="button" role="tab" id="tab-comex" class="on" aria-selected="true" onclick="irAPagina('comex')">Presupuesto</button><button type="button" role="tab" id="tab-operaciones" aria-selected="false" onclick="irAPagina('operaciones')">Operaciones</button><button type="button" role="tab" id="tab-documentos" aria-selected="false" onclick="irAPagina('documentos')">Documentos</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-mercado" aria-selected="false" onclick="irAPagina('mercado')">Mercado</button><button type="button" role="tab" id="tab-softrade" aria-selected="false" onclick="irAPagina('softrade')">Prospectos</button><button type="button" role="tab" id="tab-proveedores" aria-selected="false" onclick="irAPagina('proveedores')">Proveedores</button><button type="button" role="tab" id="tab-comex" class="on" aria-selected="true" onclick="irAPagina('comex')">Presupuesto</button><button type="button" role="tab" id="tab-operaciones" aria-selected="false" onclick="irAPagina('operaciones')">Operaciones</button><button type="button" role="tab" id="tab-documentos" aria-selected="false" onclick="irAPagina('documentos')">Documentos</button><button type="button" role="tab" id="tab-clientes" aria-selected="false" onclick="irAPagina('clientes')">Clientes</button></div>
 <div class="main">
 <!-- ══ PROVEEDORES ══ -->
 <div id="page-proveedores" hidden>
@@ -343,7 +343,7 @@ body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);
 
 </div><!-- /main -->
 <!-- ══ COMEX: presupuesto de importación (comex.html va adentro) ══ -->
-<div id="page-comex" hidden><iframe title="Presupuesto de importación" data-srcdoc="<!DOCTYPE html>
+<div id="page-comex" hidden><iframe title="Presupuesto de importación" allow="microphone" data-srcdoc="<!DOCTYPE html>
 <html lang=&quot;es&quot;>
 <head>
 <meta charset=&quot;utf-8&quot;>
@@ -440,17 +440,18 @@ textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 tr.gr td{font-weight:600;color:var(--soft);font-size:13px;padding-top:14px;border-bottom:0}
 .cl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--fill);border-radius:10px;padding:10px 14px;margin-bottom:14px;clear:both}.cl b{font-size:17px}.cl button{min-height:38px;font-size:14px}
 #hist{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px}#hist .box{margin-top:0}#hist .t{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}#hist h2{margin:0}
-#hist .w{overflow-x:auto;border:1px solid var(--line);border-radius:8px}#hist table{min-width:760px}#hist th{background:var(--brown);color:#fff;font-size:12px;padding:10px 12px;text-align:left;border:0}#hist td{padding:10px 12px;text-align:left;vertical-align:middle}#hist tr:last-child td{border-bottom:0}#hist td:nth-child(1),#hist td:nth-child(4){font-weight:700;color:var(--terra)}#hist td small{display:block;color:var(--soft);white-space:normal;max-width:34ch}
+#hist .w{overflow-x:auto;border:1px solid var(--line);border-radius:8px}#hist table{min-width:0}#hist th{background:var(--brown);color:#fff;font-size:12px;padding:10px 12px;text-align:left;border:0}#hist td{padding:10px 12px;text-align:left;vertical-align:middle}#hist tr:last-child td{border-bottom:0}#hist td:nth-child(1),#hist td:nth-child(4){font-weight:700;color:var(--terra)}#hist td small{display:block;color:var(--soft);white-space:normal;max-width:34ch}
 #hist .ac{display:flex;gap:6px;justify-content:flex-end}#hist .ac button,#hist .t button{min-height:34px;padding:0 11px;font-size:13px;border:1px solid var(--line);border-radius:7px;background:var(--card)}#hist .ac button:hover,#hist .t button:hover{border-color:var(--terra);color:var(--terra)}#hist .ac .v{background:var(--fill);color:var(--terra)}
 .pil{font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px;background:var(--line);white-space:nowrap}.pil.si{background:#dcefe9;color:#17614c}
 #ver{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:grid;place-items:center;padding:12px}#ver>div{background:var(--card);border-radius:12px;width:min(900px,100%);height:min(92vh,1000px);display:grid;grid-template-rows:auto 1fr;overflow:hidden}#ver .t{display:flex;align-items:center;gap:8px;padding:10px 14px}#ver .t b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ver .t button{min-height:38px;font-size:14px}#ver iframe{width:100%;height:100%;border:0}
 #hist .t button{white-space:nowrap;flex:none}input[type=checkbox]{flex:none}
 @media(max-width:900px){#hist{padding-bottom:100px}}
-@media(max-width:640px){#hist .w{border:0}#hist table{min-width:0;display:block}#hist thead{display:none}#hist tbody{display:grid;gap:10px}#hist tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px}#hist td{padding:0;border:0;white-space:normal}#hist td:nth-child(2){grid-area:1/1;font-weight:600}#hist td:nth-child(5){grid-area:1/2;align-self:start}#hist td:nth-child(1){grid-area:2/1;font-size:13px}#hist td:nth-child(3){grid-area:2/2;font-size:13px;text-align:right}#hist td:nth-child(4){grid-area:3/1/4/3;font-size:18px}#hist td:nth-child(6){grid-column:1/3}#hist .ac{justify-content:flex-start;flex-wrap:wrap;margin-top:6px}#hist .ac button{min-height:42px;padding:0 9px}}
+@media(max-width:640px){#hist .w{border:0}#hist table{min-width:0;display:block}#hist thead{display:none}#hist tbody{display:grid;gap:10px}#hist tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px}#hist td{padding:0;border:0;white-space:normal}#hist td:nth-child(2){grid-area:1/1;font-weight:600}#hist td:nth-child(1){grid-area:2/1;font-size:13px}#hist td:nth-child(3){grid-area:2/2;font-size:13px;text-align:right}#hist td:nth-child(4){grid-area:3/1/4/3;font-size:18px}#hist td:nth-child(5){grid-column:1/3}#hist .ac{justify-content:flex-start;flex-wrap:wrap;margin-top:6px}#hist .ac button{min-height:42px;padding:0 9px}}
 .nro{font:600 14px Inter,sans-serif;background:var(--fill);color:var(--terra);border-radius:20px;padding:3px 11px;float:right}.nro:empty{display:none}
 .ac{position:relative}#cliL{position:absolute;left:0;right:0;top:74px;z-index:10;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(59,42,32,.18);max-height:300px;overflow:auto}#cliL [data-c]{padding:9px 14px;border-bottom:1px solid var(--line);cursor:pointer}#cliL [data-c]:hover,#cliL [aria-selected=true]{background:var(--fill)}#cliL b{display:block;font-weight:600;font-size:15px}#cliL small,#cliL p{color:var(--soft);font-size:13px}#cliL p{margin:0;padding:11px 14px}
 .sube{clear:both;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:1.5px dashed var(--orange);border-radius:12px;background:var(--fill);padding:14px 16px}.sube>div{flex:1 1 220px}.sube b{font-weight:600}.sube small{display:block;color:var(--soft);font-size:14px}.sube.en{border-style:solid}.sube button:disabled{opacity:.55;cursor:wait}
-#leeT ul{margin:6px 0 0;padding-left:18px}#leeT .lk{padding:0;display:block}#leeT .bien{border-left:3px solid #2e8b6c}#leeT .ojo{border-left:3px solid var(--orange)}#leeT .mal{border-left:3px solid #c0392b}
+#cliI{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;line-height:1.5}#cliI[hidden],#leeT:empty{display:none}#cliI summary{cursor:pointer;background:var(--fill);color:var(--terra);font-weight:600;padding:10px 14px}#cliI dl{margin:0;padding:4px 14px 12px}#cliI dt{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin-top:10px}#cliI dd{margin:3px 0 0;white-space:pre-line;overflow-wrap:anywhere}#cliI .fs{display:flex;flex-wrap:wrap;gap:6px;white-space:normal}#cliI .fs>*{min-height:34px;display:inline-flex;align-items:center;font:500 13px Inter,sans-serif;color:var(--terra);background:var(--fill);border:1px solid #f0d3c4;border-radius:20px;padding:0 12px;text-decoration:none;max-width:100%;overflow-wrap:anywhere;text-align:left}#cliI .fs .cg{background:none;border-style:dashed}
+#leeT ul{margin:6px 0 0;padding-left:18px}#leeT .avi:first-child{margin-top:0}#leeT .lk{padding:0;display:block;background:none}#leeT .bien{border-left:3px solid #2e8b6c}#leeT .ojo{border-left:3px solid var(--orange)}#leeT .mal{border-left:3px solid #c0392b}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}@media(max-width:480px){.g3{grid-template-columns:1fr 1fr}}.g3 input,.g3 select{padding-left:10px;padding-right:8px}.g3 hr{width:100%;border:0;border-top:1px solid var(--line);margin:4px 0}
 .ob{display:flex;gap:8px;margin-top:4px}.ob input{margin:0;flex:1 1 120px}.ob button{flex:none}
 .fin{margin-top:18px}.fin button{flex:1 1 150px}.acts .lk{padding:0 8px}.fin+.acts{margin-top:8px}.copied:empty{display:none}.copied{margin:8px 0 0}
@@ -489,11 +490,22 @@ aside{position:static}.tot{background:#f8f9fa;border:1px solid var(--line);borde
 .res .k{color:var(--soft);font-size:12px}.pair b{font-size:13px}
 details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13px}
 .pie{background:var(--gris,#f4f4f4);border:0}.fin{gap:10px;margin:0 0 12px}.fin #bGu{flex:1;min-height:44px}.fin #bPdf{flex:2;min-height:44px}.lk{font-size:12.5px}
-#hist .box{padding:14px}#hist .w table{min-width:640px}#hist th{background:var(--terra);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+#hist .box{padding:14px}#hist .w table{min-width:0}#hist th,#hist td{padding:10px 9px}#hist td:nth-child(1),#hist td:nth-child(3),#hist td:nth-child(4){white-space:nowrap}#hist td:nth-child(2){white-space:normal}#hist .ac{flex-wrap:nowrap}#hist .ac button{padding:0 9px;white-space:nowrap}#hist th{background:var(--terra);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 #dock b{font-size:19px}
 @media(max-width:640px){#hist .w table{min-width:0}input,select,textarea{font-size:16px}.grid.mini{grid-template-columns:1fr 1fr}}
 @media(max-width:400px){.grid>.a1{grid-column:1/-1}}
 [hidden]{display:none!important}
+#cta>.box{margin:0 0 8px}#asB{position:fixed;right:20px;bottom:20px;z-index:6;background:var(--terra);border-color:var(--terra);color:#fff;border-radius:24px;padding:0 18px;min-height:46px;box-shadow:0 3px 12px rgba(0,0,0,.2)}#asB[aria-expanded=true]{display:none}
+#asP{position:fixed;right:20px;bottom:20px;z-index:7;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 40px));height:min(540px,calc(100dvh - 40px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden}
+#asP .t{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 14px;background:var(--brown);color:#fff}#asX{background:none;border:0;color:#fff;min-width:40px}
+#asL{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.45}#asL>div{max-width:92%;padding:9px 12px;border-radius:12px;background:#f5f3f0;align-self:flex-start;overflow-wrap:anywhere}#asL>.yo{background:var(--fill);align-self:flex-end}#asL ul{margin:6px 0 0;padding:0;list-style:none}#asL li{padding:4px 0;border-top:1px solid var(--line)}#asL li b{font-weight:600}#asL .pr{margin-top:6px;font-weight:600}#asL .ej{display:block;width:100%;text-align:left;font-weight:400;margin-top:6px;min-height:38px;padding:6px 10px}#asL .un{margin-top:8px;min-height:34px;padding:0 12px}
+#asE{display:grid;grid-template-columns:1fr auto auto;gap:6px;padding:10px;border-top:1px solid var(--line);align-items:end}#asT{margin:0;min-height:44px;max-height:120px;resize:none}#asM{min-width:44px;min-height:44px;padding:0}#asM[aria-pressed=true]{background:#c0392b;border-color:#c0392b}#asS{min-height:44px;padding:0 14px}
+@media(max-width:900px){#asB{bottom:calc(66px + env(safe-area-inset-bottom,0px));right:12px}#asP{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:1130px){body:has(#asP:not([hidden])) :is(main,#hist){margin-right:410px}}
+.gat{margin:0;font-size:13px;color:var(--soft)}.gat b{color:var(--ink);font-size:15px}.item .mas{border-bottom:0;margin:10px 0 0}fieldset>.mas:last-child{border-bottom:0;margin-bottom:0}
+#falta{clear:both}#falta ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}#falta li{margin:0;padding:0}#falta li button{width:100%;text-align:left;background:var(--fill);border-color:#f0d3c4;font-weight:500;padding:8px 12px}#falta li button::after{content:&quot; →&quot;;color:var(--terra)}
+.rv{background:#faf8f5;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px}.rv .l{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}.rv .l>div:first-child{flex:1 1 260px;min-width:0}.rv b{font-size:14px}.rv small{display:block;color:var(--soft);font-size:12px;line-height:1.45}.rv .cd{margin-top:3px}.rv .bt{display:flex;gap:6px;flex:none}.rv .si{background:#2e8b6c;border-color:#2e8b6c;color:#fff}.rv .ok{color:#1f6f54;font-weight:600}.rv .op{margin-top:8px}.rv .op .nres{max-height:260px;overflow:auto}.rv .bq{display:flex;gap:6px;margin-bottom:6px}.rv .bq input{flex:1;margin:0;min-width:0}.rv .avi{margin:6px 0 0}
+#hist .ac .v{background:#e8f3ee;border-color:#cfe5da;color:#1f6f54}#hist .ac .e{background:#fff6d6;border-color:#e0b73c;color:#7a5800}#hist .ac .b{border-color:#efb9b9}
 </style>
 </head>
 <body>
@@ -502,34 +514,48 @@ details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13
 <form id=&quot;f&quot; autocomplete=&quot;off&quot;>
 
   <fieldset><legend><span>📋 <span id=&quot;tT&quot;>Datos del presupuesto</span></span><span class=&quot;nro&quot; id=&quot;nroB&quot;></span></legend><div class=&quot;grid&quot;>
-    <label class=&quot;full&quot;>Tipo de documento<select id=&quot;tdoc&quot;><option>Presupuesto</option><option>Factura proforma</option></select></label>
-    <label>Número<input id=&quot;num&quot; type=&quot;text&quot;></label>
-    <label>Fecha<input id=&quot;fecha&quot; type=&quot;date&quot;></label>
-    <label class=&quot;full&quot;>Validez<input id=&quot;vali&quot; type=&quot;text&quot; placeholder=&quot;7 días hábiles&quot;></label>
     <div class=&quot;full ac&quot;><div class=&quot;fila&quot;><label for=&quot;cliN&quot;>Razón social</label><span class=&quot;lb&quot; id=&quot;cliC&quot;></span><button type=&quot;button&quot; id=&quot;bGe&quot;>✏ Gestionar</button></div><input id=&quot;cliN&quot; type=&quot;text&quot; role=&quot;combobox&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;cliL&quot; aria-autocomplete=&quot;list&quot; placeholder=&quot;Nombre o empresa del cliente&quot;><div id=&quot;cliL&quot; role=&quot;listbox&quot; hidden></div><small id=&quot;cliT&quot; class=&quot;tip&quot;></small></div>
+    <div class=&quot;full&quot; id=&quot;cliI&quot; hidden></div><div class=&quot;full&quot; id=&quot;leeT&quot; role=&quot;status&quot;></div>
     <label>CUIT<input id=&quot;cuit&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; placeholder=&quot;20-12345678-9&quot;></label>
     <label>Contacto<input id=&quot;cont&quot; type=&quot;text&quot; placeholder=&quot;Nombre, teléfono o email&quot;></label>
-    <label class=&quot;full&quot;>Dirección / Localidad<input id=&quot;dir&quot; type=&quot;text&quot; placeholder=&quot;Ciudad, Provincia&quot;></label>
+    <label class=&quot;full&quot;>Dirección / Localidad<input id=&quot;dir&quot; type=&quot;text&quot; placeholder=&quot;Ciudad, Provincia&quot;></label></div>
+    <details class=&quot;mas&quot;><summary>Más datos: número, fecha, validez y observaciones</summary><div class=&quot;grid&quot;>
+    <label>Número<input id=&quot;num&quot; type=&quot;text&quot;></label>
+    <label>Fecha<input id=&quot;fecha&quot; type=&quot;date&quot;></label>
+    <label class=&quot;full&quot;>Tipo de documento<select id=&quot;tdoc&quot;><option>Presupuesto</option><option>Factura proforma</option></select></label>
+    <label class=&quot;full&quot;>Validez<input id=&quot;vali&quot; type=&quot;text&quot; placeholder=&quot;7 días hábiles&quot;></label>
     <label class=&quot;full&quot;>Observaciones<textarea id=&quot;acla&quot; placeholder=&quot;Condiciones de pago, plazo, notas adicionales...&quot;></textarea></label>
-  </div></fieldset>
+    <label class=&quot;full&quot;>Importar desde presupuesto guardado<select id=&quot;reu&quot;><option value=&quot;&quot;>— Sin presupuesto —</option></select><small>Trae un presupuesto ya guardado para modificarlo sin cargar todo de nuevo.</small></label></div></details></fieldset>
 
-  <fieldset><legend><span>📦 Productos y operación</span></legend>
-    <div id=&quot;leeT&quot; role=&quot;status&quot; style=&quot;margin-bottom:10px&quot;></div><div class=&quot;grid&quot;>
-    <label class=&quot;full&quot;>Moneda del presupuesto<select id=&quot;mon&quot;><option value=&quot;USD&quot;>Dólar (USD)</option><option value=&quot;EUR&quot;>Euro (EUR)</option><option value=&quot;CNY&quot;>Yuan (CNY)</option><option value=&quot;BRL&quot;>Real (BRL)</option><option value=&quot;JPY&quot;>Yen (JPY)</option><option value=&quot;CHF&quot;>Franco suizo (CHF)</option></select><small>La de la proforma. El total sale en dólares y en pesos.</small></label>
-    <label class=&quot;full&quot;>Importar desde presupuesto guardado<select id=&quot;reu&quot;><option value=&quot;&quot;>— Sin presupuesto —</option></select><small>Trae un presupuesto ya guardado para modificarlo sin cargar todo de nuevo.</small></label>
+  <fieldset><legend><span>📦 Productos</span></legend>
+    <div id=&quot;items&quot;></div>
+    <div class=&quot;dosb&quot;><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bIt&quot;>＋ Agregar producto</button><button type=&quot;button&quot; id=&quot;bNu&quot;>Borrar todo</button></div><p id=&quot;pyv&quot; class=&quot;note&quot;></p></fieldset>
+
+  <fieldset><legend><span>🚢 Viaje</span></legend><div class=&quot;grid&quot;>
+    <label>Proveedor<input id=&quot;prov&quot; type=&quot;text&quot; list=&quot;lprov&quot; placeholder=&quot;Elegí uno de la lista o escribilo&quot;><datalist id=&quot;lprov&quot;></datalist></label>
+    <label>Origen<input id=&quot;pais&quot; type=&quot;text&quot;></label>
     <label>Cómo viaja<select id=&quot;modo&quot;><option>Marítimo</option><option>Aéreo</option><option>Terrestre</option></select></label>
     <label id=&quot;lcar&quot;>Contenedor<select id=&quot;carga&quot;><option value=&quot;&quot;>Elegir</option><option value=&quot;completo&quot;>Completo, solo esta carga</option><option value=&quot;compartido&quot;>Compartido con otros</option></select><small id=&quot;carT&quot;></small></label>
     <label>Quién importa<select id=&quot;quien&quot;><option value=&quot;enlace&quot;>Enlace</option><option value=&quot;cliente&quot;>El cliente, con su CUIT</option></select></label>
-    <label class=&quot;full&quot;>Proveedor<input id=&quot;prov&quot; type=&quot;text&quot; list=&quot;lprov&quot; placeholder=&quot;Elegí uno de la lista o escribilo&quot;><datalist id=&quot;lprov&quot;></datalist></label>
-    <label>Origen<input id=&quot;pais&quot; type=&quot;text&quot;></label>
+    <label>Flete internacional (USD)<input id=&quot;fcot&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small id=&quot;fcT&quot;></small></label>
+    <label id=&quot;lcx&quot; class=&quot;full&quot;>Dólares por 1 <span id=&quot;monN&quot;></span><input id=&quot;cx&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label id=&quot;lgor&quot;>Gastos en origen hasta el puerto (USD)<input id=&quot;gor&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label></div><p class=&quot;avi&quot; id=&quot;cour&quot; hidden></p>
+    <details class=&quot;mas&quot; id=&quot;masC&quot;><summary>Más datos: compra, dólar, seguro y documentos</summary><div class=&quot;grid&quot;>
+    <label class=&quot;full&quot;>Incoterm<select id=&quot;inc&quot;><option>EXW</option><option>FOB</option><option value=&quot;CFR&quot;>CFR / CPT</option><option value=&quot;CIF&quot;>CIF / CIP</option><option>DAP</option><option>DDP</option></select><small id=&quot;incTip&quot;></small></label>
+    <label class=&quot;full&quot;>Moneda del presupuesto<select id=&quot;mon&quot;><option value=&quot;USD&quot;>Dólar (USD)</option><option value=&quot;EUR&quot;>Euro (EUR)</option><option value=&quot;CNY&quot;>Yuan (CNY)</option><option value=&quot;BRL&quot;>Real (BRL)</option><option value=&quot;JPY&quot;>Yen (JPY)</option><option value=&quot;CHF&quot;>Franco suizo (CHF)</option></select><small>La de la proforma. El total sale en dólares y en pesos.</small></label>
+    <label>Dólar Banco Nación<input id=&quot;tc&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small id=&quot;tcT&quot;></small></label>
+    <label>Fecha del dólar<input id=&quot;tcf&quot; type=&quot;date&quot;></label>
     <label>Destino en Argentina<input id=&quot;dest&quot; type=&quot;text&quot; list=&quot;provs&quot;><datalist id=&quot;provs&quot;></datalist></label>
     <label>Factura o proforma N°<input id=&quot;fact&quot; type=&quot;text&quot;></label>
     <label>Pallets o bultos<input id=&quot;bul&quot; type=&quot;number&quot; inputmode=&quot;numeric&quot; min=&quot;0&quot; step=&quot;1&quot;></label>
-    <label class=&quot;full&quot;>Incoterm<select id=&quot;inc&quot;><option>EXW</option><option>FOB</option><option value=&quot;CFR&quot;>CFR / CPT</option><option value=&quot;CIF&quot;>CIF / CIP</option><option>DAP</option><option>DDP</option></select><small id=&quot;incTip&quot;></small></label>
-    <label id=&quot;lcx&quot; class=&quot;full&quot;>Dólares por 1 <span id=&quot;monN&quot;></span><input id=&quot;cx&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
-    <label>Dólar Banco Nación<input id=&quot;tc&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small id=&quot;tcT&quot;></small></label>
-    <label>Fecha del dólar<input id=&quot;tcf&quot; type=&quot;date&quot;></label></div>
-    <details class=&quot;mas&quot; id=&quot;masC&quot;><summary>Más datos de la operación</summary><div class=&quot;grid&quot;>
+    <label id=&quot;ltar&quot;><span id=&quot;tarL&quot;>O tarifa</span><input id=&quot;tar&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small id=&quot;modoTip&quot;></small></label>
+    <label>Flete para el valor en aduana (USD)<input id=&quot;fad&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Solo si es distinto del que se paga.</small></label>
+    <label class=&quot;pct&quot;>Seguro<input id=&quot;segp&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>% sobre mercadería y flete.</small></label>
+    <label>O seguro, monto (USD)<input id=&quot;segf&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
+    <label>Ajuste a incluir (USD)<input id=&quot;ajI&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Suma al valor en aduana, no a lo que se paga.</small></label>
+    <label>Ajuste a deducir (USD)<input id=&quot;ajD&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Resta del valor en aduana.</small></label>
+    <label>Ingresos Brutos, para todos los productos<select id=&quot;jur&quot;><option value=&quot;&quot;>Lo pongo en cada producto</option><option value=&quot;2.5&quot;>Buenos Aires, 2,5%</option><option value=&quot;5.2&quot;>CABA, 5,2%</option></select><small>Los dos valores son los del Hub. Confirmar con el despachante.</small></label>
+    <label id=&quot;gPro&quot;>Repartir flete y gastos según<select id=&quot;pro&quot;><option value=&quot;v&quot;>Valor de cada producto</option><option value=&quot;kg&quot;>Peso</option><option value=&quot;m3&quot;>Volumen</option><option value=&quot;q&quot;>Cantidad</option></select></label>
     <label>Orden de compra N°<input id=&quot;oc&quot; type=&quot;text&quot;></label>
     <label>Exportador<input id=&quot;expo&quot; type=&quot;text&quot; placeholder=&quot;Si no es el proveedor&quot;></label>
     <label>Importador<input id=&quot;impo&quot; type=&quot;text&quot;></label>
@@ -539,34 +565,16 @@ details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13
     <label>Transporte<input id=&quot;tran&quot; type=&quot;text&quot; placeholder=&quot;Empresa&quot;></label>
     <label>BL, guía o CRT<input id=&quot;doct&quot; type=&quot;text&quot;></label>
     <label>Embarque estimado<input id=&quot;emb&quot; type=&quot;date&quot;></label>
-    <label>Arribo estimado<input id=&quot;arr&quot; type=&quot;date&quot;></label></div></details>
-    <div id=&quot;items&quot;></div>
-    <div class=&quot;dosb&quot;><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bIt&quot;>＋ Agregar producto</button><button type=&quot;button&quot; id=&quot;bNu&quot;>Borrar todo</button></div><p id=&quot;pyv&quot; class=&quot;note&quot;></p>
-    <label class=&quot;chk&quot; style=&quot;margin-top:14px&quot;><input id=&quot;ben&quot; type=&quot;checkbox&quot;>El importador tiene el beneficio de IVA adicional (se toma 0%)</label>
-    <div class=&quot;grid&quot; style=&quot;margin-top:14px&quot;><label id=&quot;gPro&quot;>Repartir flete y gastos según<select id=&quot;pro&quot;><option value=&quot;v&quot;>Valor de cada producto</option><option value=&quot;kg&quot;>Peso</option><option value=&quot;m3&quot;>Volumen</option><option value=&quot;q&quot;>Cantidad</option></select></label>
-    <label>Ingresos Brutos, para todos los productos<select id=&quot;jur&quot;><option value=&quot;&quot;>Lo pongo en cada producto</option><option value=&quot;2.5&quot;>Buenos Aires, 2,5%</option><option value=&quot;5.2&quot;>CABA, 5,2%</option></select><small>Los dos valores son los del Hub. Confirmar con el despachante.</small></label></div>
-  </fieldset>
+    <label>Arribo estimado<input id=&quot;arr&quot; type=&quot;date&quot;></label></div>
+    <label class=&quot;chk&quot; style=&quot;margin-top:14px&quot;><input id=&quot;ben&quot; type=&quot;checkbox&quot;>El importador tiene el beneficio de IVA adicional (se toma 0%)</label><div class=&quot;cad&quot; id=&quot;cad&quot;></div></details></fieldset>
 
-  <fieldset><legend><span>🚢 Flete, seguro y valor en aduana</span></legend><div class=&quot;grid&quot;>
-    <label>Flete que se paga, total (USD)<input id=&quot;fcot&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>El que cotizó el forwarder.</small></label>
-    <label id=&quot;lgor&quot;>Gastos en origen hasta el puerto (USD)<input id=&quot;gor&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
-    <label id=&quot;ltar&quot;><span id=&quot;tarL&quot;>O tarifa</span><input id=&quot;tar&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small id=&quot;modoTip&quot;></small></label>
-    <label>Flete para el valor en aduana (USD)<input id=&quot;fad&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Solo si es distinto del que se paga.</small></label>
-    <label class=&quot;pct&quot;>Seguro<input id=&quot;segp&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>% sobre mercadería y flete.</small></label>
-    <label>O seguro, monto (USD)<input id=&quot;segf&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
-    <label>Ajuste a incluir (USD)<input id=&quot;ajI&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Suma al valor en aduana, no a lo que se paga.</small></label>
-    <label>Ajuste a deducir (USD)<input id=&quot;ajD&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Resta del valor en aduana.</small></label>
-  </div>
-  <div class=&quot;cad&quot; id=&quot;cad&quot;></div><p class=&quot;avi&quot; id=&quot;cour&quot; hidden></p></fieldset>
-
-  <fieldset><legend><span>🧾 Gastos de origen a destino</span></legend>
-    <p class=&quot;note&quot; style=&quot;margin:0 0 12px;clear:both&quot;>Montos sin IVA, en dólares o pesos. El flete internacional va en el bloque anterior.</p>
-    <div id=&quot;gastos&quot;></div><datalist id=&quot;lgas&quot;></datalist><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bGa&quot;>＋ Agregar gasto</button>
+  <fieldset><legend><span>🧾 Gastos en Argentina</span></legend><p id=&quot;gaT&quot; class=&quot;gat&quot;></p>
+    <details class=&quot;mas&quot; id=&quot;masG&quot;><summary>Ver o cambiar los gastos</summary>
+    <p class=&quot;note&quot; style=&quot;margin:0 0 12px&quot;>Montos sin IVA, en dólares o pesos.</p>
+    <div id=&quot;gastos&quot;></div><datalist id=&quot;lgas&quot;></datalist><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bGa&quot;>＋ Agregar gasto</button><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bCr&quot; style=&quot;margin-top:8px&quot;>★ Usar estos gastos siempre para este tipo de viaje</button><p class=&quot;note&quot; id=&quot;crT&quot; role=&quot;status&quot;></p>
     <details class=&quot;mas&quot; id=&quot;masE&quot;><summary>Gastos eventuales <span id=&quot;evT&quot;></span></summary><p class=&quot;note&quot; style=&quot;margin:0 0 12px&quot;>Pueden aparecer o no. Se muestran aparte y no suman al total.</p><div id=&quot;gastosE&quot;></div><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bGe2&quot;>＋ Agregar eventual</button></details>
     <div class=&quot;grid&quot; style=&quot;margin-top:14px&quot;><label>Arancel SIM (USD)<input id=&quot;sim&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Se paga con los impuestos.</small></label></div>
-  </fieldset>
-
-  <fieldset><legend><span>🏬 Directa o por Zona Franca</span></legend><details class=&quot;mas&quot; id=&quot;masZ&quot;><summary>Comparar los dos caminos</summary><p class=&quot;note&quot; style=&quot;margin:0 0 12px&quot;>Solo para decidir: no cambia el presupuesto ni sale en el PDF. Los montos se cargan una vez y quedan recordados en esta compu.</p><div class=&quot;grid&quot;>
+    <details class=&quot;mas&quot; id=&quot;masZ&quot;><summary>Comparar con Zona Franca</summary><p class=&quot;note&quot; style=&quot;margin:0 0 12px&quot;>Solo para decidir: no cambia el presupuesto ni sale en el PDF. Los montos se cargan una vez y quedan recordados en esta compu.</p><div class=&quot;grid&quot;>
     <label>Cantidad de retiros<input id=&quot;zfs&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>En partes iguales.</small></label>
     <label>Meses de almacenaje<input id=&quot;zfn&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Hasta el último retiro.</small></label>
     <label>Almacenaje por mes (USD)<input id=&quot;zfm&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Según los m³ de la carga.</small></label>
@@ -577,24 +585,25 @@ details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13
     <label>Gestión por retiro (USD)<input id=&quot;zfo&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
     <label>Res. 173, por retiro (USD)<input id=&quot;zfq&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
     <label>Flete por retiro (USD)<input id=&quot;zff&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
-  </div><div class=&quot;scroll&quot; style=&quot;margin-top:14px&quot;><table id=&quot;tZ&quot;><thead><tr><th>En dólares</th><th>Directa</th><th>Zona Franca</th><th>Diferencia</th></tr></thead><tbody></tbody></table></div><p class=&quot;note&quot; id=&quot;zfT&quot;></p></details></fieldset>
+  </div><div class=&quot;scroll&quot; style=&quot;margin-top:14px&quot;><table id=&quot;tZ&quot;><thead><tr><th>En dólares</th><th>Directa</th><th>Zona Franca</th><th>Diferencia</th></tr></thead><tbody></tbody></table></div><p class=&quot;note&quot; id=&quot;zfT&quot;></p></details></details></fieldset>
 
-  <fieldset><legend><span>📈 Servicio de Enlace</span></legend><div class=&quot;grid&quot;>
+  <fieldset><legend><span>📈 Cuánto gana Enlace</span></legend><div class=&quot;grid&quot;>
     <label class=&quot;pct&quot;><span id=&quot;margL&quot;>Margen sobre el costo</span><input id=&quot;marg&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small id=&quot;margT&quot;></small></label>
-    <label>Más un monto fijo (USD)<input id=&quot;fee&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label>
-    <label class=&quot;pct&quot;>Impuestos sobre la venta<input id=&quot;impv&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Ingresos Brutos y débitos. Confirmar con el contador.</small></label>
-    <div class=&quot;full&quot;><label for=&quot;obj&quot;>O el precio final que querés cobrar (USD, con IVA)</label><div class=&quot;ob&quot;><input id=&quot;obj&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><button type=&quot;button&quot; id=&quot;bOb&quot;>Calcular margen</button></div><small id=&quot;objT&quot; class=&quot;tip&quot;></small></div>
-  </div></fieldset>
+    <label>Más un monto fijo (USD)<input id=&quot;fee&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;></label></div><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bMg&quot; style=&quot;margin-top:10px&quot; hidden>★ Usar este margen siempre</button>
+    <details class=&quot;mas&quot;><summary>Más: impuestos a la venta o fijar el precio final</summary><div class=&quot;grid&quot;>
+    <label class=&quot;pct&quot;>Impuestos sobre la venta<input id=&quot;impv&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><small>Ingresos Brutos y débitos. Confirmar con el contador.</small></label><div class=&quot;full&quot;><label for=&quot;obj&quot;>O el precio final que querés cobrar (USD, con IVA)</label><div class=&quot;ob&quot;><input id=&quot;obj&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot;><button type=&quot;button&quot; id=&quot;bOb&quot;>Calcular margen</button></div><small id=&quot;objT&quot; class=&quot;tip&quot;></small></div></div></details></fieldset>
 
 <aside>
   <section class=&quot;res&quot; aria-live=&quot;polite&quot;><div class=&quot;cab&quot;>💰 Resumen</div><div class=&quot;tot&quot;><div class=&quot;leg&quot; id=&quot;leg&quot;></div>
     <div class=&quot;tf&quot;><span id=&quot;rK&quot;></span><div><div class=&quot;big&quot; id=&quot;rU&quot;>-</div><div class=&quot;big2&quot; id=&quot;rUa&quot;></div></div></div><div class=&quot;pair&quot; id=&quot;rP&quot;></div></div></section>
-  <details class=&quot;box&quot; id=&quot;xFal&quot;><summary id=&quot;falS&quot;></summary><div id=&quot;falta&quot;></div></details>
-  <details class=&quot;box&quot; open><summary>Resumen de la operación</summary><div class=&quot;scroll&quot;><table id=&quot;tR&quot;><thead><tr><th></th><th>Dólares</th><th>Pesos</th></tr></thead><tbody></tbody></table></div></details>
+  <details class=&quot;box&quot; id=&quot;cta&quot;><summary>Ver todas las cuentas: operación, aduana y ganancia</summary>
+  <details class=&quot;box&quot;><summary>Resumen de la operación</summary><div class=&quot;scroll&quot;><table id=&quot;tR&quot;><thead><tr><th></th><th>Dólares</th><th>Pesos</th></tr></thead><tbody></tbody></table></div></details>
   <details class=&quot;box tax&quot;><summary>Detalle de aduana</summary><div class=&quot;scroll&quot;><table id=&quot;tD&quot;><thead><tr><th></th><th>Dólares</th><th>Pesos</th></tr></thead><tbody></tbody></table></div></details>
   <details class=&quot;box&quot;><summary>Precio y ganancia de Enlace</summary><div class=&quot;scroll&quot;><table id=&quot;tV&quot;><thead><tr><th></th><th>Dólares</th><th>Pesos</th></tr></thead><tbody></tbody></table></div></details>
   <details class=&quot;box&quot; id=&quot;xProd&quot;><summary>Por producto</summary><div class=&quot;scroll&quot;><table id=&quot;tP&quot;><thead><tr><th></th><th>Costo por unidad</th><th>Precio por unidad, sin IVA</th></tr></thead><tbody></tbody></table></div></details>
+  </details>
 </aside>
+  <fieldset id=&quot;xFal&quot;><legend><span id=&quot;falS&quot;></span></legend><div id=&quot;falta&quot;></div></fieldset>
   <fieldset class=&quot;pie&quot;><div class=&quot;grid&quot;><label>Nombre<input id=&quot;firma&quot; type=&quot;text&quot; placeholder=&quot;Nombre&quot;></label><label>Posición<input id=&quot;cargo&quot; type=&quot;text&quot; placeholder=&quot;Cargo / posición&quot;></label></div></fieldset>
   <div class=&quot;acts fin&quot;><button type=&quot;button&quot; id=&quot;bGu&quot;>Guardar</button><button type=&quot;button&quot; class=&quot;primary&quot; id=&quot;bPdf&quot;>Exportar PDF</button></div>
   <div class=&quot;copied&quot; id=&quot;cpN&quot; role=&quot;status&quot; style=&quot;margin:0 0 12px;text-align:center&quot;></div>
@@ -603,6 +612,10 @@ details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13
 </main>
 <section id=&quot;hist&quot;><div class=&quot;box&quot;><div class=&quot;t&quot;><h2>📁 Historial</h2><button type=&quot;button&quot; id=&quot;bHi&quot;>↺ Actualizar</button></div><div id=&quot;hL&quot;></div></div></section>
 <div id=&quot;ver&quot; hidden><div role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-label=&quot;Presupuesto en PDF&quot;><div class=&quot;t&quot;><b id=&quot;vT&quot;></b><button type=&quot;button&quot; class=&quot;primary&quot; id=&quot;vD&quot;>Descargar</button><button type=&quot;button&quot; id=&quot;vC&quot;>Cerrar</button></div><iframe id=&quot;vF&quot; title=&quot;PDF&quot;></iframe></div></div>
+<button type=&quot;button&quot; id=&quot;asB&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;asP&quot;>✨ Asistente</button>
+<section id=&quot;asP&quot; role=&quot;dialog&quot; aria-label=&quot;Asistente&quot; hidden><div class=&quot;t&quot;><b>✨ Asistente</b><button type=&quot;button&quot; id=&quot;asX&quot; aria-label=&quot;Cerrar&quot;>✕</button></div>
+<div id=&quot;asL&quot; role=&quot;log&quot; aria-live=&quot;polite&quot;></div>
+<div id=&quot;asE&quot;><textarea id=&quot;asT&quot; rows=&quot;2&quot; maxlength=&quot;1500&quot; aria-label=&quot;Qué querés completar&quot; placeholder=&quot;Escribí o dictá qué completar&quot;></textarea><button type=&quot;button&quot; id=&quot;asM&quot; aria-label=&quot;Dictar&quot; aria-pressed=&quot;false&quot;>🎤</button><button type=&quot;button&quot; id=&quot;asS&quot; class=&quot;primary&quot;>Enviar</button></div></section>
 <div id=&quot;dock&quot;><span id=&quot;dK&quot;>Precio por unidad</span><b id=&quot;dU&quot;>-</b></div>
 
 <script>
@@ -611,7 +624,7 @@ const PROV=[&quot;CABA&quot;,&quot;Buenos Aires&quot;,&quot;Catamarca&quot;,&quo
 const TXT=[&quot;cliN&quot;,&quot;modo&quot;,&quot;inc&quot;,&quot;quien&quot;,&quot;tdoc&quot;,&quot;cuit&quot;,&quot;cont&quot;,&quot;dir&quot;,&quot;firma&quot;,&quot;cargo&quot;,&quot;fecha&quot;,&quot;tcf&quot;,&quot;oc&quot;,&quot;expo&quot;,&quot;impo&quot;,&quot;desp&quot;,&quot;proc&quot;,&quot;adu&quot;,&quot;tran&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;,&quot;jur&quot;,&quot;prov&quot;,&quot;fact&quot;,&quot;pais&quot;,&quot;dest&quot;,&quot;mon&quot;,&quot;pro&quot;,&quot;vali&quot;,&quot;acla&quot;,&quot;carga&quot;];
 const NUM=[&quot;bul&quot;,&quot;ajI&quot;,&quot;ajD&quot;,&quot;cx&quot;,&quot;tc&quot;,&quot;gor&quot;,&quot;fcot&quot;,&quot;tar&quot;,&quot;fad&quot;,&quot;segp&quot;,&quot;segf&quot;,&quot;sim&quot;,&quot;marg&quot;,&quot;fee&quot;,&quot;impv&quot;,&quot;zfs&quot;,&quot;zfn&quot;,&quot;zfm&quot;,&quot;zfi&quot;,&quot;zft&quot;,&quot;zfa&quot;,&quot;zfr&quot;,&quot;zfo&quot;,&quot;zfq&quot;,&quot;zff&quot;];
 const ITN=[&quot;qty&quot;,&quot;pu&quot;,&quot;kg&quot;,&quot;m3&quot;,&quot;die&quot;,&quot;te&quot;,&quot;iva&quot;,&quot;ivaa&quot;,&quot;gan&quot;,&quot;iibb&quot;];
-const itNuevo=()=>({d:&quot;&quot;,sku:&quot;&quot;,ob:&quot;&quot;,bu:false,ncm:&quot;&quot;,qty:&quot;&quot;,pu:&quot;&quot;,kg:&quot;&quot;,m3:&quot;&quot;,die:&quot;&quot;,te:3,iva:21,ivaa:20,gan:6,iibb:2.5,merc:false,av:&quot;&quot;});
+const itNuevo=()=>({d:&quot;&quot;,sku:&quot;&quot;,ob:&quot;&quot;,bu:false,ncm:&quot;&quot;,qty:&quot;&quot;,pu:&quot;&quot;,kg:&quot;&quot;,m3:&quot;&quot;,die:&quot;&quot;,te:3,iva:21,ivaa:20,gan:6,iibb:2.5,merc:false,av:&quot;&quot;,ok:false});
 // Conceptos del Hub y del Excel de Gaby, en el orden en que aparecen en la operación.
 const CONC=[&quot;Búsqueda de proveedor&quot;,&quot;Verificaciones en origen&quot;,&quot;Certificaciones en origen&quot;,&quot;Gastos del forwarder en origen&quot;,&quot;Gastos del forwarder en destino&quot;,&quot;Terminal portuaria&quot;,&quot;Depósito fiscal aéreo (TCA)&quot;,&quot;Depósito fiscal&quot;,&quot;Depósito fiscal, desconsolidación&quot;,&quot;Canal rojo, verificación&quot;,&quot;Liberación fuera de forzoso&quot;,&quot;Custodia&quot;,&quot;Depósito intermedio&quot;,&quot;Honorarios del despachante&quot;,&quot;Archivo y digitalización&quot;,&quot;Organismos (ANMAT, SENASA, INAL y otros)&quot;,&quot;Gastos bancarios&quot;,&quot;Transporte interno&quot;,&quot;Depósito final&quot;,&quot;Traslado a zona franca&quot;,&quot;Almacenaje en zona franca&quot;,&quot;Salida de zona franca&quot;,&quot;Gastos varios&quot;];
 // Tarifas: NO van escritas acá, porque este archivo es público. Se cargan una vez y quedan recordadas en la compu.
@@ -620,7 +633,7 @@ const tarifas=()=>{try{return JSON.parse(localStorage.getItem(&quot;enlace-tarif
 const recordar=(k,v)=>{try{localStorage.setItem(&quot;enlace-tarifas&quot;,JSON.stringify({...tarifas(),[k]:v}))}catch(e){}};
 const zfRec=()=>{const t=tarifas();return Object.fromEntries(ZFT.map(k=>[k,t[k]??&quot;&quot;]))};
 // Cada gasto: n nombre, m monto, mo cómo se cobra (USD, ARS, CIF = % del valor en aduana, WM y WMP = por m³ o tonelada), min mínimo, i IVA, r papel.
-const gas=(n,x)=>({n,m:&quot;&quot;,mo:&quot;USD&quot;,i:0,...x});
+const gas=(n,x)=>({n,m:&quot;&quot;,mo:&quot;USD&quot;,i:0,_a:1,...x});
 const gasNuevos=()=>[gas(&quot;Gastos del forwarder en destino&quot;),gas(&quot;Terminal o depósito fiscal&quot;,{r:&quot;puerto&quot;,pk:&quot;&quot;}),gas(&quot;Honorarios del despachante&quot;,{m:&quot;&quot;,min:&quot;&quot;,...tarifas().desp,mo:&quot;CIF&quot;}),gas(&quot;Archivo y digitalización&quot;),gas(&quot;Transporte interno&quot;),gas(&quot;Custodia&quot;),gas(&quot;Gastos bancarios&quot;),
   gas(&quot;Canal rojo, verificación&quot;,{r:&quot;ev&quot;}),gas(&quot;Liberación fuera de forzoso&quot;,{r:&quot;ev&quot;}),gas(&quot;Organismos (ANMAT, SENASA, INAL y otros)&quot;,{r:&quot;ev&quot;})];
 // Contenedor completo paga la terminal. El compartido va a un depósito fiscal que separa la carga y cobra por peso o volumen.
@@ -629,11 +642,11 @@ function puerto(p){
   const k=p.modo===&quot;Aéreo&quot;?&quot;a&quot;:p.modo===&quot;Terrestre&quot;?&quot;t&quot;:p.carga===&quot;completo&quot;?&quot;f&quot;:p.carga===&quot;compartido&quot;?&quot;c&quot;:&quot;&quot;,g=p.g.find(x=>x.r===&quot;puerto&quot;);
   if(!g||g.pk===k)return;
   // Guarda lo cargado en cada opción, para no perderlo al ir y volver.
-  g.pv={...g.pv,[g.pk]:{m:g.m,mo:g.mo,min:g.min,i:g.i}};Object.assign(g,g.pv[k]||{m:&quot;&quot;,mo:PTO[k][1],min:&quot;&quot;,i:0,...(k===&quot;c&quot;?tarifas().fiscal:null)},{n:PTO[k][0],pk:k});
+  g.pv={...g.pv,[g.pk]:{m:g.m,mo:g.mo,min:g.min,i:g.i,_a:g._a}};Object.assign(g,g.pv[k]||{m:&quot;&quot;,mo:PTO[k][1],min:&quot;&quot;,i:0,_a:1,...(k===&quot;c&quot;?tarifas().fiscal:null)},{n:PTO[k][0],pk:k});
 }
 const hoy=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const firmaDe=k=>{try{return localStorage.getItem(&quot;enlace-&quot;+k)||&quot;&quot;}catch(e){return&quot;&quot;}};
-const nuevo=()=>({cliN:&quot;&quot;,tdoc:&quot;Presupuesto&quot;,cuit:&quot;&quot;,cont:&quot;&quot;,dir:&quot;&quot;,firma:firmaDe(&quot;firma&quot;),cargo:firmaDe(&quot;cargo&quot;),fecha:hoy(),tcf:&quot;&quot;,oc:&quot;&quot;,expo:&quot;&quot;,impo:&quot;&quot;,desp:&quot;&quot;,proc:&quot;&quot;,adu:&quot;&quot;,tran:&quot;&quot;,doct:&quot;&quot;,emb:&quot;&quot;,arr:&quot;&quot;,jur:&quot;&quot;,bul:&quot;&quot;,ajI:&quot;&quot;,ajD:&quot;&quot;,ben:false,quien:&quot;enlace&quot;,prov:&quot;&quot;,fact:&quot;&quot;,pais:&quot;China&quot;,dest:&quot;&quot;,mon:&quot;USD&quot;,inc:&quot;FOB&quot;,pro:&quot;v&quot;,modo:&quot;Marítimo&quot;,vali:&quot;&quot;,acla:&quot;&quot;,
+const nuevo=()=>({cliN:&quot;&quot;,tdoc:&quot;Presupuesto&quot;,cuit:&quot;&quot;,cont:&quot;&quot;,dir:&quot;&quot;,firma:firmaDe(&quot;firma&quot;),cargo:firmaDe(&quot;cargo&quot;),fecha:hoy(),tcf:&quot;&quot;,oc:&quot;&quot;,expo:&quot;&quot;,impo:&quot;&quot;,desp:&quot;&quot;,proc:&quot;&quot;,adu:&quot;&quot;,tran:&quot;&quot;,doct:&quot;&quot;,emb:&quot;&quot;,arr:&quot;&quot;,jur:&quot;&quot;,bul:&quot;&quot;,ajI:&quot;&quot;,ajD:&quot;&quot;,ben:false,quien:&quot;enlace&quot;,prov:&quot;&quot;,fact:&quot;&quot;,pais:&quot;China&quot;,dest:&quot;&quot;,mon:&quot;USD&quot;,inc:&quot;FOB&quot;,pro:&quot;v&quot;,modo:&quot;Marítimo&quot;,vali:&quot;&quot;,acla:&quot;&quot;,au:{},
   cx:&quot;&quot;,tc:&quot;&quot;,gor:&quot;&quot;,fcot:&quot;&quot;,tar:&quot;&quot;,fad:&quot;&quot;,segp:1,segf:&quot;&quot;,sim:10,marg:&quot;&quot;,fee:&quot;&quot;,impv:4.5,it:[itNuevo()],carga:&quot;&quot;,zfs:3,zfn:3,...zfRec(),g:gasNuevos()});
 const KEY=&quot;enlace-ppto-v2&quot;;
 const $=i=>document.getElementById(i);
@@ -707,13 +720,15 @@ document.querySelectorAll(&quot;.tip&quot;).forEach(e=>e.style.cssText=&quot;dis
 const inN=(k,l,v,x=&quot;&quot;,c=&quot;&quot;)=>`<label class=&quot;${c}&quot;>${l}<input data-k=&quot;${k}&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot; value=&quot;${esc(v)}&quot;>${x}</label>`;
 function pintarItems(){
   $(&quot;items&quot;).innerHTML=P.it.map((i,k)=>`<div class=&quot;item&quot; data-i=&quot;${k}&quot;><div class=&quot;h&quot;><span>${P.it.length>1?&quot;Producto &quot;+(k+1):&quot;Producto&quot;}</span>${P.it.length>1?'<button type=&quot;button&quot; class=&quot;lk&quot; data-del>Quitar</button>':&quot;&quot;}</div>
-  <div class=&quot;grid&quot;><label class=&quot;full&quot;>Descripción<input data-k=&quot;d&quot; type=&quot;text&quot; value=&quot;${esc(i.d)}&quot;></label><label>Código o modelo<input data-k=&quot;sku&quot; type=&quot;text&quot; value=&quot;${esc(i.sku)}&quot;></label>
-  ${inN(&quot;qty&quot;,&quot;Cantidad&quot;,i.qty)}${inN(&quot;pu&quot;,&quot;Precio de fábrica por unidad&quot;,i.pu)}${inN(&quot;kg&quot;,&quot;Peso bruto total (kg)&quot;,i.kg)}${inN(&quot;m3&quot;,&quot;Volumen total (m³)&quot;,i.m3)}
-  <div class=&quot;full&quot;><label for=&quot;ncm${k}&quot;>Código de aduana (NCM)</label><div class=&quot;ncm&quot;><input id=&quot;ncm${k}&quot; data-k=&quot;ncm&quot; type=&quot;text&quot; value=&quot;${esc(i.ncm)}&quot;><button type=&quot;button&quot; data-bus>Buscar</button></div><small style=&quot;color:var(--soft);font-size:13px&quot;>Escribí el código o una palabra. Lo confirma el despachante.</small><div data-res></div>${i.av?`<p class=&quot;avi&quot;>${esc(i.av)}</p>`:&quot;&quot;}</div></div>
+  <div class=&quot;grid&quot;><label class=&quot;full&quot;>Qué es<input data-k=&quot;d&quot; type=&quot;text&quot; value=&quot;${esc(i.d)}&quot;></label>
+  ${inN(&quot;qty&quot;,&quot;Cantidad&quot;,i.qty)}${inN(&quot;pu&quot;,&quot;Precio de fábrica por unidad&quot;,i.pu)}${inN(&quot;kg&quot;,&quot;Peso total (kg)&quot;,i.kg)}${inN(&quot;m3&quot;,&quot;Volumen total (m³)&quot;,i.m3)}</div>
+  <div class=&quot;rv&quot; data-r=&quot;${k}&quot;></div>
+  <details class=&quot;mas&quot;><summary>Más datos: impuestos, modelo y observaciones</summary>
+  <div class=&quot;grid&quot;><label>Código de aduana<input data-k=&quot;ncm&quot; type=&quot;text&quot; value=&quot;${esc(i.ncm)}&quot;></label><label>Código o modelo<input data-k=&quot;sku&quot; type=&quot;text&quot; value=&quot;${esc(i.sku)}&quot;></label></div>
   <div class=&quot;grid mini&quot; style=&quot;margin-top:12px&quot;>${inN(&quot;die&quot;,&quot;Derecho&quot;,i.die,&quot;&quot;,&quot;pct&quot;)}${inN(&quot;te&quot;,&quot;Tasa estadística&quot;,i.te,&quot;&quot;,&quot;pct&quot;)}${inN(&quot;iva&quot;,&quot;IVA&quot;,i.iva,&quot;&quot;,&quot;pct&quot;)}${inN(&quot;ivaa&quot;,&quot;IVA adicional&quot;,i.ivaa,&quot;&quot;,&quot;pct&quot;)}${inN(&quot;gan&quot;,&quot;Ganancias&quot;,i.gan,&quot;&quot;,&quot;pct&quot;)}${inN(&quot;iibb&quot;,&quot;Ingresos Brutos&quot;,i.iibb,&quot;&quot;,&quot;pct&quot;)}</div>
-  <label style=&quot;display:flex;align-items:center;gap:8px;margin-top:8px;min-height:36px&quot;><input data-k=&quot;merc&quot; type=&quot;checkbox&quot; ${i.merc?&quot;checked&quot;:&quot;&quot;} style=&quot;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--terra)&quot;>Origen preferencial, con certificado (no paga derecho ni tasa)</label>
+  <label class=&quot;chk&quot; style=&quot;margin-top:8px&quot;><input data-k=&quot;merc&quot; type=&quot;checkbox&quot; ${i.merc?&quot;checked&quot;:&quot;&quot;}>Origen preferencial, con certificado (no paga derecho ni tasa)</label>
   <label class=&quot;chk&quot; style=&quot;margin-top:0&quot;><input data-k=&quot;bu&quot; type=&quot;checkbox&quot; ${i.bu?&quot;checked&quot;:&quot;&quot;}>Es bien de uso (no paga IVA adicional, Ganancias ni Ingresos Brutos)</label>
-  <label style=&quot;margin-top:8px&quot;>Observaciones<input data-k=&quot;ob&quot; type=&quot;text&quot; value=&quot;${esc(i.ob)}&quot;></label></div>`).join(&quot;&quot;);
+  <label style=&quot;margin-top:8px&quot;>Observaciones<input data-k=&quot;ob&quot; type=&quot;text&quot; value=&quot;${esc(i.ob)}&quot;></label></details></div>`).join(&quot;&quot;);
   $(&quot;gPro&quot;).hidden=P.it.length<2;
 }
 function pintarGastos(){
@@ -721,9 +736,11 @@ function pintarGastos(){
   const fila=(g,k)=>{const va=[&quot;CIF&quot;,&quot;WM&quot;,&quot;WMP&quot;].includes(g.mo);return `<div class=&quot;gs&quot; data-g=&quot;${k}&quot;><input data-k=&quot;n&quot; type=&quot;text&quot; list=&quot;lgas&quot; aria-label=&quot;Gasto&quot; value=&quot;${esc(g.n)}&quot;><input data-k=&quot;m&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot; aria-label=&quot;Monto de ${esc(g.n)}&quot; placeholder=&quot;${g.mo===&quot;CIF&quot;?&quot;%&quot;:va?&quot;Tarifa&quot;:&quot;Monto&quot;}&quot; value=&quot;${esc(g.m)}&quot;><select data-k=&quot;mo&quot; aria-label=&quot;Cómo se cobra ${esc(g.n)}&quot;>${[[&quot;USD&quot;,&quot;USD&quot;],[&quot;ARS&quot;,&quot;Pesos&quot;],[&quot;CIF&quot;,&quot;% del CIF&quot;],[&quot;WM&quot;,&quot;USD por &quot;+u],[&quot;WMP&quot;,&quot;Pesos por &quot;+u]].filter(([a])=>g.r!==&quot;ev&quot;||a===&quot;USD&quot;||a===&quot;ARS&quot;).map(([a,b])=>`<option value=&quot;${a}&quot; ${(g.mo||&quot;USD&quot;)===a?&quot;selected&quot;:&quot;&quot;}>${b}</option>`).join(&quot;&quot;)}</select><select data-k=&quot;i&quot; aria-label=&quot;IVA&quot;>${[[0,&quot;Sin IVA&quot;],[10.5,&quot;+ 10,5%&quot;],[21,&quot;+ 21%&quot;]].map(([a,b])=>`<option value=&quot;${a}&quot; ${ivaDe(g)===a?&quot;selected&quot;:&quot;&quot;}>${b}</option>`).join(&quot;&quot;)}</select><button type=&quot;button&quot; class=&quot;x&quot; data-del aria-label=&quot;Quitar ${esc(g.n)}&quot;>×</button>${va?`<div class=&quot;gx&quot;><label>Mínimo<input data-k=&quot;min&quot; type=&quot;number&quot; inputmode=&quot;decimal&quot; min=&quot;0&quot; step=&quot;any&quot; value=&quot;${esc(g.min)}&quot;></label><span data-gm></span></div>`:&quot;&quot;}</div>`};
   const f=P.g.map(fila);$(&quot;gastos&quot;).innerHTML=f.filter((_,k)=>P.g[k].r!==&quot;ev&quot;).join(&quot;&quot;);$(&quot;gastosE&quot;).innerHTML=f.filter((_,k)=>P.g[k].r===&quot;ev&quot;).join(&quot;&quot;);
 }
-function pintarTodo(){puerto(P);for(const k of [...TXT,...NUM])$(k).value=P[k]??&quot;&quot;;$(&quot;ben&quot;).checked=!!P.ben;$(&quot;masC&quot;).open=[&quot;oc&quot;,&quot;expo&quot;,&quot;impo&quot;,&quot;desp&quot;,&quot;proc&quot;,&quot;adu&quot;,&quot;tran&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;].some(k=>P[k]);$(&quot;masE&quot;).open=P.g.some(g=>g.r===&quot;ev&quot;&amp;&amp;N(g.m));pintarItems();pintarGastos();render()}
+function pintarTodo(){puerto(P);for(const k of [...TXT,...NUM])$(k).value=P[k]??&quot;&quot;;$(&quot;ben&quot;).checked=!!P.ben;$(&quot;masE&quot;).open=P.g.some(g=>g.r===&quot;ev&quot;&amp;&amp;N(g.m));autoCod();pintarItems();pintarGastos();render()}
 function render(){
+  if(criterio()){for(const k of[&quot;carga&quot;,&quot;fcot&quot;,&quot;marg&quot;,&quot;fee&quot;])if($(k)!==document.activeElement)$(k).value=P[k]??&quot;&quot;;if(!document.activeElement.closest(&quot;[data-g]&quot;))pintarGastos()}
   const r=R=calc(P), tc=N(P.tc), cli=r.cli, uno=P.it.length===1&amp;&amp;N(P.it[0].qty)>0, q=uno?N(P.it[0].qty):0;
+  pintarRev(r);
   numerar();$(&quot;nroB&quot;).textContent=&quot;#&quot;+meta.num;if(document.activeElement!==$(&quot;num&quot;))$(&quot;num&quot;).value=meta.num;
   $(&quot;ban&quot;).hidden=!(meta.gu||meta.de);$(&quot;banT&quot;).innerHTML=meta.gu?`Editando el presupuesto <b>${esc(meta.num)}</b>${meta.fe?&quot; · enviado el &quot;+new Date(meta.fe).toLocaleDateString(&quot;es-AR&quot;):&quot;&quot;}${sucio?&quot; · con cambios sin guardar&quot;:&quot;&quot;}`:`Presupuesto nuevo, copiado de <b>${esc(meta.de||&quot;&quot;)}</b>`; $(&quot;cliN&quot;).readOnly=!!meta.gu; $(&quot;cliT&quot;).textContent=meta.gu?&quot;Está guardado en la ficha de este cliente. Para otro cliente, copialo desde «Importar desde presupuesto guardado».&quot;:cliente?&quot;Está en el CRM.&quot;:P.cliN.trim()?&quot;Cliente nuevo: al guardar se crea la ficha.&quot;:&quot;&quot;; $(&quot;impo&quot;).placeholder=cli?(P.cliN||&quot;El cliente&quot;):&quot;Enlace&quot;;
   $(&quot;lcx&quot;).hidden=P.mon===&quot;USD&quot;; $(&quot;monN&quot;).textContent=P.mon;
@@ -735,7 +752,7 @@ function render(){
   $(&quot;tarL&quot;).textContent=P.modo===&quot;Aéreo&quot;?&quot;O tarifa (USD por kg)&quot;:&quot;O tarifa (USD por m³ o tonelada)&quot;;
   $(&quot;margL&quot;).textContent=cli?&quot;Servicio, sobre el costo&quot;:&quot;Margen sobre el costo&quot;; $(&quot;margT&quot;).textContent=r.ganE>0?&quot;Te quedan &quot;+fU(r.ganE)+&quot;, el &quot;+nf(r.ganE/r.neto*100,1)+&quot;% del precio sin IVA.&quot;:&quot;&quot;;
   const cour=r.V>0&amp;&amp;r.V<=3000&amp;&amp;r.kg>0&amp;&amp;Math.max(r.kg,r.m3*200)<=50; $(&quot;cour&quot;).hidden=!cour;
-  $(&quot;cour&quot;).textContent=&quot;Por valor y peso podría entrar por courier (hasta USD 3.000 y 50 kg, sin permisos especiales). Tiene otra cuenta: consultalo con Gaby.&quot;;
+  $(&quot;cour&quot;).textContent=&quot;Por valor y peso podría entrar por courier (hasta USD 3.000 y 50 kg, sin permisos especiales). &quot;+(cu=>cu?&quot;Saldría cerca de &quot;+fU(r.V*(1+N(cu.tasa)/100)+Math.max(r.kg,r.m3*1e6/N(cu.div))*N(cu.kg)+N(cu.fijo))+&quot; en total, sin el servicio de Enlace.&quot;:&quot;Tiene otra cuenta: consultalo con Gaby.&quot;)(cri.cou);
   const fob=r.V+r.gor,ex=YAF.includes(P.inc);
   $(&quot;cad&quot;).innerHTML=(ex?[[&quot;Valor &quot;+P.inc,r.V]]:[[&quot;FOB&quot;,fob],[&quot;+ flete = CPT&quot;,fob+r.fad]]).concat(r.seg?[[&quot;+ seguro&quot;,r.seg]]:[],r.aj?[[&quot;Ajustes&quot;,r.aj]]:[]).map(x=>`<span>${x[0]}<b>${fU(x[1])}</b></span>`).join(&quot;&quot;)+`<span class=&quot;ult&quot;>Valor en aduana (CIF)<b>${fU(r.cif)}</b></span>`;
   $(&quot;lcar&quot;).hidden=P.modo!==&quot;Marítimo&quot;; $(&quot;carT&quot;).textContent={completo:&quot;Se paga la terminal portuaria.&quot;,compartido:&quot;Va a un depósito fiscal que separa la carga. Cobra por peso o volumen.&quot;}[P.carga]||&quot;Define si se paga terminal o depósito fiscal.&quot;;
@@ -763,7 +780,7 @@ function render(){
   $(&quot;tD&quot;).tBodies[0].innerHTML=F(ex?&quot;Valor &quot;+P.inc:&quot;FOB&quot;,fob)+(ex?&quot;&quot;:F(&quot;Flete&quot;,r.fad)+F(&quot;CPT&quot;,fob+r.fad))+F(&quot;Seguro&quot;,r.seg)+(r.aj?F(&quot;Ajustes&quot;,r.aj):&quot;&quot;)+F(&quot;Valor en aduana (CIF)&quot;,r.cif,&quot;hi&quot;)+F(&quot;Derecho de importación&quot;,r.di)+F(&quot;Tasa de estadística&quot;,r.te,&quot;&quot;,r.topeado?&quot;Con el tope por operación&quot;:&quot;&quot;)+F(&quot;Arancel SIM&quot;,r.sim)+F(&quot;Base para el IVA&quot;,r.b)+F(&quot;IVA&quot;,r.iva,&quot;cr&quot;)+F(&quot;IVA adicional&quot;,r.ivaa,&quot;cr&quot;)+F(&quot;Percepción de Ganancias&quot;,r.gan,&quot;cr&quot;)+F(&quot;Percepción de Ingresos Brutos&quot;,r.iibb,&quot;cr&quot;)+F(&quot;Total a pagar en la aduana&quot;,r.vep,&quot;hi&quot;);
   $(&quot;xProd&quot;).hidden=P.it.length<2;
   $(&quot;tP&quot;).tBodies[0].innerHTML=r.its.map((i,k)=>`<tr><td>${esc(i.d||&quot;Producto &quot;+(k+1))}</td><td>${N(i.qty)?fU(i.costo/N(i.qty)):&quot;-&quot;}</td><td>${N(i.qty)?fU(i.neto/N(i.qty)):&quot;-&quot;}</td></tr>`).join(&quot;&quot;);
-  const f=faltan(r); $(&quot;falS&quot;).textContent=f.length?&quot;Falta completar (&quot;+f.length+&quot;)&quot;:&quot;Está todo cargado&quot;;$(&quot;falta&quot;).innerHTML=f.length?`<ul class=&quot;falta&quot;>${f.map(x=>`<li>${x}</li>`).join(&quot;&quot;)}</ul>`:'<p class=&quot;ok&quot;>Que Gaby confirme códigos e impuestos.</p>';
+  const f=faltan(r); $(&quot;falS&quot;).textContent=f.length?&quot;⚠ Antes de mandarlo, falta (&quot;+f.length+&quot;)&quot;:&quot;✓ Listo para mandar&quot;;$(&quot;falta&quot;).innerHTML=f.length?`<ul class=&quot;falta&quot;>${f.map(x=>`<li><button type=&quot;button&quot; data-f>${x}</button></li>`).join(&quot;&quot;)}</ul>`:'<p class=&quot;ok&quot;>Está todo completo. Ya podés exportar el PDF.</p>';
   try{localStorage.setItem(KEY,JSON.stringify({P,cliente,meta,sucio}))}catch(e){}
 }
 function faltan(r){
@@ -771,7 +788,7 @@ function faltan(r){
   if(v) f.push(&quot;Hay un producto sin cantidad o sin precio.&quot;);
   if(P.mon!==&quot;USD&quot;&amp;&amp;!N(P.cx)) f.push(&quot;Falta el cambio de &quot;+P.mon+&quot; a dólares.&quot;);
   if(!N(P.tc)) f.push(&quot;Falta el dólar.&quot;);
-  if(P.it.some(i=>!String(i.ncm).trim())) f.push(&quot;Falta el código de aduana.&quot;);
+  if(P.it.some(i=>!String(i.ncm).trim())) f.push(&quot;Falta el código de aduana.&quot;); const sc=P.it.filter(i=>String(i.ncm).trim()&amp;&amp;!i.ok).length;if(sc&amp;&amp;!meta.gu) f.push(sc===1?&quot;Falta que Gaby confirme un código de aduana.&quot;:&quot;Falta que Gaby confirme &quot;+sc+&quot; códigos de aduana.&quot;);
   if(P.it.some(i=>String(i.die).trim()===&quot;&quot;&amp;&amp;!i.merc)) f.push(&quot;Falta el derecho de importación (si es cero, poné 0).&quot;);
   if(P.it.length>1&amp;&amp;r.porValor&amp;&amp;P.pro!==&quot;v&quot;) f.push(&quot;A un producto le falta el dato para repartir: se repartió por valor.&quot;);
   if(!YAF.includes(P.inc)&amp;&amp;!r.flete) f.push(&quot;Falta el flete.&quot;);
@@ -784,19 +801,181 @@ function faltan(r){
   if(!r.wm&amp;&amp;P.g.some(x=>(x.mo===&quot;WM&quot;||x.mo===&quot;WMP&quot;)&amp;&amp;N(x.m))) f.push(&quot;Falta el peso o el volumen para calcular el depósito fiscal.&quot;);
   if(!r.gs) f.push(&quot;No hay gastos en destino cargados.&quot;);
   if(!N(P.marg)&amp;&amp;!N(P.fee)) f.push(&quot;Enlace no está ganando nada: falta el margen o el monto fijo.&quot;);
-  if(P.it.some(i=>i.av)) f.push(&quot;Hay un producto con permisos o avisos para revisar.&quot;);
+  if(P.it.some(i=>i.av&amp;&amp;!i.ok)) f.push(&quot;Hay un producto con permisos o avisos para revisar.&quot;);
   return f;
 }
 const cambio=()=>{sucio=true;render()};
+
+// ── Criterio de Gaby: tarifas, gastos y margen por tipo de carga, y los códigos que ya confirmó ──
+// Los valores están en la base, no en este archivo, que es público. Nunca pisa lo escrito a mano.
+let cri={};
+const claveG=p=>p.modo===&quot;Marítimo&quot;?&quot;Marítimo|&quot;+(p.carga||&quot;completo&quot;):p.modo;
+// Capacidad útil de cada contenedor: m³ y toneladas.
+const CONT=[[&quot;de 20 pies&quot;,&quot;c20&quot;,28,24],[&quot;de 40 pies&quot;,&quot;c40&quot;,58,26],[&quot;de 40 pies alto&quot;,&quot;c40h&quot;,68,26]];
+function mejorCont(r){const t=cri.tar||{};let m=null;for(const[n,k,v,tn]of CONT){if(!(N(t[k])>0))continue;const c=Math.max(1,Math.ceil(Math.max(r.m3/v,r.kg/1000/tn))),u=c*N(t[k]);if(!m||u<m.u)m={u,c,n}}return m}
+function criterio(){
+  if(meta.gu||!cri.g&amp;&amp;!cri.tar&amp;&amp;!cri.marg)return false;
+  const a=P.au=P.au||{},r=calc(P),t=cri.tar||{},antesJ=JSON.stringify([P.carga,P.fcot,P.marg,P.fee,P.g]),pon=(k,v)=>{if(tocado.has(k)||!(String(P[k]??&quot;&quot;)===&quot;&quot;||a[k]!==undefined&amp;&amp;String(P[k])===String(a[k])))return;P[k]=a[k]=v};
+  const lcl=N(t.lcl)*r.cob,fc=mejorCont(r);
+  if(P.modo===&quot;Marítimo&quot;&amp;&amp;r.cob>0&amp;&amp;lcl&amp;&amp;fc)pon(&quot;carga&quot;,fc.u<=lcl?&quot;completo&quot;:&quot;compartido&quot;);
+  a.txt=&quot;&quot;;
+  if(!YAF.includes(P.inc)&amp;&amp;!N(P.tar)){let v=&quot;&quot;;
+    if(r.cob>0&amp;&amp;P.modo===&quot;Aéreo&quot;&amp;&amp;N(t.aer)){const q=Math.max(r.cob,N(t.aerMin));v=q*N(t.aer);a.txt=`${nr(q,1)} kg × USD ${nr(t.aer)}`}
+    else if(r.cob>0&amp;&amp;P.modo===&quot;Marítimo&quot;&amp;&amp;P.carga===&quot;compartido&quot;&amp;&amp;lcl){v=lcl;a.txt=`${nr(r.cob)} m³ o toneladas × USD ${nr(t.lcl)}`}
+    else if(r.cob>0&amp;&amp;P.modo===&quot;Marítimo&quot;&amp;&amp;P.carga===&quot;completo&quot;&amp;&amp;fc){v=fc.u;a.txt=`${fc.c} contenedor${fc.c>1?&quot;es&quot;:&quot;&quot;} ${fc.n}`}
+    pon(&quot;fcot&quot;,v===&quot;&quot;?&quot;&quot;:+v.toFixed(2));if(String(P.fcot)!==String(a.fcot))a.txt=&quot;&quot;}
+  puerto(P);
+  const k=claveG(P),g=cri.g||{},l=g[k]||g[&quot;Marítimo|completo&quot;];a.pre=!g[k]&amp;&amp;!!l;a.con=!!l;
+  if(l){for(const x of P.g){if(!x._a)continue;const c=l.find(c=>x.r===&quot;puerto&quot;?c.r===&quot;puerto&quot;:norm(c.n)===norm(x.n)&amp;&amp;(c.r===&quot;ev&quot;)===(x.r===&quot;ev&quot;));
+      if(x.r===&quot;puerto&quot;&amp;&amp;a.pre)Object.assign(x,{m:&quot;&quot;,min:&quot;&quot;});else if(c)Object.assign(x,{m:c.m,mo:c.mo,min:c.min??&quot;&quot;,i:c.i||0});else if(x.r!==&quot;puerto&quot;)x.m=&quot;&quot;}
+    for(const c of l)if(c.r!==&quot;puerto&quot;&amp;&amp;N(c.m)&amp;&amp;!P.g.some(x=>norm(x.n)===norm(c.n)&amp;&amp;(c.r===&quot;ev&quot;)===(x.r===&quot;ev&quot;)))P.g.push(gas(c.n,{m:c.m,mo:c.mo,min:c.min??&quot;&quot;,i:c.i||0,...(c.r?{r:c.r}:{})}))}
+  // Depósito fiscal aéreo: tarifa fija por rango de peso, hasta 7 días.
+  const x=P.g.find(x=>x.r===&quot;puerto&quot;&amp;&amp;x._a),tc=cri.tca&amp;&amp;cri.tca.t;a.tca=false;
+  if(P.modo===&quot;Aéreo&quot;&amp;&amp;!g[k]&amp;&amp;x&amp;&amp;tc&amp;&amp;r.cob>0){const f=tc.find(f=>f[0]===null||r.cob<=f[0]);if(f){Object.assign(x,{m:f[1],mo:&quot;USD&quot;,min:&quot;&quot;,i:0});a.tca=true}}
+  for(const c of[&quot;marg&quot;,&quot;fee&quot;]){const v=(cri[c]||{})[P.quien];if(v!==undefined)pon(c,v)}
+  return antesJ!==JSON.stringify([P.carga,P.fcot,P.marg,P.fee,P.g])}
+function guardarCri(){const g=P.g.filter(x=>N(x.m)||x.r===&quot;puerto&quot;).map(x=>({n:x.n,m:x.m,mo:x.mo||&quot;USD&quot;,min:x.min||&quot;&quot;,i:x.i===true?21:x.i||0,...(x.r?{r:x.r}:{})})),s={g:{[claveG(P)]:g},marg:{[P.quien]:P.marg},fee:{[P.quien]:P.fee}};
+  if(N(P.tar)&amp;&amp;P.modo===&quot;Aéreo&quot;)s.tar={aer:N(P.tar)};else if(N(P.tar)&amp;&amp;P.carga===&quot;compartido&quot;)s.tar={lcl:N(P.tar)};
+  mandarCri(s);$(&quot;crT&quot;).textContent=&quot;Guardando…&quot;}
+function mandarCri(s){for(const k in s)cri[k]={...cri[k],...s[k]};if(pad)pad.postMessage({tipo:&quot;enl-criterio-set&quot;,set:s},&quot;*&quot;)}
+$(&quot;bMg&quot;).onclick=()=>{mandarCri({marg:{[P.quien]:P.marg},fee:{[P.quien]:P.fee}});render()};
+$(&quot;bCr&quot;).onclick=()=>{if(P.modo===&quot;Marítimo&quot;&amp;&amp;!P.carga){$(&quot;crT&quot;).textContent=&quot;Primero elegí si el contenedor es completo o compartido.&quot;;return}guardarCri()};
+
+// ── Código de aduana solo: primero lo que Gaby ya confirmó, después el código de la proforma o el sugerido al leerla ──
+const cand=new WeakMap(),abierto=new WeakSet(),pedidos=new Map();let nPed=0;
+const PCT=[&quot;die&quot;,&quot;te&quot;,&quot;iva&quot;,&quot;ivaa&quot;,&quot;gan&quot;,&quot;iibb&quot;],dig=s=>String(s||&quot;&quot;).replace(/\D/g,&quot;&quot;);
+const avisoDe=x=>[x.aviso,x.se?&quot;Pide seguridad eléctrica.&quot;:&quot;&quot;,x.du?&quot;Puede tener antidumping: revisar según el origen.&quot;:&quot;&quot;].filter(Boolean).join(&quot; &quot;);
+function ponCod(i,x,ok){i.ncm=x.sim;for(const c of PCT)i[c]=N(x[c]);i.nd=String(x.d||&quot;&quot;).split(&quot; > &quot;).slice(-2).join(&quot; · &quot;);i.av=avisoDe(x);i.ok=!!ok}
+function pedirCod(i,q,m){if(!pad)return;const n=++nPed;pedidos.set(n,{i,q,m});pad.postMessage({tipo:&quot;enl-ncm&quot;,q,k:-1,au:n},&quot;*&quot;)}
+function autoCod(){
+  if(meta.gu||!pad)return;
+  for(const i of P.it){if(i.ok||!i.d||i.qa===i.d)continue;i.qa=i.d;
+    const y=(cri.ncm||{})[norm(i.d)];if(y){for(const c of[&quot;ncm&quot;,&quot;nd&quot;,&quot;av&quot;,...PCT])if(y[c]!==undefined)i[c]=y[c];i.ok=true;i.vi=y.f||&quot;&quot;;continue}
+    const h=dig(i.ncm)||dig(i.hsg);if(h.length>=11&amp;&amp;String(i.die)!==&quot;&quot;)continue;
+    if(h.length>=4)pedirCod(i,h.slice(0,Math.min(h.length,8)),&quot;auto&quot;);
+    else{const w=norm(i.d).split(&quot; &quot;).filter(x=>x.length>3).slice(0,2).join(&quot; &quot;);if(w)pedirCod(i,w.replace(/s\b/g,&quot;&quot;),&quot;palabra&quot;)}}}
+function llegoCod({au,rows,error}){const p=pedidos.get(au);pedidos.delete(au);if(!p||!P.it.includes(p.i))return;const{i,q,m}=p;rows=rows||[];
+  if(m===&quot;auto&quot;&amp;&amp;!rows.length&amp;&amp;!error&amp;&amp;q.length>4)return pedirCod(i,q.length>6?q.slice(0,6):q.slice(0,4),&quot;auto&quot;);
+  cand.set(i,{rows,error});
+  // Si el código tiene varias aperturas, provisoriamente va la de derecho más alto: el presupuesto no queda corto.
+  // A igual derecho, el que nombra el producto; si ninguno lo nombra, el general («Los demás»).
+  if(m===&quot;auto&quot;&amp;&amp;rows.length){const w=norm(i.d).split(&quot; &quot;).filter(x=>x.length>3).map(x=>x.replace(/s$/,&quot;&quot;)),pt=x=>{const u=String(x.d||&quot;&quot;).split(&quot; > &quot;).slice(-2).map(norm);return N(x.die)*100+w.filter(y=>u.join(&quot; &quot;).includes(y)).length*10+u.filter(y=>/^l[oa]s demas/.test(y)).length*4};
+    ponCod(i,rows.reduce((a,b)=>pt(b)>pt(a)?b:a),false);i.no=rows.length;pintarItems()}
+  render()}
+function confirmar(i){i.ok=true;abierto.delete(i);if(i.d)mandarCri({ncm:{[norm(i.d)]:{d:i.d,ncm:i.ncm,nd:i.nd||&quot;&quot;,av:i.av||&quot;&quot;,...Object.fromEntries(PCT.map(c=>[c,i[c]])),f:hoy()}}})}
+function pintarRev(r){
+  document.querySelectorAll(&quot;#items .rv&quot;).forEach(w=>{const i=P.it[w.dataset.r];if(!i||w.contains(document.activeElement)&amp;&amp;document.activeElement.tagName===&quot;INPUT&quot;)return;
+    const c=cand.get(i)||{},ab=abierto.has(i)||(!i.ncm&amp;&amp;(c.rows||[]).length>0),va=i.ncm&amp;&amp;String(i.die)!==&quot;&quot;;
+    w.innerHTML=`<div class=&quot;l&quot;><div><span class=&quot;lb&quot;>Código de aduana</span><div class=&quot;cd&quot;>${i.ncm?`<b>${esc(i.ncm)}</b>${va?` · paga ${nr(i.die)}% de derecho`:&quot;&quot;}${i.nd?`<small>${esc(i.nd)}</small>`:&quot;&quot;}`:i.d?&quot;Todavía sin código&quot;:&quot;Aparece solo cuando pongas qué es&quot;}</div></div>
+      <div class=&quot;bt&quot;>${i.ok?'<span class=&quot;ok&quot; style=&quot;align-self:center&quot;>✓ Confirmado</span>':va?'<button type=&quot;button&quot; class=&quot;si&quot; data-rc>✓ Está bien</button>':&quot;&quot;}${i.d||i.ncm?`<button type=&quot;button&quot; data-ro>${ab?&quot;Cerrar&quot;:i.ncm?&quot;Cambiar&quot;:&quot;Elegir&quot;}</button>`:&quot;&quot;}</div></div>
+      ${va&amp;&amp;!i.ok?'<p class=&quot;avi&quot;>Es una sugerencia: que la mire Gaby. Cuando toquen «Está bien», queda guardado para la próxima.</p>':&quot;&quot;}${i.av?`<p class=&quot;avi&quot;>${esc(i.av)}</p>`:&quot;&quot;}
+      ${ab?`<div class=&quot;op&quot;><div class=&quot;bq&quot;><input type=&quot;text&quot; aria-label=&quot;Buscar código de ${esc(i.d)}&quot; placeholder=&quot;Escribí qué es o el código&quot;><button type=&quot;button&quot; data-rb>Buscar</button></div><div class=&quot;nres&quot;>${c.esp?&quot;<p>Buscando…</p>&quot;:c.error?`<p>${esc(c.error)}</p>`:(c.rows||[]).map((y,j)=>`<button type=&quot;button&quot; data-re=&quot;${j}&quot;><b>${esc(y.sim)} · derecho ${esc(y.die)}% · IVA ${esc(y.iva)}%</b>${esc(y.d)}</button>`).join(&quot;&quot;)||&quot;<p>No hay resultados. Probá con otra palabra.</p>&quot;}</div></div>`:&quot;&quot;}`});
+  const cm=k=>String((cri[k]||{})[P.quien]??&quot;&quot;)===String(P[k]??&quot;&quot;),a=P.au||{},ya=YAF.includes(P.inc);$(&quot;bMg&quot;).hidden=!!meta.gu||!(N(P.marg)||N(P.fee))||cm(&quot;marg&quot;)&amp;&amp;cm(&quot;fee&quot;);
+  $(&quot;fcT&quot;).textContent=ya?&quot;Ya está incluido en el precio de fábrica (&quot;+P.inc+&quot;).&quot;:!meta.gu&amp;&amp;a.txt?&quot;Estimado: &quot;+a.txt+&quot;. Si tenés la cotización real, escribila acá.&quot;:&quot;El que cotizó el transporte.&quot;;
+  $(&quot;gaT&quot;).innerHTML=`<b>${fU(r.gs)}</b>${meta.gu?&quot;&quot;:a.con?a.pre?&quot; · Calculados como contenedor completo, porque faltan los de este tipo de viaje.&quot;+(a.tca?&quot; El depósito aéreo es el de &quot;+esc(cri.tca.f)+&quot;.&quot;:&quot;&quot;):&quot; · Calculados con los valores de Gaby.&quot;:r.gs?&quot;&quot;:&quot; · Todavía no hay gastos cargados.&quot;}`}
+$(&quot;items&quot;).addEventListener(&quot;click&quot;,e=>{const b=e.target.closest(&quot;button&quot;),w=b&amp;&amp;b.closest(&quot;.rv&quot;);if(!w)return;const i=P.it[w.dataset.r];
+  if(&quot;rc&quot; in b.dataset){confirmar(i);cambio()}
+  else if(&quot;re&quot; in b.dataset){ponCod(i,cand.get(i).rows[b.dataset.re],true);confirmar(i);cand.delete(i);pintarItems();cambio()}
+  else if(&quot;rb&quot; in b.dataset){const q=w.querySelector(&quot;input&quot;).value.trim();if(q.length<3)return;abierto.add(i);cand.set(i,{esp:1});b.focus();pedirCod(i,q,&quot;mano&quot;);render()}
+  else if(&quot;ro&quot; in b.dataset){const c=cand.get(i);if(abierto.has(i)||!i.ncm&amp;&amp;c&amp;&amp;(c.rows||[]).length){abierto.delete(i);if(!i.ncm)cand.delete(i)}else{abierto.add(i);const h=dig(i.ncm).slice(0,6);if(!c&amp;&amp;h.length>=4){cand.set(i,{esp:1});pedirCod(i,h,&quot;mano&quot;)}}render()}});
+$(&quot;items&quot;).addEventListener(&quot;keydown&quot;,e=>{if(e.key===&quot;Enter&quot;&amp;&amp;e.target.closest(&quot;.bq&quot;)){e.preventDefault();e.target.nextElementSibling.click()}});
+// Escrito a mano: al salir del campo se busca el código.
+$(&quot;items&quot;).addEventListener(&quot;change&quot;,e=>{if(e.target.dataset.k===&quot;d&quot;){autoCod();render()}});
+// Lleva al campo que falta, abriendo lo que esté cerrado.
+function ir(s){const e=document.querySelector(s);if(!e)return;for(let p=e.closest(&quot;details&quot;);p;p=p.parentElement.closest(&quot;details&quot;))p.open=true;e.scrollIntoView({block:&quot;center&quot;});e.focus({preventScroll:true})}
+const IR=[[/^Falta el cliente/,&quot;#cliN&quot;],[/cantidad o sin precio/,()=>{const k=P.it.findIndex(i=>!(N(i.qty)>0&amp;&amp;N(i.pu)>0));return `[data-i=&quot;${k}&quot;] [data-k=${N(P.it[k].qty)>0?&quot;pu&quot;:&quot;qty&quot;}]`}],[/cambio de/,&quot;#cx&quot;],[/^Falta el dólar/,&quot;#tc&quot;],[/confirme/,()=>`[data-r=&quot;${P.it.findIndex(i=>i.ncm&amp;&amp;!i.ok)}&quot;] button`],[/código de aduana/,()=>`[data-r=&quot;${P.it.findIndex(i=>!i.ncm)}&quot;] button`],[/permisos/,()=>`[data-r=&quot;${P.it.findIndex(i=>i.av)}&quot;] button`],[/derecho/,()=>`[data-i=&quot;${P.it.findIndex(i=>String(i.die).trim()===&quot;&quot;&amp;&amp;!i.merc)}&quot;] [data-k=die]`],[/^Falta el flete/,&quot;#fcot&quot;],[/deducir/,&quot;#ajD&quot;],[/completo o compartido/,&quot;#carga&quot;],[/^Falta el costo de/,()=>`[data-g=&quot;${P.g.findIndex(x=>x.r===&quot;puerto&quot;)}&quot;] [data-k=m]`],[/despachante/,()=>`[data-g=&quot;${P.g.findIndex(x=>/despachante/i.test(x.n))}&quot;] [data-k=m]`],[/peso o el volumen/,'[data-i=&quot;0&quot;] [data-k=kg]'],[/gastos en destino/,'[data-g=&quot;0&quot;] [data-k=m]'],[/ganando/,&quot;#marg&quot;]];
+$(&quot;falta&quot;).onclick=e=>{const b=e.target.closest(&quot;[data-f]&quot;);if(!b)return;const x=IR.find(x=>x[0].test(b.textContent));if(x)ir(typeof x[1]===&quot;function&quot;?x[1]():x[1])};
+
+// ── Asistente: se escribe o se dicta, y completa los mismos casilleros que se llenan a mano. Las cuentas las sigue haciendo calc() ──
+const AS={contacto:[&quot;cont&quot;,&quot;Contacto&quot;],cuit:[&quot;cuit&quot;,&quot;CUIT&quot;],direccion:[&quot;dir&quot;,&quot;Dirección&quot;],observaciones:[&quot;acla&quot;,&quot;Observaciones&quot;],validez:[&quot;vali&quot;,&quot;Validez&quot;],proveedor:[&quot;prov&quot;,&quot;Proveedor&quot;],origen:[&quot;pais&quot;,&quot;Origen&quot;],destino:[&quot;dest&quot;,&quot;Destino&quot;],factura:[&quot;fact&quot;,&quot;Factura&quot;],transporte:[&quot;modo&quot;,&quot;Cómo viaja&quot;],contenedor:[&quot;carga&quot;,&quot;Contenedor&quot;],quien_importa:[&quot;quien&quot;,&quot;Quién importa&quot;],incoterm:[&quot;inc&quot;,&quot;Incoterm&quot;],moneda:[&quot;mon&quot;,&quot;Moneda&quot;],
+  bultos:[&quot;bul&quot;,&quot;Bultos&quot;,1],cambio_moneda:[&quot;cx&quot;,&quot;Cambio a dólares&quot;,1],dolar:[&quot;tc&quot;,&quot;Dólar&quot;,1],flete:[&quot;fcot&quot;,&quot;Flete&quot;,1],gastos_origen:[&quot;gor&quot;,&quot;Gastos en origen&quot;,1],seguro_monto:[&quot;segf&quot;,&quot;Seguro&quot;,1],margen:[&quot;marg&quot;,&quot;Margen&quot;,1],monto_fijo:[&quot;fee&quot;,&quot;Monto fijo&quot;,1]};
+const ASI={producto_descripcion:[&quot;d&quot;,&quot;qué es&quot;],producto_cantidad:[&quot;qty&quot;,&quot;cantidad&quot;,1],producto_precio:[&quot;pu&quot;,&quot;precio&quot;,1],producto_kg:[&quot;kg&quot;,&quot;peso&quot;,1],producto_m3:[&quot;m3&quot;,&quot;volumen&quot;,1]};
+let asN=0,asP=null,asH=[],asEsp=null,asCli=null;
+const asVe=(k,v)=>v===&quot;&quot;||v==null?&quot;vacío&quot;:({modo:{},carga:{completo:&quot;Completo&quot;,compartido:&quot;Compartido&quot;},quien:{enlace:&quot;Enlace&quot;,cliente:&quot;El cliente&quot;}}[k]||{})[v]||(isFinite(v)?nr(v,4):String(v));
+const asDi=(h,c=&quot;&quot;)=>{const d=document.createElement(&quot;div&quot;);d.className=c;d.innerHTML=h;$(&quot;asL&quot;).append(d);$(&quot;asL&quot;).scrollTop=1e6;return d};
+// Lo mínimo para entender el pedido. No viajan el nombre, el contacto ni el CUIT del cliente.
+function asEstado(){const r=R,o={},k2=x=>+x.toFixed(2);for(const c in AS){if([&quot;cuit&quot;,&quot;contacto&quot;,&quot;direccion&quot;].includes(c))continue;const v=P[AS[c][0]];if(v!==&quot;&quot;&amp;&amp;v!=null)o[c]=v}
+  o.productos=P.it.map((i,k)=>({n:k+1,descripcion:i.d,cantidad:i.qty,precio:i.pu,kg:i.kg,m3:i.m3,codigo:i.ncm,confirmado:!!i.ok,derecho:i.die,iva:i.iva,aviso:i.av||undefined}));
+  o.gastos=P.g.map(x=>({nombre:x.n,valor:x.m,unidad:{CIF:&quot;% del CIF&quot;,WM:&quot;USD por m3 o tonelada&quot;,WMP:&quot;pesos por m3 o tonelada&quot;,ARS:&quot;pesos&quot;}[x.mo]||&quot;USD&quot;,eventual:x.r===&quot;ev&quot;||undefined}));
+  o.cuentas={mercaderia:k2(r.V),flete:k2(r.flete),seguro:k2(r.seg),valor_en_aduana:k2(r.cif),derecho:k2(r.di),tasa_estadistica:k2(r.te),iva_aduana:k2(r.iva),percepciones:k2(r.ivaa+r.gan+r.iibb),gastos_argentina:k2(r.gs),costo_real:k2(r.costo),ganancia_enlace:k2(r.ganE),[r.cli?&quot;total_que_desembolsa_el_cliente&quot;:&quot;precio_final_con_iva&quot;]:k2(r.final)};
+  o.falta=faltan(r);o.hay_cliente=!!P.cliN;return o}
+const asTot=()=>R&amp;&amp;R.V>0?R.final:0;
+function asAplicar(cs){
+  const he=[],mal=[],un=[],num=v=>{const x=Number(v);return String(v).trim()!==&quot;&quot;&amp;&amp;isFinite(x)&amp;&amp;x>=0?x:null},an=asTot();
+  const pone=(o,k,v,n,tk)=>{const a=o[k]??&quot;&quot;;if(String(a)===String(v))return;o[k]=v;const ya=tk&amp;&amp;tocado.has(tk);if(tk)tocado.add(tk);he.push([n,asVe(k,a),asVe(k,v)]);un.push(()=>{if(String(o[k])!==String(v))return;o[k]=a;if(tk&amp;&amp;!ya)tocado.delete(tk)})};
+  const quita=[],base=P.it.length;
+  for(const c of cs){const v=c.valor,A=AS[c.campo],I=ASI[c.campo];
+    if(A){let[k,n,nu]=A,x=nu?num(v):v;
+      if(nu&amp;&amp;x===null){mal.push(n);continue}
+      if(k===&quot;modo&quot;)x=[&quot;Marítimo&quot;,&quot;Aéreo&quot;,&quot;Terrestre&quot;].find(y=>norm(y)===norm(v));if(k===&quot;carga&quot;)x=[&quot;completo&quot;,&quot;compartido&quot;].find(y=>y===norm(v));if(k===&quot;quien&quot;)x=[&quot;enlace&quot;,&quot;cliente&quot;].find(y=>y===norm(v));
+      if(k===&quot;inc&quot;)x=[&quot;EXW&quot;,&quot;FOB&quot;,&quot;CFR&quot;,&quot;CIF&quot;,&quot;DAP&quot;,&quot;DDP&quot;].find(y=>y===v.toUpperCase());if(k===&quot;mon&quot;)x=[&quot;USD&quot;,&quot;EUR&quot;,&quot;CNY&quot;,&quot;BRL&quot;,&quot;JPY&quot;,&quot;CHF&quot;].find(y=>y===v.toUpperCase());
+      if(x===undefined||x===&quot;&quot;){mal.push(n);continue}
+      pone(P,k,x,n,k);if(k===&quot;tc&quot;)pone(P,&quot;tcf&quot;,hoy(),&quot;Fecha del dólar&quot;,&quot;tcf&quot;);
+    }else if(c.campo===&quot;gasto&quot;){const x=num(v),q=norm(c.nombre);if(x===null||!q){mal.push(c.nombre||&quot;Gasto&quot;);continue}
+      let g=P.g.find(y=>norm(y.n)===q)||(l=>l.length===1?l[0]:null)(P.g.filter(y=>norm(y.n).includes(q)));
+      if(!g){g=gas(c.nombre,{_a:0});P.g.push(g);un.push(()=>{const k=P.g.indexOf(g);if(k>=0)P.g.splice(k,1)})}
+      const a=g._a;pone(g,&quot;m&quot;,x,g.n+({CIF:&quot; (%)&quot;,WM:&quot; (USD por m³ o t)&quot;,WMP:&quot; (pesos por m³ o t)&quot;,ARS:&quot; (pesos)&quot;}[g.mo]||&quot;&quot;));g._a=0;un.push(()=>{g._a=a});
+    }else if(I||c.campo===&quot;producto_codigo&quot;||c.campo===&quot;producto_quitar&quot;){let j=(c.producto||1)-1;
+      if(c.campo===&quot;producto_quitar&quot;){if(P.it[j]&amp;&amp;j<base)quita.push(P.it[j]);continue}
+      // Uno nuevo solo si es el siguiente. Si el único que hay está vacío, se usa ese.
+      if(j===base&amp;&amp;base===1&amp;&amp;!P.it[0].d&amp;&amp;!N(P.it[0].qty)&amp;&amp;!N(P.it[0].pu))j=0;
+      if(j===P.it.length){const nv=itNuevo();P.it.push(nv);un.push(()=>{const k=P.it.indexOf(nv);if(k>=0&amp;&amp;P.it.length>1)P.it.splice(k,1)})}
+      const i=P.it[j];if(!i){mal.push(&quot;producto &quot;+(j+1));continue}
+      const et=P.it.length>1?&quot;Producto &quot;+(j+1)+&quot;, &quot;:&quot;&quot;,nom=x=>et?et+x:x[0].toUpperCase()+x.slice(1),cod=()=>{const a={};for(const k of[&quot;ncm&quot;,&quot;nd&quot;,&quot;av&quot;,&quot;ok&quot;,&quot;hsg&quot;,&quot;qa&quot;,&quot;no&quot;,...PCT])a[k]=i[k];un.push(()=>Object.assign(i,a))};
+      if(c.campo===&quot;producto_codigo&quot;){const h=dig(v).slice(0,8);if(h.length<4){mal.push(&quot;código&quot;);continue}cod();cand.delete(i);Object.assign(i,{ncm:&quot;&quot;,nd:&quot;&quot;,av:&quot;&quot;,ok:false,no:0,hsg:h,qa:i.d,die:&quot;&quot;});pedirCod(i,h,&quot;auto&quot;);he.push([nom(&quot;código de aduana&quot;),&quot;&quot;,&quot;buscando «&quot;+h+&quot;»: miralo en el producto y confirmalo&quot;])}
+      else{const x=I[2]?num(v):v;if(x===null||x===&quot;&quot;){mal.push(I[1]);continue}
+        if(I[0]===&quot;d&quot;&amp;&amp;i.d&amp;&amp;norm(i.d)!==norm(x)){cod();cand.delete(i);Object.assign(i,{ncm:&quot;&quot;,nd:&quot;&quot;,av:&quot;&quot;,ok:false,no:0,hsg:&quot;&quot;,qa:&quot;&quot;,die:&quot;&quot;})}
+        pone(i,I[0],x,nom(I[1]),&quot;it&quot;)}}}
+  for(const i of quita){const k=P.it.indexOf(i);if(k<0)continue;P.it.splice(k,1);he.push([i.d||&quot;Producto&quot;,&quot;&quot;,&quot;quitado&quot;]);let vacio=null;if(!P.it.length)P.it.push(vacio=itNuevo());un.push(()=>{if(vacio){const z=P.it.indexOf(vacio);if(z>=0)P.it.splice(z,1)}P.it.splice(k,0,i)})}
+  if(he.length){sucio=true;pintarTodo()}
+  return{he,mal,un,an}}
+function asMostrar(txt,cs){
+  const cl=cs.find(c=>c.campo===&quot;cliente&quot;);cs=cs.filter(c=>c!==cl);
+  if(cl){const q=norm(cl.valor),l=clis.filter(c=>norm(c.nombre)===q),m=l.length?l:clis.filter(c=>q&amp;&amp;norm(c.nombre).includes(q));
+    if(m.length!==1){asDi(m.length?`Hay ${m.length} clientes parecidos: ${m.slice(0,5).map(c=>esc(c.nombre)).join(&quot;, &quot;)}. ¿Cuál es?`:`No encontré a «${esc(cl.valor)}» en el CRM. Si es nuevo, escribilo en Razón social.`);return}
+    if(meta.gu||sucio&amp;&amp;!confirm(&quot;Hay un presupuesto abierto con cambios. ¿Abrir uno nuevo para &quot;+m[0].nombre+&quot;?&quot;)){if(meta.gu)asDi(&quot;Estás editando un presupuesto guardado. Tocá «Cancelar» arriba y pedímelo de nuevo.&quot;);return}
+    if(!sucio)abrir({cli:m[0]});else{sucio=false;abrir({cli:m[0]})}
+    // Lo demás espera a que baje la ficha, para no pisarse con la proforma.
+    if(cs.length){asDi(`Abrí a <b>${esc(m[0].nombre)}</b>. Traigo sus datos…`);const f=()=>{if(asCli!==f)return;asCli=null;asMostrar(txt,cs)};asCli=f;setTimeout(f,6000)}else asDi(`Abrí a <b>${esc(m[0].nombre)}</b> y traje lo que hay en su ficha.`);return}
+  const{he,mal,un,an}=asAplicar(cs),de=asTot();
+  const d=asDi(`${esc(txt||(he.length?&quot;Listo.&quot;:&quot;No cambié nada.&quot;))}${he.length?`<ul>${he.map(x=>`<li><b>${esc(x[0])}:</b> ${x[1]&amp;&amp;x[1]!==&quot;vacío&quot;?esc(x[1])+&quot; → &quot;:&quot;&quot;}${esc(x[2])}</li>`).join(&quot;&quot;)}</ul>`:&quot;&quot;}${mal.length?`<div>No pude cargar: ${esc(mal.join(&quot;, &quot;))}.</div>`:&quot;&quot;}${he.length&amp;&amp;de&amp;&amp;Math.abs(de-an)>.005?`<div class=&quot;pr&quot;>Precio final: ${an?fU(an)+&quot; → &quot;:&quot;&quot;}${fU(de)}</div>`:&quot;&quot;}`);
+  if(he.length){const p=P,b=document.createElement(&quot;button&quot;);b.type=&quot;button&quot;;b.className=&quot;un&quot;;b.textContent=&quot;↩ Deshacer&quot;;d.append(b);$(&quot;asL&quot;).scrollTop=1e6;b.onclick=()=>{b.remove();if(P!==p)return asDi(&quot;Ya abriste otro presupuesto: esto no se puede deshacer.&quot;);un.reverse().forEach(f=>f());pintarTodo();asDi(&quot;Deshecho: quedó como estaba.&quot;)}}}
+function asMandar(){const m=$(&quot;asT&quot;).value.trim();if(!m||asEsp)return;asPara();$(&quot;asT&quot;).value=&quot;&quot;;asDi(esc(m),&quot;yo&quot;);
+  // Lo que se puede contestar sin IA, no la usa.
+  if(/^(que|cuanto|algo)\b.*\bfalta/.test(norm(m))&amp;&amp;m.length<60){const f=faltan(R);asDi(f.length?`Falta esto:<ul>${f.map(x=>`<li>${esc(x)}</li>`).join(&quot;&quot;)}</ul>`:&quot;Está todo completo. Ya podés exportar el PDF.&quot;);return}
+  if(/^(deshacer|deshace|deshacelo|volve atras)( eso| lo ultimo)?$/.test(norm(m))){const b=[...document.querySelectorAll(&quot;#asL .un&quot;)].pop();if(b)b.click();else asDi(&quot;No hay nada para deshacer.&quot;);return}
+  if(!pad){asDi(&quot;El asistente anda dentro del CRM.&quot;);return}
+  if(asP!==P){asP=P;asH=[]}
+  const n=++asN;asEsp={n,m,p:P,d:asDi(&quot;Pensando…&quot;)};$(&quot;asS&quot;).disabled=true;asEsp.t=setTimeout(()=>asLlego({n,error:&quot;Tardó demasiado. Probá de nuevo.&quot;}),60000);
+  pad.postMessage({tipo:&quot;enl-asis&quot;,n,m,e:asEstado(),h:asH.slice(-3)},&quot;*&quot;)}
+function asLlego(d){const e=asEsp;if(!e||d.n!==e.n)return;asEsp=null;clearTimeout(e.t);e.d.remove();$(&quot;asS&quot;).disabled=false;
+  if(!d.ok){asDi(esc(d.error||&quot;No me salió. Probá de nuevo.&quot;));if(!$(&quot;asT&quot;).value)$(&quot;asT&quot;).value=e.m;return}
+  if(P!==e.p){asDi(&quot;Cambiaste de presupuesto mientras pensaba: no toqué nada. Pedímelo de nuevo.&quot;);return}
+  asH.push({q:e.m,r:d.respuesta||&quot;&quot;});asMostrar(d.respuesta,d.cambios||[])}
+// Dictado del navegador: gratis. El texto queda escrito para revisarlo antes de enviar.
+const Voz=window.SpeechRecognition||window.webkitSpeechRecognition;let voz=null;
+const asPara=()=>{if(voz){const v=voz;voz=null;v.onresult=null;v.stop()}$(&quot;asM&quot;).setAttribute(&quot;aria-pressed&quot;,&quot;false&quot;);$(&quot;asT&quot;).placeholder=&quot;Escribí o dictá qué completar&quot;};
+$(&quot;asM&quot;).hidden=!Voz;
+$(&quot;asM&quot;).onclick=()=>{if(voz)return asPara();const v=voz=new Voz(),b=$(&quot;asT&quot;).value.trim();v.lang=&quot;es-AR&quot;;v.continuous=true;v.interimResults=true;
+  v.onresult=e=>{$(&quot;asT&quot;).value=(b+&quot; &quot;+[...e.results].map(x=>x[0].transcript).join(&quot; &quot;)).replace(/\s+/g,&quot; &quot;).trim().slice(0,1500);$(&quot;asT&quot;).scrollTop=1e6};
+  v.onerror=e=>{if(voz!==v)return;asPara();if(e.error===&quot;not-allowed&quot;||e.error===&quot;service-not-allowed&quot;)asDi(&quot;El navegador no me deja usar el micrófono. Tocá el candado al lado de la dirección y permitilo.&quot;);else if(e.error===&quot;audio-capture&quot;)asDi(&quot;No encuentro un micrófono.&quot;);else if(e.error===&quot;network&quot;)asDi(&quot;El dictado necesita internet. Escribilo.&quot;)};
+  v.onend=()=>{if(voz===v)asPara()};$(&quot;asM&quot;).setAttribute(&quot;aria-pressed&quot;,&quot;true&quot;);$(&quot;asT&quot;).placeholder=&quot;Te escucho. Tocá 🎤 para cortar.&quot;;try{v.start()}catch(x){asPara()}};
+const asAbrir=a=>{$(&quot;asP&quot;).hidden=!a;$(&quot;asB&quot;).setAttribute(&quot;aria-expanded&quot;,String(a));if(!a){asPara();$(&quot;asB&quot;).focus();return}
+  if(!$(&quot;asL&quot;).children.length){const d=asDi(&quot;Decime qué completar. Por ejemplo:&quot;);for(const x of[&quot;Son 500 lámparas a 7 dólares, 400 kilos y 3 metros cúbicos&quot;,&quot;El flete me lo cotizaron a 900 y ponele 15 de margen&quot;,&quot;¿Qué me falta?&quot;]){const b=document.createElement(&quot;button&quot;);b.type=&quot;button&quot;;b.className=&quot;ej&quot;;b.textContent=x;b.onclick=()=>{$(&quot;asT&quot;).value=x;$(&quot;asT&quot;).focus()};d.append(b)}}
+  $(&quot;asT&quot;).focus()};
+$(&quot;asB&quot;).onclick=()=>asAbrir(true);$(&quot;asX&quot;).onclick=()=>asAbrir(false);$(&quot;asS&quot;).onclick=asMandar;
+$(&quot;asP&quot;).addEventListener(&quot;keydown&quot;,e=>{if(e.key===&quot;Escape&quot;)asAbrir(false);else if(e.target.id===&quot;asT&quot;&amp;&amp;e.key===&quot;Enter&quot;&amp;&amp;!e.shiftKey&amp;&amp;!e.isComposing){e.preventDefault();asMandar()}});
+
 // ── Eventos ──
 $(&quot;f&quot;).addEventListener(&quot;submit&quot;,e=>e.preventDefault());
 document.addEventListener(&quot;input&quot;,e=>{
   const t=e.target,k=t.dataset.k,v=t.type===&quot;checkbox&quot;?t.checked:t.value;
   const it=t.closest(&quot;[data-i]&quot;),g=t.closest(&quot;[data-g]&quot;);
-  if(it&amp;&amp;k){const i=P.it[it.dataset.i];i[k]=v;if(k===&quot;ncm&quot;&amp;&amp;i.av){i.av=&quot;&quot;;it.querySelector(&quot;.avi&quot;)?.remove()}}
-  else if(g&amp;&amp;k){const x=P.g[g.dataset.g];x[k]=v;if(k!==&quot;n&quot;){if(x.mo===&quot;CIF&quot;&amp;&amp;/despachante/i.test(x.n))recordar(&quot;desp&quot;,{m:x.m,min:x.min});else if(x.r===&quot;puerto&quot;&amp;&amp;x.pk===&quot;c&quot;)recordar(&quot;fiscal&quot;,{m:x.m,min:x.min,mo:x.mo})}if(k===&quot;mo&quot;){pintarGastos();document.querySelector(`[data-g=&quot;${g.dataset.g}&quot;] [data-k=mo]`).focus()}}
+  if(it&amp;&amp;k){const i=P.it[it.dataset.i];i[k]=v;if(k===&quot;ncm&quot;||PCT.includes(k)){i.ok=false;if(k===&quot;ncm&quot;)i.nd=&quot;&quot;}if(k===&quot;ncm&quot;&amp;&amp;i.av){i.av=&quot;&quot;;it.querySelector(&quot;.avi&quot;)?.remove()}}
+  else if(g&amp;&amp;k){const x=P.g[g.dataset.g];x[k]=v;if(k!==&quot;n&quot;){x._a=0;if(x.mo===&quot;CIF&quot;&amp;&amp;/despachante/i.test(x.n))recordar(&quot;desp&quot;,{m:x.m,min:x.min});else if(x.r===&quot;puerto&quot;&amp;&amp;x.pk===&quot;c&quot;)recordar(&quot;fiscal&quot;,{m:x.m,min:x.min,mo:x.mo})}if(k===&quot;mo&quot;){pintarGastos();document.querySelector(`[data-g=&quot;${g.dataset.g}&quot;] [data-k=mo]`).focus()}}
   else if(t.id===&quot;num&quot;){meta.num=v.trim();meta.mano=!!meta.num}
-  else if(t.id in P)P[t.id]=v; else return;
+  else if(t.id in P){P[t.id]=v;tocado.add(t.id)} else return;
+  if(it&amp;&amp;k)tocado.add(&quot;it&quot;);
   if(ZFT.includes(t.id))recordar(t.id,v);
   if(t.id===&quot;modo&quot;||t.id===&quot;carga&quot;){puerto(P);pintarGastos()}
   if(t.id===&quot;prov&quot;){const q=provs.find(q=>norm(q.nombre)===norm(v)&amp;&amp;norm(v));if(q&amp;&amp;q.pais)$(&quot;pais&quot;).value=P.pais=q.pais;if(q&amp;&amp;q.inc&amp;&amp;!P.it.some(i=>N(i.pu)))$(&quot;inc&quot;).value=P.inc=q.inc}
@@ -809,11 +988,8 @@ document.addEventListener(&quot;input&quot;,e=>{
 document.addEventListener(&quot;click&quot;,e=>{
   const b=e.target.closest(&quot;button&quot;);if(!b)return;const it=b.closest(&quot;[data-i]&quot;),g=b.closest(&quot;[data-g]&quot;);
   if(it&amp;&amp;&quot;del&quot; in b.dataset){P.it.splice(it.dataset.i,1);pintarItems();cambio()}
-  else if(it&amp;&amp;&quot;bus&quot; in b.dataset)buscar(+it.dataset.i);
-  else if(it&amp;&amp;&quot;ele&quot; in b.dataset)elegir(+it.dataset.i,+b.dataset.ele);
   else if(g&amp;&amp;&quot;del&quot; in b.dataset){P.g.splice(g.dataset.g,1);pintarGastos();cambio()}
 });
-document.addEventListener(&quot;keydown&quot;,e=>{if(e.key===&quot;Enter&quot;&amp;&amp;e.target.dataset.k===&quot;ncm&quot;)buscar(+e.target.closest(&quot;[data-i]&quot;).dataset.i)});
 $(&quot;bIt&quot;).onclick=()=>{P.it.push(itNuevo());pintarItems();cambio();$(&quot;items&quot;).lastElementChild.querySelector(&quot;input&quot;).focus()};
 $(&quot;bGa&quot;).onclick=()=>{P.g.push({n:&quot;&quot;,m:&quot;&quot;,mo:&quot;USD&quot;,i:0});pintarGastos();cambio();$(&quot;gastos&quot;).lastElementChild.querySelector(&quot;input&quot;).focus()};
 $(&quot;bGe2&quot;).onclick=()=>{P.g.push(gas(&quot;&quot;,{r:&quot;ev&quot;}));pintarGastos();cambio();$(&quot;gastosE&quot;).lastElementChild.querySelector(&quot;input&quot;).focus()};
@@ -823,23 +999,14 @@ $(&quot;bOb&quot;).onclick=()=>{const q=N($(&quot;obj&quot;).value),a=calc({...P
   if(q<a){o.textContent=&quot;Ese precio no cubre el costo. El mínimo es &quot;+fU(a)+&quot;.&quot;;return}
   P.marg=+((q-a)/(b-a)*100).toFixed(4);$(&quot;marg&quot;).value=P.marg;cambio();o.textContent=&quot;Listo: margen de &quot;+P.marg.toLocaleString(&quot;es-AR&quot;,{maximumFractionDigits:2})+&quot;%.&quot;};
 $(&quot;bNu&quot;).onclick=()=>{if(sucio&amp;&amp;!confirm(&quot;¿Empezar de cero? Se pierde lo que no guardaste.&quot;))return;abrir({})};
-const completo=p=>({...nuevo(),fecha:&quot;&quot;,...p,it:(p.it||[]).map(i=>({...itNuevo(),...i})),g:p.g||nuevo().g});
-function abrir({p,cli,m}){P=p?completo(p):nuevo();if(p&amp;&amp;!(m&amp;&amp;m.id)){P.fecha=hoy();for(const k of[&quot;fact&quot;,&quot;oc&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;])P[k]=&quot;&quot;}P.cliN=cli?cli.nombre:P.cliN||&quot;&quot;;antes=traido=espera=null;leeDice(&quot;&quot;);if(!P.it.length)P.it=[itNuevo()];cliente=cli||null;meta=m||{};if(meta.id)meta.gu=true;sucio=false;
-  pintarTodo();if(!p&amp;&amp;cli){ponerCli(cli);sucio=false;render()}if(!N(P.tc))dolar();scrollTo(0,0)}
+const completo=p=>({...nuevo(),fecha:&quot;&quot;,...p,it:(p.it||[]).map(i=>({...itNuevo(),ok:!!i.ncm,...i})),g:p.g||nuevo().g});
+function abrir({p,cli,m}){P=p?completo(p):nuevo();if(p&amp;&amp;!(m&amp;&amp;m.id)){P.fecha=hoy();for(const k of[&quot;fact&quot;,&quot;oc&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;])P[k]=&quot;&quot;}P.cliN=cli?cli.nombre:P.cliN||&quot;&quot;;antes=traido=espera=null;tocado=new Set();puesto={};ultimo=null;sabe=&quot;&quot;;leeDice(&quot;&quot;);pintarInfo(null);if(!P.it.length)P.it=[itNuevo()];cliente=cli||null;meta=m||{};if(meta.id)meta.gu=true;sucio=false;
+  pintarTodo();if(cli&amp;&amp;(!p||!m)){for(const k in p?{...p,modo:1}:{})tocado.add(k);ponerCli(cli);sucio=!!p;render()}if(!N(P.tc))dolar();scrollTo(0,0)}
 // Dólar oficial del día (dato público, no manda nada del presupuesto).
 async function dolar(){try{const d=await(await fetch(&quot;https://dolarapi.com/v1/dolares/oficial&quot;)).json();if(d.venta>0&amp;&amp;!N(P.tc)){P.tc=d.venta;$(&quot;tc&quot;).value=d.venta;P.tcf=hoy();$(&quot;tcf&quot;).value=P.tcf;render();$(&quot;tcT&quot;).textContent=&quot;Dólar oficial, venta de hoy. Confirmalo con el Banco Nación.&quot;}}catch(e){}}
 
 // ── Buscador de códigos: la base la consulta el CRM, que es el que tiene la sesión ──
-const pad=window.parent!==window?window.parent:null;let resu=[];
-const caja=k=>$(&quot;items&quot;).children[k]?.querySelector(&quot;[data-res]&quot;);
-function buscar(k){const q=String(P.it[k].ncm||&quot;&quot;).trim()||String(P.it[k].d||&quot;&quot;).trim(),c=caja(k);
-  if(!pad){c.innerHTML='<div class=&quot;nres&quot;><p>El buscador anda dentro del CRM.</p></div>';return}
-  if(q.length<3){c.innerHTML='<div class=&quot;nres&quot;><p>Escribí al menos tres letras o números.</p></div>';return}
-  c.innerHTML='<div class=&quot;nres&quot;><p>Buscando…</p></div>';pad.postMessage({tipo:&quot;enl-ncm&quot;,q,k},&quot;*&quot;)}
-function mostrar({k,rows,error}){const c=caja(k);if(!c)return;resu=rows||[];
-  c.innerHTML='<div class=&quot;nres&quot;>'+(error?`<p>${esc(error)}</p>`:!resu.length?&quot;<p>No encontré nada. Probá con otra palabra o con los primeros números del código.</p>&quot;:resu.map((x,j)=>`<button type=&quot;button&quot; data-ele=&quot;${j}&quot;><b>${esc(x.sim)} · derecho ${esc(x.die)}% · IVA ${esc(x.iva)}%</b>${esc(x.d)}</button>`).join(&quot;&quot;))+&quot;</div>&quot;}
-function elegir(k,j){const x=resu[j],i=P.it[k];if(!x)return;i.ncm=x.sim;for(const c of [&quot;die&quot;,&quot;te&quot;,&quot;iva&quot;,&quot;ivaa&quot;,&quot;gan&quot;,&quot;iibb&quot;])i[c]=N(x[c]);
-  i.av=[x.aviso,x.se?&quot;Pide seguridad eléctrica.&quot;:&quot;&quot;,x.du?&quot;Puede tener antidumping: revisar según el origen.&quot;:&quot;&quot;].filter(Boolean).join(&quot; &quot;);pintarItems();cambio()}
+const pad=window.parent!==window?window.parent:null;
 
 // ── Cliente: desplegable con los del CRM. Al elegir uno se llenan sus datos ──
 let clis=[],opc=[],sel=-1;
@@ -852,8 +1019,8 @@ function verCli(){
   L.hidden=false;$(&quot;cliN&quot;).setAttribute(&quot;aria-expanded&quot;,&quot;true&quot;);
 }
 function ponerCli(c){
-  if(!c)return;soltar();leeDice(&quot;&quot;);cliente={id:c.id,nombre:c.nombre,provincia:c.provincia||&quot;&quot;};P.cliN=c.nombre;P.cuit=&quot;&quot;;P.cont=c.dato||&quot;&quot;;P.dir=c.dir||&quot;&quot;;
-  if(!P.dest&amp;&amp;PROV.includes(c.provincia))P.dest=c.provincia;
+  if(!c)return;soltar();leeDice(&quot;&quot;);cliente={id:c.id,nombre:c.nombre,provincia:c.provincia||&quot;&quot;};P.cliN=c.nombre;P.cuit=&quot;&quot;;P.cont=[c.dato,c.mail].filter((x,i,a)=>x&amp;&amp;a.indexOf(x)===i).join(&quot; · &quot;);P.dir=c.dir||&quot;&quot;;
+  if(PROV.includes(c.provincia)&amp;&amp;!P.dest){P.dest=c.provincia;puesto.dest=[&quot;&quot;,c.provincia]}
   for(const k of[&quot;cliN&quot;,&quot;cuit&quot;,&quot;cont&quot;,&quot;dir&quot;,&quot;dest&quot;])$(k).value=P[k];cerrarCli();cambio();
   if(pad)pad.postMessage({tipo:&quot;enl-cli-datos&quot;,id:c.id},&quot;*&quot;);
 }
@@ -876,15 +1043,67 @@ let nums=[];
 const proximo=()=>{const a=hoy().slice(0,4);return a+&quot;-&quot;+String(1+nums.reduce((m,n)=>{const x=String(n||&quot;&quot;).match(/^(\d{4})-(\d{1,5})$/);return x&amp;&amp;x[1]===a?Math.max(m,+x[2]):m},0)).padStart(3,&quot;0&quot;)};
 const numerar=()=>{if(!meta.gu&amp;&amp;!meta.mano)meta.num=proximo()};
 
+// ── Lo que el CRM ya sabe del cliente: su último presupuesto y lo que le contó al bot. Sin IA ──
+// Solo llena lo que está vacío o como viene de fábrica. Nunca pisa lo que se escribió a mano.
+let tocado=new Set(),puesto={},ultimo=null,sabe=&quot;&quot;;
+const DEULT={quien:&quot;quién importa&quot;,ben:&quot;&quot;,impo:&quot;importador&quot;,desp:&quot;despachante&quot;,adu:&quot;aduana&quot;,tran:&quot;transporte&quot;,jur:&quot;Ingresos Brutos&quot;,dest:&quot;destino&quot;,modo:&quot;cómo viaja&quot;,marg:&quot;margen&quot;,fee:&quot;monto fijo&quot;},DECOMPRA={prov:&quot;proveedor&quot;,pais:&quot;origen&quot;,inc:&quot;condición de compra&quot;,mon:&quot;moneda&quot;};
+const PAISES=[&quot;China&quot;,&quot;India&quot;,&quot;Italia&quot;,&quot;Alemania&quot;,&quot;España&quot;,&quot;Francia&quot;,&quot;Portugal&quot;,&quot;Turquía&quot;,&quot;Estados Unidos&quot;,&quot;Brasil&quot;,&quot;Chile&quot;,&quot;Uruguay&quot;,&quot;Paraguay&quot;,&quot;Perú&quot;,&quot;Colombia&quot;,&quot;México&quot;,&quot;Japón&quot;,&quot;Corea del Sur&quot;,&quot;Taiwán&quot;,&quot;Vietnam&quot;,&quot;Tailandia&quot;,&quot;Indonesia&quot;,&quot;Pakistán&quot;,&quot;Bangladesh&quot;,&quot;Reino Unido&quot;,&quot;Polonia&quot;,&quot;Países Bajos&quot;,&quot;Hong Kong&quot;];
+// «10.000», «2,5» y «10 mil». Si hay más de un número o es dudoso, no adivina.
+function cifra(t){const m=String(t||&quot;&quot;).match(/\d[\d.,]*/g);if(!m||m.length!==1)return 0;let s=m[0].replace(/[.,]+$/,&quot;&quot;);
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,&quot;&quot;).replace(&quot;,&quot;,&quot;.&quot;);else if(/^\d+,\d{1,2}$/.test(s))s=s.replace(&quot;,&quot;,&quot;.&quot;);else if(!/^\d+(\.\d{1,2})?$/.test(s))return 0;
+  return N(s)*(/\d\s*mil\b/i.test(t)?1000:1)}
+function contado(res){
+  const L={};String(res||&quot;&quot;).split(&quot;\n&quot;).forEach(l=>{const m=l.match(/^\s*•?\s*([^:]{3,20}):\s*(.+)$/);if(m)L[norm(m[1])]=m[2].trim()});
+  const o={it:null,quien:/^si\b/.test(norm(L.importador))?&quot;cliente&quot;:&quot;&quot;,emp:L.empresa||&quot;&quot;,pais:&quot;&quot;,modo:&quot;&quot;,carga:&quot;&quot;},todo=norm(Object.values(L).join(&quot; · &quot;));
+  const ps=PAISES.filter(p=>(&quot; &quot;+norm(L.proveedor)+&quot; &quot;).includes(&quot; &quot;+norm(p)+&quot; &quot;));if(ps.length===1)o.pais=ps[0];
+  const ae=/\b(aereo|avion)\b/.test(todo),ma=/\b(maritimo|barco)\b/.test(todo);if(ae!==ma)o.modo=ae?&quot;Aéreo&quot;:&quot;Marítimo&quot;;
+  const co=/\bcontenedor(es)? (completo|entero)s?\b|\bfcl\b/.test(todo),pa=/\b(compartido|consolidad[oa]|lcl)\b/.test(todo);if(co!==pa)o.carga=co?&quot;completo&quot;:&quot;compartido&quot;;
+  const q=L.cantidad||&quot;&quot;,pv=L[&quot;peso o volumen&quot;]||&quot;&quot;;
+  if(L.producto){o.it=L.producto.split(/\s*[,;+]\s*/).filter(Boolean).slice(0,8).map(d=>({...itNuevo(),d:d[0].toUpperCase()+d.slice(1)}));
+    if(o.it.length===1){const i=o.it[0];
+      if(/^\D*[\d.,]+\s*(mil\s*)?(u|un|uni|unid|unidad|unidades|pares|piezas|pcs)?\.?\s*$/i.test(q)&amp;&amp;!/caja|pallet|contenedor|kilo|kg|metro/i.test(q)){i.qty=cifra(q)||&quot;&quot;}
+      if(!/\b(por|cada|c\/u|entre)\b/i.test(pv)){const kg=pv.match(/([\d.,]+(?:\s*mil)?)\s*(kg|kgs|kilos?|kilogramos?|toneladas?|tn)\b/i),m3=pv.match(/([\d.,]+)\s*(m3|m³|cbm|metros? c[uú]bicos?)/i);
+        if(kg&amp;&amp;cifra(kg[1]))i.kg=cifra(kg[1])*(/^t/i.test(kg[2])?1000:1);if(m3&amp;&amp;cifra(m3[1]))i.m3=cifra(m3[1])}}}
+  return o}
+// Código y porcentajes que ya se usaron con este cliente para el mismo producto.
+function memoria(){let n=0;for(const i of P.it){if(!i.d&amp;&amp;!i.sku)continue;const v=(ultimo&amp;&amp;ultimo.it||[]).find(x=>x.ncm&amp;&amp;(i.sku&amp;&amp;norm(x.sku)===norm(i.sku)||i.d&amp;&amp;norm(x.d)===norm(i.d)));if(!v)continue;
+    const a=String(i.ncm).replace(/\D/g,&quot;&quot;),b=String(v.ncm).replace(/\D/g,&quot;&quot;);if(a&amp;&amp;(a===b||!b.startsWith(a.slice(0,6))))continue;
+    for(const c of[&quot;ncm&quot;,&quot;die&quot;,&quot;te&quot;,&quot;iva&quot;,&quot;ivaa&quot;,&quot;gan&quot;,&quot;iibb&quot;,&quot;merc&quot;,&quot;bu&quot;])if(v[c]!==undefined)i[c]=v[c];i.av=&quot;Código y porcentajes de su último presupuesto. Confirmá que sigan vigentes.&quot;;n++}return n}
+function llenar(d){
+  if(meta.gu)return;ultimo=d.ult||null;const b=nuevo(),c=contado(d.res),h1=[],h2=[],pend=d.op||d.buscando;
+  const pon=(k,v,n,h)=>{if(v===undefined||v===null||v===&quot;&quot;||v===P[k]||tocado.has(k)||P[k]!==b[k])return;puesto[k]=[P[k],v];P[k]=v;if(n)h.push(n)};
+  if(ultimo){for(const k in DEULT)pon(k,ultimo[k],DEULT[k],h1);/* La compra va entera o no va: un CIF viejo en una compra nueva escondería el flete. */if(!pend&amp;&amp;!Object.keys(DECOMPRA).some(k=>tocado.has(k)))for(const k in DECOMPRA)pon(k,ultimo[k],DECOMPRA[k],h1)}
+  else pon(&quot;quien&quot;,c.quien,&quot;quién importa&quot;,h2);
+  if(P.quien===&quot;cliente&quot;)pon(&quot;impo&quot;,c.emp,&quot;importador&quot;,h2);
+  if(!pend)pon(&quot;pais&quot;,c.pais,&quot;origen&quot;,h2);pon(&quot;modo&quot;,c.modo,&quot;cómo viaja&quot;,h2);if(P.modo===&quot;Marítimo&quot;)pon(&quot;carga&quot;,c.carga,&quot;contenedor&quot;,h2);
+  if(!ultimo&amp;&amp;!pend&amp;&amp;c.it&amp;&amp;!P.it.some(i=>i.d||N(i.pu)||N(i.kg)||N(i.qty))){puesto.it=[P.it,c.it];P.it=c.it;h2.push(c.it.length===1?&quot;producto&quot;:c.it.length+&quot; productos&quot;);if(N(c.it[0].qty))h2.push(&quot;cantidad&quot;);if(N(c.it[0].kg)||N(c.it[0].m3))h2.push(&quot;peso o volumen&quot;)}
+  memoria();
+  const prods=ultimo&amp;&amp;!pend&amp;&amp;(ultimo.it||[]).some(i=>i.d)&amp;&amp;!P.it.some(i=>i.d||N(i.pu));
+  sabe=(h1.length?`<div><b>De su último presupuesto:</b> ${h1.join(&quot;, &quot;)}.</div>`:&quot;&quot;)+(h2.length?`<div><b>De lo que contó:</b> ${h2.join(&quot;, &quot;)}.</div>`:&quot;&quot;)+(prods?'<button type=&quot;button&quot; class=&quot;lk&quot; id=&quot;bUl&quot;>Traer también los productos de ese presupuesto</button>':&quot;&quot;);
+  pintarTodo();leeDice(&quot;&quot;)}
+// Al cambiar de cliente se va lo que se llenó del anterior, salvo lo que se haya cambiado a mano.
+function vaciar(){for(const k in puesto)if(k===&quot;it&quot;?!tocado.has(&quot;it&quot;):P[k]===puesto[k][1])P[k]=puesto[k][0];const hubo=Object.keys(puesto).length;puesto={};ultimo=null;sabe=&quot;&quot;;if(hubo)pintarTodo()}
+
+// Al tocar el nombre se despliega lo que hay de ese cliente: archivos para abrir, lo que se leyó y lo que contó.
+let info=null;
+function pintarInfo(i){info=i;const b=$(&quot;cliI&quot;);b.hidden=!i;if(!i){b.innerHTML=&quot;&quot;;return}
+  const ab=b.querySelector(&quot;details&quot;),op=!ab||ab.open,fs=i.arch.map((a,k)=>`<button type=&quot;button&quot; data-ar=&quot;${k}&quot;>📄 ${esc(a.nombre)}</button>`).concat(i.links.map(l=>`<a href=&quot;${esc(l.u)}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>${l.f?&quot;📷&quot;:&quot;🔗&quot;} ${esc(l.t)}</a>`)).join(&quot;&quot;);
+  b.innerHTML=`<details${op?&quot; open&quot;:&quot;&quot;}><summary>Información de ${esc(cliente?cliente.nombre:&quot;&quot;)}</summary><dl><dt>Archivos</dt><dd class=&quot;fs&quot;>${fs}<button type=&quot;button&quot; class=&quot;cg&quot; data-cg>＋ Cargar proforma</button></dd>${i.r?`<dt>Lo que dice la proforma</dt><dd>${esc(i.r)}</dd>`:&quot;&quot;}${i.res?`<dt>Lo que contó</dt><dd>${esc(i.res)}</dd>`:&quot;&quot;}</dl></details>`}
+$(&quot;cliI&quot;).onclick=e=>{const a=e.target.closest(&quot;[data-ar]&quot;);if(!pad||!cliente)return;
+  if(a&amp;&amp;info)pad.postMessage({tipo:&quot;enl-op-abrir&quot;,id:cliente.id,ruta:info.arch[a.dataset.ar].ruta},&quot;*&quot;);
+  if(e.target.closest(&quot;[data-cg]&quot;))pad.postMessage({tipo:&quot;enl-op-cargar&quot;,id:cliente.id},&quot;*&quot;)};
+
 // ── Proforma y packing list: el bot los guarda y los lee cuando llegan por WhatsApp. Al elegir el cliente se vuelcan acá ──
 let antes=null,traido=null,espera=null;
-const leeDice=(t,c=&quot;&quot;)=>{$(&quot;leeT&quot;).innerHTML=t?`<div class=&quot;avi ${c}&quot;>${t}</div>`:&quot;&quot;};
+const leeDice=(t,c=&quot;&quot;)=>{$(&quot;leeT&quot;).innerHTML=(t?`<div class=&quot;avi ${c}&quot;>${t}</div>`:&quot;&quot;)+(sabe?`<div class=&quot;avi bien&quot;>${sabe}</div>`:&quot;&quot;)};
 const DEOP=[&quot;prov&quot;,&quot;fact&quot;,&quot;pais&quot;,&quot;modo&quot;,&quot;oc&quot;,&quot;bul&quot;,&quot;mon&quot;,&quot;inc&quot;,&quot;fcot&quot;,&quot;segf&quot;,&quot;gor&quot;,&quot;it&quot;];
 // Si se cambia de cliente, lo que se trajo del anterior se va con él.
-function soltar(){espera=null;if(traido&amp;&amp;antes){for(const k of DEOP)P[k]=antes.P[k];antes=null;pintarTodo()}traido=null}
+function soltar(){pintarInfo(null);espera=null;if(traido&amp;&amp;antes){for(const k of DEOP)P[k]=antes.P[k];antes=null;pintarTodo()}traido=null;vaciar()}
 function traer(d){
   if(meta.gu)return;
-  if(P.it.some(i=>N(i.pu)||N(i.kg))){espera=d;return leeDice('Este cliente mandó una proforma por WhatsApp. <button type=&quot;button&quot; class=&quot;lk&quot; id=&quot;bTr&quot;>Traer esos datos</button>')}
+  // Los productos que salieron de la charla los reemplaza la proforma, que es más exacta. Lo escrito a mano no.
+  if(puesto.it&amp;&amp;P.it===puesto.it[1]&amp;&amp;!tocado.has(&quot;it&quot;)&amp;&amp;(d.items||[]).length){const v=P.it;P.it=JSON.parse(JSON.stringify(puesto.it[0]));volcar(d);if(antes)antes.P.it=v;else P.it=v;return}
+  if(P.it.some(i=>N(i.pu)||N(i.kg))){espera=d;return leeDice('Hay una proforma cargada de este cliente. <button type=&quot;button&quot; class=&quot;lk&quot; id=&quot;bTr&quot;>Traer esos datos</button>')}
   volcar(d);
 }
 const nr=(x,d=2)=>N(x).toLocaleString(&quot;es-AR&quot;,{maximumFractionDigits:d});
@@ -898,9 +1117,10 @@ function volcar(d){
   const llenos=P.it.filter(i=>i.d||N(i.pu)||N(i.kg)),nu=d.items||[];
   const pareja=(x,k)=>llenos.find(i=>x.sku&amp;&amp;norm(i.sku)===norm(x.sku))||llenos.find(i=>x.d&amp;&amp;norm(i.d)===norm(x.d))||(llenos.length===nu.length?llenos[k]:null);
   const pa=nu.map(pareja),junta=llenos.length>0&amp;&amp;nu.length>0&amp;&amp;pa.every(Boolean)&amp;&amp;new Set(pa).size===pa.length;
-  const poner=(i,x)=>{for(const k of[&quot;d&quot;,&quot;sku&quot;,&quot;qty&quot;,&quot;pu&quot;,&quot;kg&quot;,&quot;m3&quot;])if(x[k]){if(junta&amp;&amp;k===&quot;qty&quot;&amp;&amp;N(i.qty)&amp;&amp;N(i.qty)!==N(x.qty)){av.push(`${esc(i.d||x.d)}: antes decía ${nr(i.qty)} unidades y la conversación dice ${nr(x.qty)}. Dejé ${nr(i.qty)}.`);continue}if(!(junta&amp;&amp;(k===&quot;d&quot;||k===&quot;sku&quot;)&amp;&amp;i[k]))i[k]=x[k]}
-    if(x.hs&amp;&amp;!i.ncm){i.ncm=x.hs;i.av=&quot;Es el código del proveedor. Falta confirmar el NCM completo.&quot;}return i};
+  const poner=(i,x)=>{for(const k of[&quot;d&quot;,&quot;sku&quot;,&quot;qty&quot;,&quot;pu&quot;,&quot;kg&quot;,&quot;m3&quot;])if(x[k]){if(junta&amp;&amp;k===&quot;qty&quot;&amp;&amp;N(i.qty)&amp;&amp;N(i.qty)!==N(x.qty)){av.push(`${esc(i.d||x.d)}: antes decía ${nr(i.qty)} unidades y el archivo dice ${nr(x.qty)}. Dejé ${nr(i.qty)}.`);continue}if(!(junta&amp;&amp;(k===&quot;d&quot;||k===&quot;sku&quot;)&amp;&amp;i[k]))i[k]=x[k]}
+    if(x.hs&amp;&amp;!i.ncm){i.ncm=x.hs;i.av=&quot;Es el código del proveedor. Falta confirmar el NCM completo.&quot;}if(x.hsg)i.hsg=x.hsg;return i};
   if(junta)nu.forEach((x,k)=>poner(pa[k],x));else if(nu.length)P.it=llenos.concat(nu.map(x=>poner(itNuevo(),x)));
+  memoria();
   if(nu.length)hay.push(nu.length===1?&quot;1 producto&quot;:nu.length+&quot; productos&quot;);
   // Si el peso viene solo como total, se reparte por valor (o cantidad) para que la suma dé justo.
   for(const[k,t,n]of[[&quot;kg&quot;,d.kg,&quot;peso&quot;],[&quot;m3&quot;,d.m3,&quot;volumen&quot;]]){if(!t)continue;const s=P.it.reduce((a,i)=>a+N(i[k]),0);
@@ -919,9 +1139,10 @@ function volcar(d){
   if(d.notas)av.push(esc(d.notas));
   if(!hay.length){antes=null;return}
   traido=cliente&amp;&amp;cliente.id;pintarTodo();
-  leeDice(`<b>Traje de la conversación:</b> ${hay.join(&quot;, &quot;)}.${ok?&quot; La suma da igual que el total de la proforma.&quot;:&quot;&quot;} Revisalo antes de guardar.${av.length?`<ul>${av.map(x=>`<li>${x}</li>`).join(&quot;&quot;)}</ul>`:&quot;&quot;}<button type=&quot;button&quot; class=&quot;lk&quot; id=&quot;bDe&quot;>Deshacer</button>`,av.length?&quot;ojo&quot;:&quot;bien&quot;);
+  leeDice(`<b>Traje la proforma.</b>${ok?&quot; La suma da igual que el total de la proforma.&quot;:&quot;&quot;} Revisalo antes de guardar.${av.length?`<ul>${av.map(x=>`<li>${x}</li>`).join(&quot;&quot;)}</ul>`:&quot;&quot;}<button type=&quot;button&quot; class=&quot;lk&quot; id=&quot;bDe&quot;>Deshacer</button>`,av.length?&quot;ojo&quot;:&quot;bien&quot;);
 }
 $(&quot;leeT&quot;).onclick=e=>{
+  if(e.target.id===&quot;bUl&quot;&amp;&amp;ultimo){P.it=JSON.parse(JSON.stringify(ultimo.it)).map(i=>({...itNuevo(),...i}));puesto.it=[[itNuevo()],P.it];for(const k of[&quot;inc&quot;,&quot;mon&quot;,&quot;cx&quot;])if(ultimo[k]!==undefined&amp;&amp;ultimo[k]!==P[k]){puesto[k]=[puesto[k]?puesto[k][0]:P[k],ultimo[k]];P[k]=ultimo[k]}sabe=sabe.replace(/<button.*<\/button>/,&quot;<div>Traje los productos del último presupuesto: revisá cantidades y precios.</div>&quot;);pintarTodo();leeDice(&quot;&quot;);sucio=true;return}
   if(e.target.id===&quot;bTr&quot;&amp;&amp;espera){const d=espera;espera=null;volcar(d)}
   if(e.target.id===&quot;bDe&quot;&amp;&amp;antes){for(const k of DEOP)P[k]=antes.P[k];sucio=antes.sucio;antes=traido=null;pintarTodo();leeDice(&quot;Deshecho: quedó como estaba.&quot;)}};
 $(&quot;bGe&quot;).onclick=()=>pad&amp;&amp;pad.postMessage({tipo:&quot;enl-ir-clientes&quot;},&quot;*&quot;);
@@ -938,19 +1159,22 @@ const listo=()=>{if(R.V>0)return true;dice(&quot;Cargá cantidad y precio primer
 function numero(m){if(!m.num)m.num=proximo();if(!m.id){m.id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);m.f=new Date().toISOString()}}
 function guardar(){if(!listo())return;if(!pad){dice(&quot;Para guardar, abrilo desde el CRM.&quot;);return}
   if(!P.cliN.trim()){dice(&quot;Poné el cliente arriba de todo.&quot;);$(&quot;cliN&quot;).focus();return}
-  if(!meta.gu&amp;&amp;nums.includes(meta.num)){dice(&quot;Ya hay un presupuesto con ese número. Cambialo arriba.&quot;);$(&quot;num&quot;).focus();return}
+  if(!meta.gu&amp;&amp;nums.includes(meta.num)){dice(&quot;Ya hay un presupuesto con ese número. Cambialo en «Más datos».&quot;);ir(&quot;#num&quot;);return}
   numero(meta);const uno=P.it.length===1&amp;&amp;N(P.it[0].qty);
   dice(&quot;Guardando…&quot;);
   pad.postMessage({tipo:&quot;enl-comex-guardar&quot;,cli:cliente&amp;&amp;cliente.id,nuevo:cliente?null:{nombre:P.cliN.trim(),cont:P.cont,dir:P.dir},c:{v:3,id:meta.id,num:meta.num,f:meta.f,fd:P.fecha||null,fe:meta.fe||null,prod:titulo(),qty:uno||null,inc:P.inc,pais:P.pais,u:uno&amp;&amp;!R.cli?+(R.final/uno).toFixed(2):null,t:+R.final.toFixed(2),tc:N(P.tc)||null,txt:resumen(),p:P}},&quot;*&quot;)}
 $(&quot;bGu&quot;).onclick=guardar;
 addEventListener(&quot;message&quot;,e=>{if(!pad||e.source!==pad)return;const d=e.data||{};
   if(d.tipo===&quot;enl-comex-abrir&quot;){if(sucio&amp;&amp;!(d.m&amp;&amp;d.m.id===meta.id&amp;&amp;meta.id)&amp;&amp;!confirm(&quot;Hay un presupuesto con cambios sin guardar. ¿Seguir y perderlos?&quot;))return;abrir(d)}
-  if(d.tipo===&quot;enl-ncm-res&quot;)mostrar(d);
-  if(d.tipo===&quot;enl-comex-ok&quot;){cliente=d.cli;P.cliN=d.cli.nombre;$(&quot;cliN&quot;).value=P.cliN;meta.gu=true;if(d.fe)meta.fe=d.fe;sucio=false;render();dice(&quot;Guardado en la ficha de &quot;+d.cli.nombre+&quot;.&quot;)}
+  if(d.tipo===&quot;enl-ncm-res&quot;)llegoCod(d);
+  if(d.tipo===&quot;enl-asis-res&quot;)asLlego(d);
+  if(d.tipo===&quot;enl-cli-datos-res&quot;&amp;&amp;!d.buscando&amp;&amp;asCli)setTimeout(asCli,80);
+  if(d.tipo===&quot;enl-criterio-res&quot;){if(d.d){cri=d.d;P.it.forEach(i=>{if(!i.ok)i.qa=&quot;&quot;});autoCod();render()}if(&quot;ok&quot; in d&amp;&amp;$(&quot;crT&quot;).textContent)$(&quot;crT&quot;).textContent=d.ok?&quot;Guardado. Desde ahora los presupuestos nuevos de este tipo de carga usan estos valores.&quot;:&quot;No se pudo guardar. Probá de nuevo.&quot;}
+  if(d.tipo===&quot;enl-comex-ok&quot;){cliente=d.cli;P.cliN=d.cli.nombre;$(&quot;cliN&quot;).value=P.cliN;meta.gu=true;const y=clis.find(c=>String(c.id)===String(d.cli.id));if(y)y.ppto=true;if(d.fe)meta.fe=d.fe;sucio=false;render();dice(&quot;Guardado en la ficha de &quot;+d.cli.nombre+&quot;.&quot;)}
   if(d.tipo===&quot;enl-hist-res&quot;)pintarHist(d);
   if(d.tipo===&quot;enl-clientes-res&quot;){clis=d.clis||[];$(&quot;cliC&quot;).textContent=clis.length?clis.length+(clis.length===1?&quot; guardado&quot;:&quot; guardados&quot;):&quot;&quot;;if(document.activeElement===$(&quot;cliN&quot;)&amp;&amp;!$(&quot;cliL&quot;).hidden)verCli()}
   if(d.tipo===&quot;enl-provs-res&quot;){provs=d.provs||[];$(&quot;lprov&quot;).innerHTML=provs.map(x=>`<option value=&quot;${esc(x.nombre)}&quot;>${esc(x.productos||&quot;&quot;)}</option>`).join(&quot;&quot;)}
-  if(d.tipo===&quot;enl-cli-datos-res&quot;&amp;&amp;cliente&amp;&amp;String(cliente.id)===String(d.id)){for(const k of[&quot;cuit&quot;,&quot;cont&quot;,&quot;dir&quot;])if(d[k]&amp;&amp;(k===&quot;cuit&quot;||!P[k]))$(k).value=P[k]=d[k];render();if(d.buscando)leeDice(&quot;Leyendo lo que mandó por WhatsApp…&quot;);else{if(d.op)traer(d.op);else if(d.error)leeDice(esc(d.error),&quot;mal&quot;);else if(d.fin)leeDice(&quot;&quot;)}}
+  if(d.tipo===&quot;enl-cli-datos-res&quot;&amp;&amp;cliente&amp;&amp;String(cliente.id)===String(d.id)){for(const k of[&quot;cuit&quot;,&quot;cont&quot;,&quot;dir&quot;])if(d[k]&amp;&amp;(k===&quot;cuit&quot;||!P[k]))$(k).value=P[k]=d[k];if(d.info)pintarInfo(d.info);if(&quot;res&quot; in d)llenar(d);render();if(d.buscando)leeDice(&quot;Leyendo la proforma…&quot;);else{if(d.op)traer(d.op);else if(d.error)leeDice(esc(d.error),&quot;mal&quot;);else if(d.fin)leeDice(&quot;&quot;)}}
   if(d.tipo===&quot;enl-comex-pdf&quot;&amp;&amp;d.pide){const p=completo(d.p);hacerPdf(p,calc(p),d.cli,d.m).then(x=>pad.postMessage({tipo:&quot;enl-pdf&quot;,pide:d.pide,nom:x.nom,blob:x.d.output(&quot;blob&quot;)},&quot;*&quot;)).catch(()=>pad.postMessage({tipo:&quot;enl-pdf&quot;,pide:d.pide,mal:true},&quot;*&quot;))}
   else if(d.tipo===&quot;enl-comex-pdf&quot;){const p=completo(d.p);verPdf(()=>hacerPdf(p,calc(p),d.cli,d.m))}
   if(d.tipo===&quot;enl-comex-borrado&quot;&amp;&amp;d.id===meta.id){meta={};sucio=true;render()}
@@ -958,11 +1182,13 @@ addEventListener(&quot;message&quot;,e=>{if(!pad||e.source!==pad)return;const d=
 
 // ── Guardados: la lista la manda el CRM, liviana. El detalle se pide recién al tocar un botón ──
 const dia=s=>s?String(s).slice(0,10).split(&quot;-&quot;).reverse().join(&quot;/&quot;):&quot;&quot;;
+let verH=15;
 function pintarHist({rows,error}){if(!error){nums=(rows||[]).map(x=>x.num);if(!meta.gu)render()}$(&quot;reu&quot;).innerHTML='<option value=&quot;&quot;>— Sin presupuesto —</option>'+(rows||[]).filter(x=>x.id).map(x=>`<option value=&quot;${esc(x.cli+&quot;|&quot;+x.id)}&quot;>${esc([x.nombre||&quot;Sin nombre&quot;,x.prod||&quot;Producto&quot;,dia(x.fd||x.f),fU(x.t)].join(&quot; · &quot;))}</option>`).join(&quot;&quot;);
   const c=$(&quot;hL&quot;),v=x=>`<p class=&quot;note&quot; style=&quot;text-align:center;padding:14px&quot;>${x}</p>`;
   if(error){c.innerHTML=v(&quot;No se pudieron cargar. Tocá Actualizar.&quot;);return}
   if(!rows||!rows.length){c.innerHTML=v(&quot;Todavía no hay presupuestos guardados.&quot;);return}
-  c.innerHTML='<div class=&quot;w&quot;><table><thead><tr><th>#</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody>'+rows.map(x=>`<tr data-c=&quot;${esc(x.cli)}&quot; data-q=&quot;${esc(x.id||&quot;&quot;)}&quot;><td>${esc(x.num||&quot;-&quot;)}</td><td>${esc(x.nombre||&quot;Sin nombre&quot;)}<small>${esc(x.prod||&quot;&quot;)}</small></td><td>${dia(x.fd||x.f)}</td><td>${fU(x.t)}</td><td><span class=&quot;pil ${x.fe?&quot;si&quot;:&quot;&quot;}&quot;>${x.fe?&quot;Enviado&quot;:&quot;Sin enviar&quot;}</span></td><td>${x.id?`<div class=&quot;ac&quot;><button type=&quot;button&quot; class=&quot;v&quot; data-h=&quot;pdf&quot;>Ver PDF</button><button type=&quot;button&quot; data-h=&quot;editar&quot;>✏ Editar</button><button type=&quot;button&quot; data-h=&quot;borrar&quot; aria-label=&quot;Borrar el presupuesto ${esc(x.num)}&quot;>🗑</button></div>`:&quot;&quot;}</td></tr>`).join(&quot;&quot;)+&quot;</tbody></table></div>&quot;}
+  c.innerHTML='<div class=&quot;w&quot;><table><thead><tr><th>#</th><th>Cliente</th><th>Fecha</th><th>Total</th><th></th></tr></thead><tbody>'+rows.slice(0,verH).map(x=>`<tr data-c=&quot;${esc(x.cli)}&quot; data-q=&quot;${esc(x.id||&quot;&quot;)}&quot;><td>${esc(x.num||&quot;-&quot;)}</td><td>${esc(x.nombre||&quot;Sin nombre&quot;)}<small>${esc(x.prod||&quot;&quot;)}</small></td><td>${dia(x.fd||x.f)}</td><td>${fU(x.t)}</td><td>${x.id?`<div class=&quot;ac&quot;><button type=&quot;button&quot; class=&quot;v&quot; data-h=&quot;pdf&quot;>Ver PDF</button><button type=&quot;button&quot; class=&quot;e&quot; data-h=&quot;editar&quot;>✏ Editar</button><button type=&quot;button&quot; class=&quot;b&quot; data-h=&quot;borrar&quot; aria-label=&quot;Borrar el presupuesto ${esc(x.num)}&quot;>🗑</button></div>`:&quot;&quot;}</td></tr>`).join(&quot;&quot;)+&quot;</tbody></table></div>&quot;+(rows.length>verH?`<button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bMh&quot; style=&quot;margin-top:10px&quot;>Ver más (quedan ${rows.length-verH})</button>`:&quot;&quot;);
+  if($(&quot;bMh&quot;))$(&quot;bMh&quot;).onclick=()=>{verH+=20;pintarHist({rows})}}
 const pedirHist=()=>{if(pad){$(&quot;hL&quot;).innerHTML='<p class=&quot;note&quot; style=&quot;text-align:center;padding:14px&quot;>Cargando…</p>';pad.postMessage({tipo:&quot;enl-hist&quot;},&quot;*&quot;)}else pintarHist({rows:[]})};
 $(&quot;bHi&quot;).onclick=pedirHist;$(&quot;banX&quot;).onclick=()=>$(&quot;bNu&quot;).click();
 $(&quot;reu&quot;).onchange=e=>{const [c,i]=e.target.value.split(&quot;|&quot;);e.target.value=&quot;&quot;;if(i&amp;&amp;pad)pad.postMessage({tipo:&quot;enl-hist-accion&quot;,acc:&quot;copia&quot;,cli:c,id:i},&quot;*&quot;)};
@@ -970,60 +1196,79 @@ $(&quot;hist&quot;).addEventListener(&quot;click&quot;,e=>{const b=e.target.clos
 
 // ── PDF. El del cliente nunca lleva costo, margen ni ganancia ──
 const cargarPdf=()=>window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement(&quot;script&quot;);s.src=&quot;https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js&quot;;s.integrity=&quot;sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/&quot;;s.crossOrigin=&quot;anonymous&quot;;s.onload=ok;s.onerror=no;document.head.append(s)});
-// Lo que ve el cliente, armado aparte para poder revisarlo.
+// Lo que ve el cliente, armado aparte para poder revisarlo. Las secciones suman justo el total.
 function paraCliente(p,r){
-  const f=[],vep=[];
-  if(r.cli){f.push([&quot;Valor de la factura del proveedor&quot;,r.V],[&quot;Flete internacional, seguro y origen&quot;,r.flete+r.seg+r.gor],[&quot;Gestión aduanera y gastos en Argentina&quot;,r.gs+r.serv],[&quot;Aduana: derecho, tasa y SIM&quot;,r.vepG],[&quot;Aduana: créditos fiscales&quot;,r.vepC]);
-    if(r.ivaG+r.ivaV>0)f.push([&quot;IVA de los servicios, crédito fiscal&quot;,r.ivaG+r.ivaV]);
-    vep.push([&quot;Valor en aduana (CIF)&quot;,r.cif],[&quot;Derecho de importación&quot;,r.di],[&quot;Tasa de estadística&quot;,r.te],[&quot;Arancel SIM&quot;,r.sim],[&quot;IVA&quot;,r.iva],[&quot;IVA adicional&quot;,r.ivaa],[&quot;Percepción de Ganancias&quot;,r.gan],[&quot;Percepción de Ingresos Brutos&quot;,r.iibb])}
-  return{ev:r.cli?r.ev.map(x=>[x.n,x.m+x.iva]):[],prod:r.its.filter(i=>i.vm>0).map(i=>({d:(i.d||&quot;Producto&quot;)+(i.sku?&quot; (&quot;+i.sku+&quot;)&quot;:&quot;&quot;),q:N(i.qty),u:r.cli?i.vm/N(i.qty):i.neto/N(i.qty),t:r.cli?i.vm:i.neto})),filas:f,vep:vep.filter(x=>x[1]>0),neto:r.neto,iva:r.ivaV,total:r.final,cred:r.credT};
+  const prod=r.its.filter(i=>i.vm>0).map(i=>({d:(i.d||&quot;Producto&quot;)+(i.sku?&quot; (&quot;+i.sku+&quot;)&quot;:&quot;&quot;),q:N(i.qty),u:r.cli?i.vm/N(i.qty):i.neto/N(i.qty),iva:r.cli?null:N(i.iva),t:r.cli?i.vm:i.neto}));
+  const fil=a=>a.filter(x=>x[1]>0).map(x=>({d:x[0],t:x[1]})),sec=[{n:r.cli?&quot;Productos, valor de fábrica&quot;:&quot;Productos&quot;,f:prod}],tot=[];
+  if(r.cli){
+    sec.push({n:&quot;Flete y gestión&quot;,f:fil([[&quot;Flete internacional, seguro y origen&quot;,r.flete+r.seg+r.gor],[&quot;Gestión aduanera y gastos en Argentina&quot;,r.gs+r.serv]])});
+    sec.push({n:&quot;Impuestos de aduana&quot;,al:r.cif,f:fil([[&quot;Derecho de importación&quot;,r.di],[&quot;Tasa de estadística&quot;,r.te],[&quot;Arancel SIM&quot;,r.sim],[&quot;IVA&quot;,r.iva],[&quot;IVA adicional&quot;,r.ivaa],[&quot;Percepción de Ganancias&quot;,r.gan],[&quot;Percepción de Ingresos Brutos&quot;,r.iibb]])});
+    tot.push([&quot;Subtotal&quot;,r.V+r.flete+r.seg+r.gor+r.gs+r.serv+r.vep]);if(r.ivaG+r.ivaV>0)tot.push([&quot;IVA de los servicios&quot;,r.ivaG+r.ivaV]);
+  }else{tot.push([&quot;Subtotal&quot;,r.neto]);const v={};r.its.forEach(i=>{if(i.ivaV>0)v[N(i.iva)]=(v[N(i.iva)]||0)+i.ivaV});Object.keys(v).sort((a,b)=>b-a).forEach(k=>tot.push([&quot;IVA &quot;+pct(k)+&quot;%&quot;,v[k]]))}
+  return{sec:sec.filter(x=>x.f.length),tot,ev:r.cli?fil(r.ev.map(x=>[x.n,x.m+x.iva])):[],total:r.final,cred:r.credT};
 }
-const GR=[122,100,85],TE=[180,68,24],L=18,A=192;
-// Hoja con el membrete y las herramientas para escribir. o.y es la altura del renglón.
-async function hoja(m,tit,fecha){
-  await cargarPdf();numero(m);
-  const d=new jspdf.jsPDF({unit:&quot;mm&quot;,format:&quot;a4&quot;}),o={d,y:48};
-  const t=s=>String(s??&quot;&quot;).replace(/[–—]/g,&quot;-&quot;).replace(/[“”]/g,'&quot;').replace(/[‘’]/g,&quot;'&quot;).replace(/•/g,&quot;-&quot;).replace(/[^\x09\x0a\x20-\xff]/g,&quot;&quot;);
-  const tx=o.tx=(s,x,yy,q={})=>{d.setFont(&quot;helvetica&quot;,q.b?&quot;bold&quot;:&quot;normal&quot;);d.setFontSize(q.s||10);d.setTextColor(...(q.c||[59,42,32]));d.text(q.w?d.splitTextToSize(t(s),q.w):t(s),x,yy,{align:q.a||&quot;left&quot;})};
-  o.corta=(s,w,z=10)=>{d.setFont(&quot;helvetica&quot;,&quot;normal&quot;);d.setFontSize(z);return d.splitTextToSize(t(s),w)};
-  o.sal=h=>{if(o.y+h>280){d.addPage();o.y=22}};
-  o.raya=()=>{d.setDrawColor(232,220,203);d.setLineWidth(.3);d.line(L,o.y,A,o.y)};
-  o.tit=s=>{o.sal(18);o.y+=3;tx(s,L,o.y,{s:12,b:1,c:TE});o.y+=7};
-  o.fila=(a,b,q={})=>{o.sal(8);tx(a,q.x||L,o.y,q);tx(fU(b),q.tc?150:A,o.y,{...q,a:&quot;right&quot;});if(q.tc)tx(fA(b*q.tc),A,o.y,{...q,a:&quot;right&quot;});o.y+=6.2};
-  o.bl=(a,b)=>{if(!String(b||&quot;&quot;).trim())return;const n=o.corta(b,A-L);o.sal(8+Math.min(n.length,8)*4.6);tx(a,L,o.y,{b:1,c:TE});o.y+=5.2;for(const x of n){o.sal(5);tx(x,L,o.y);o.y+=4.6}o.y+=4};
-  // Datos en dos columnas; lo que está vacío no sale.
-  o.datos=a=>{a=a.filter(x=>String(x[1]??&quot;&quot;).trim());for(let i=0;i<a.length;i+=2){const dos=a.slice(i,i+2).map(x=>[x[0],o.corta(x[1],50)]),h=Math.max(...dos.map(x=>x[1].length));o.sal(h*4.6+3);dos.forEach((x,k)=>{const X=k?108:L;tx(x[0],X,o.y,{s:9,c:GR});tx(x[1].join(&quot;\n&quot;),X+34,o.y)});o.y+=h*4.6+1.4}o.y+=3};
-  o.fin=(cliente,m)=>{const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);tx(&quot;Instagram @enlace.import&quot;,L,287,{s:8.5,c:GR});tx(i+&quot; de &quot;+n,A,287,{s:8.5,a:&quot;right&quot;,c:GR})}
-    return{d,nom:(tit+&quot; Enlace &quot;+(cliente?cliente.nombre+&quot; &quot;:P.cliN?P.cliN+&quot; &quot;:&quot;&quot;)+m.num).replace(/[\\/:*?&quot;<>|]/g,&quot;&quot;)+&quot;.pdf&quot;}};
-  d.setFillColor(59,42,32);d.rect(0,0,210,34,&quot;F&quot;);
-  d.setLineWidth(1.5);d.setDrawColor(250,244,232);d.setLineJoin(&quot;round&quot;);
-  const e=.034,X=31,Y=17,pol=a=>{for(let i=0;i<a.length;i++){const p=a[i],q=a[(i+1)%a.length];d.line(X+p[0]*e,Y+p[1]*e,X+q[0]*e,Y+q[1]*e)}};
-  d.setLineCap(&quot;round&quot;);pol([[-126,-234],[108,0],[-126,234],[-360,0]]);pol([[126,-234],[360,0],[126,234],[-108,0]]);
-  d.setFillColor(233,100,44);d.lines([[108*e,108*e],[-108*e,108*e],[-108*e,-108*e]],X,Y-108*e,[1,1],&quot;F&quot;,true);
-  tx(&quot;Enlace Import&quot;,47,19.5,{s:17,b:1,c:[250,244,232]});
-  tx(tit+&quot; &quot;+m.num,A,15.5,{s:11,b:1,a:&quot;right&quot;,c:[250,244,232]});tx(dia(fecha||m.f||hoy()),A,21.5,{a:&quot;right&quot;,c:[231,214,194]});
-  return o;
-}
+const pct=x=>N(x).toLocaleString(&quot;es-AR&quot;,{maximumFractionDigits:2});
+const largo=f=>{const [a,m,d]=String(f||hoy()).slice(0,10).split(&quot;-&quot;);return+d+&quot; de &quot;+[&quot;enero&quot;,&quot;febrero&quot;,&quot;marzo&quot;,&quot;abril&quot;,&quot;mayo&quot;,&quot;junio&quot;,&quot;julio&quot;,&quot;agosto&quot;,&quot;septiembre&quot;,&quot;octubre&quot;,&quot;noviembre&quot;,&quot;diciembre&quot;][m-1]+&quot; de &quot;+a};
+const MA=[59,42,32],GR=[122,100,85],TE=[180,68,24],CL=[253,243,234],L=13,A=197;
 const incN=p=>({CFR:&quot;CFR / CPT&quot;,CIF:&quot;CIF / CIP&quot;}[p.inc]||p.inc);
+// Barras por sección, subtotales, totales a la derecha, observaciones y firma.
 async function hacerPdf(P=window.__ppto.P,R=window.__ppto.R,cl=cliente,m=meta){
-  const o=await hoja(m,P.tdoc||&quot;Presupuesto&quot;,P.fecha),{d,tx,sal,raya,fila}=o,c=paraCliente(P,R),tc=N(P.tc);
-  tx(cl?cl.nombre:P.cliN||&quot;Presupuesto de importación&quot;,L,o.y,{s:16,b:1});o.y+=8;
-  o.datos([[&quot;CUIT&quot;,P.cuit],[&quot;Contacto&quot;,P.cont],[&quot;Dirección&quot;,P.dir]]);o.datos([[&quot;Origen&quot;,P.pais],[&quot;Destino&quot;,P.dest],[&quot;Transporte&quot;,P.modo+(P.modo===&quot;Marítimo&quot;&amp;&amp;P.carga?&quot;, contenedor &quot;+P.carga:&quot;&quot;)],[&quot;Condición&quot;,incN(P)],[&quot;Proforma&quot;,P.fact],[&quot;Bultos&quot;,P.bul],[&quot;Peso&quot;,R.kg?R.kg.toLocaleString(&quot;es-AR&quot;)+&quot; kg&quot;:&quot;&quot;],[&quot;Volumen&quot;,R.m3?R.m3.toLocaleString(&quot;es-AR&quot;)+&quot; m3&quot;:&quot;&quot;]]);o.y+=2;
-  const cab={s:9,b:1,c:GR};tx(&quot;Producto&quot;,L,o.y,cab);tx(&quot;Cantidad&quot;,118,o.y,{...cab,a:&quot;right&quot;});tx(R.cli?&quot;Precio de fábrica&quot;:&quot;Precio sin IVA&quot;,155,o.y,{...cab,a:&quot;right&quot;});tx(&quot;Total&quot;,A,o.y,{...cab,a:&quot;right&quot;});o.y+=2.5;raya();o.y+=6;
-  for(const p of c.prod){const n=o.corta(p.d,76);sal(n.length*4.6+5);tx(p.d,L,o.y,{w:76});tx(p.q.toLocaleString(&quot;es-AR&quot;),118,o.y,{a:&quot;right&quot;});tx(fU(p.u),155,o.y,{a:&quot;right&quot;});tx(fU(p.t),A,o.y,{a:&quot;right&quot;});o.y+=n.length*4.6+1.4;raya();o.y+=6}
-  if(R.cli){o.tit(&quot;Cuánto hay que pagar&quot;);c.filas.forEach(x=>fila(x[0],x[1]))}
-  else{o.y+=2;fila(&quot;Subtotal&quot;,c.neto,{x:110});fila(&quot;IVA&quot;,c.iva,{x:110})}
-  sal(30);o.y+=1;const h=tc?21:15;d.setFillColor(253,243,234);d.roundedRect(L,o.y,A-L,h,2.5,2.5,&quot;F&quot;);
-  tx(R.cli?&quot;Total a desembolsar&quot;:&quot;Total con IVA&quot;,L+5,o.y+9.5,{s:12,b:1});tx(fU(c.total),A-5,o.y+9.5,{s:16,b:1,a:&quot;right&quot;,c:TE});
-  if(tc)tx(fA(c.total*tc)+&quot;  (dólar &quot;+fA(tc)+(P.tcf?&quot; del &quot;+dia(P.tcf):&quot;&quot;)+&quot;)&quot;,A-5,o.y+16,{a:&quot;right&quot;,c:GR});o.y+=h+8;
-  if(R.cli&amp;&amp;c.cred>0){const s=&quot;De ese total, &quot;+fU(c.cred)+&quot; son créditos fiscales. Que los puedas recuperar depende de tu situación: consultalo con tu contador.&quot;;sal(12);tx(s,L,o.y,{w:A-L});o.y+=10}
-  if(c.vep.length){o.tit(&quot;Detalle de aduana&quot;);c.vep.forEach(x=>fila(x[0],x[1]));o.y+=3}
-  if(c.ev.length){sal(24+c.ev.length*6.2);o.tit(&quot;Gastos que pueden aparecer&quot;);c.ev.forEach(x=>fila(x[0],x[1]));sal(8);tx(&quot;No están en el total: se pagan solo si ocurren.&quot;,L,o.y,{c:GR});o.y+=8}
-  o.bl(&quot;Aclaraciones&quot;,P.acla);
-  if(P.vali)o.bl(&quot;Validez&quot;,P.vali);
-  if(P.firma){sal(12);tx(P.firma,L,o.y,{b:1});o.y+=4.8;if(P.cargo){tx(P.cargo,L,o.y,{c:GR});o.y+=4.8}o.y+=3}
-  sal(7);tx(&quot;Los impuestos se confirman con el código de aduana definitivo de cada producto. Los pesos son una referencia al dólar indicado.&quot;,L,o.y,{s:8.5,w:A-L,c:GR});
-  return o.fin(cl,m);
+  await cargarPdf();numero(m);
+  const c=paraCliente(P,R),tc=N(P.tc),tit=P.tdoc||&quot;Presupuesto&quot;,d=new jspdf.jsPDF({unit:&quot;mm&quot;,format:&quot;a4&quot;}),FIN=280;let y=0;
+  const t=s=>String(s??&quot;&quot;).replace(/[–—]/g,&quot;-&quot;).replace(/[“”]/g,'&quot;').replace(/[‘’]/g,&quot;'&quot;).replace(/•/g,&quot;-&quot;).replace(/[^\x09\x0a\x20-\xff]/g,&quot;&quot;);
+  const f=(z,b)=>{d.setFont(&quot;helvetica&quot;,b?&quot;bold&quot;:&quot;normal&quot;);d.setFontSize(z)},an=(s,z,b)=>{f(z,b);return d.getTextWidth(t(s))};
+  const tx=(s,x,yy,q={})=>{f(q.s||9.5,q.b);d.setTextColor(...(q.c||MA));d.text(t(s),x,yy,{align:q.a||&quot;left&quot;})};
+  const corta=(s,w,z=9.5,b)=>{f(z,b);return d.splitTextToSize(t(s),w)};
+  const linea=(x,yy,x2,col,g)=>{d.setDrawColor(...col);d.setLineWidth(g);d.line(x,yy,x2,yy)};
+  const caja=(yy,h,col)=>{d.setFillColor(...col);d.rect(L,yy,A-L,h,&quot;F&quot;)};
+  const sal=h=>{if(y+h<=FIN)return false;d.addPage();y=14;return true};
+  // Etiqueta gris y dato en negrita, seguidos. Baja de renglón si no entra.
+  const datos=a=>{let x=L;for(const[k,v]of a){if(!String(v??&quot;&quot;).trim())continue;const e=k+&quot;: &quot;,w=an(e,9)+an(v,9,1);if(x>L&amp;&amp;x+w>A){x=L;y+=5}tx(e,x,y,{s:9,c:GR});const x0=x+an(e,9);
+      if(x0+an(v,9,1)>A){const n=corta(v,A-x0,9,1);n.forEach((s,i)=>{if(i)y+=4.4;tx(s,x0,y,{s:9,b:1})});x=A}else{tx(v,x0,y,{s:9,b:1});x+=w+6}}if(x>L)y+=5};
+  // Membrete
+  d.setLineJoin(&quot;round&quot;);d.setLineCap(&quot;round&quot;);d.setLineWidth(.95);d.setDrawColor(...MA);
+  const e=.0205,X=L+7.9,Y=15.4,pol=a=>a.forEach((p,i)=>{const q=a[(i+1)%a.length];d.line(X+p[0]*e,Y+p[1]*e,X+q[0]*e,Y+q[1]*e)});
+  pol([[-126,-234],[108,0],[-126,234],[-360,0]]);pol([[126,-234],[360,0],[126,234],[-108,0]]);
+  d.setFillColor(233,100,44);d.lines([[108*e,108*e],[-108*e,108*e],[-108*e,-108*e]],X,Y-108*e,[1,1],&quot;F&quot;,true);
+  tx(&quot;Enlace Import&quot;,L+18.5,17.9,{s:20,b:1});
+  tx(&quot;Importamos por vos, sin intermediarios&quot;,L,26.4,{s:9,b:1,c:TE});tx(&quot;Instagram: @enlace.import&quot;,L,30.8,{s:9,c:GR});
+  tx(tit,A,21.2,{s:17.5,b:1,a:&quot;right&quot;});
+  const der=(k,v,yy)=>{tx(v,A,yy,{s:9.5,b:1,a:&quot;right&quot;});tx(k,A-an(v,9.5,1),yy,{s:9.5,c:GR,a:&quot;right&quot;})};
+  der(&quot;N° &quot;,m.num,26.8);der(&quot;Fecha: &quot;,largo(P.fecha||m.f),30.9);
+  linea(L,34.8,A,TE,.55);y=41;
+  datos([[&quot;Cliente&quot;,cl?cl.nombre:P.cliN],[&quot;CUIT&quot;,P.cuit],[&quot;Contacto&quot;,P.cont],[&quot;Dirección&quot;,P.dir]]);
+  datos([[&quot;Origen&quot;,P.pais],[&quot;Destino&quot;,P.dest],[&quot;Transporte&quot;,P.modo+(P.modo===&quot;Marítimo&quot;&amp;&amp;P.carga?&quot;, contenedor &quot;+P.carga:&quot;&quot;)],[&quot;Condición&quot;,incN(P)],[&quot;Proforma&quot;,P.fact],[&quot;Bultos&quot;,P.bul],[&quot;Peso&quot;,R.kg?R.kg.toLocaleString(&quot;es-AR&quot;)+&quot; kg&quot;:&quot;&quot;],[&quot;Volumen&quot;,R.m3?R.m3.toLocaleString(&quot;es-AR&quot;)+&quot; m3&quot;:&quot;&quot;]]);
+  y+=3.5;
+  // Tabla
+  const xC=109,xP=147,xI=157,xT=A-2.8,cab=()=>{const q={s:8.5,b:1,c:TE};tx(&quot;Descripción&quot;,L+2.8,y,q);tx(&quot;Cant.&quot;,xC,y,{...q,a:&quot;center&quot;});tx(R.cli?&quot;Precio unit.&quot;:&quot;Precio unit. sin IVA&quot;,xP,y,{...q,a:&quot;right&quot;});if(!R.cli)tx(&quot;IVA %&quot;,xI,y,{...q,a:&quot;center&quot;});tx(R.cli?&quot;Importe&quot;:&quot;Importe sin IVA&quot;,xT,y,{...q,a:&quot;right&quot;});y+=3};
+  const barra=(n,al)=>{caja(y,7.6,MA);tx(n.toUpperCase(),L+3,y+5,{s:9,b:1,c:[255,255,255]});if(al)tx(&quot;Valor en aduana (CIF): &quot;+fU(al),xT,y+5,{s:8.5,a:&quot;right&quot;,c:[240,222,204]});y+=7.6};
+  const alto=x=>corta(x.d,x.q?84:125).length*4.1+(x.q?3.9:2.6);
+  const reng=(x,ult)=>{const n=corta(x.d,x.q?84:125),h=alto(x);if(sal(h))cab();const my=y+h/2+1.2;n.forEach((s,i)=>tx(s,L+2.8,my-(n.length-1)*2.05+i*4.1));
+    if(x.q){tx(x.q.toLocaleString(&quot;es-AR&quot;),xC,my,{a:&quot;center&quot;});tx(fU(x.u),xP,my,{a:&quot;right&quot;});if(x.iva!=null)tx(pct(x.iva),xI,my,{a:&quot;center&quot;,c:GR})}
+    tx(fU(x.t),xT,my,{b:1,a:&quot;right&quot;,c:TE});y+=h;if(!ult)linea(L,y,A,[232,220,203],.2)};
+  cab();
+  for(const s of c.sec){const h1=alto(s.f[0]);if(sal(7.6+h1+(s.f.length<2?6.8:0)))cab();barra(s.n,s.al);
+    s.f.forEach((x,i)=>{const u=i===s.f.length-1;if(u&amp;&amp;i&amp;&amp;sal(alto(x)+6.8))cab();reng(x,u)});
+    caja(y,6.8,CL);tx(&quot;Subtotal &quot;+s.n.split(&quot;,&quot;)[0].toUpperCase(),160,y+4.6,{s:9,b:1,a:&quot;right&quot;,c:TE});tx(fU(s.f.reduce((a,x)=>a+x.t,0)),xT,y+4.6,{s:9,b:1,a:&quot;right&quot;,c:TE});y+=6.8}
+  // Totales
+  sal(c.tot.length*5.6+(tc?24:17));y+=6.5;
+  for(const x of c.tot){tx(x[0],157,y,{a:&quot;right&quot;,c:GR});tx(fU(x[1]),xT,y,{b:1,a:&quot;right&quot;});y+=5.6}
+  y-=2.4;linea(108,y,A,TE,.55);y+=6.2;tx(R.cli?&quot;TOTAL A DESEMBOLSAR&quot;:&quot;TOTAL&quot;,xT-an(fU(c.total),13.5,1)-9,y,{s:10.5,b:1,a:&quot;right&quot;,c:TE});tx(fU(c.total),xT,y,{s:13.5,b:1,a:&quot;right&quot;,c:TE});y+=5;
+  if(tc){tx(fA(c.total*tc)+&quot; al dólar de &quot;+fA(tc)+(P.tcf?&quot; del &quot;+dia(P.tcf):&quot;&quot;),xT,y,{s:9,a:&quot;right&quot;,c:GR});y+=5}
+  // Gastos eventuales: fuera del total
+  if(c.ev.length){sal(c.ev.length*6+16);y+=2;caja(y,6.8,CL);tx(&quot;GASTOS QUE PUEDEN APARECER&quot;,L+3,y+4.6,{s:9,b:1,c:TE});tx(&quot;No están en el total: se pagan solo si ocurren&quot;,xT,y+4.6,{s:8.5,a:&quot;right&quot;,c:GR});y+=6.8;
+    c.ev.forEach(x=>{const n=corta(x.d,125);if(sal(n.length*4.1+2.2))y+=1;n.forEach((s,i)=>tx(s,L+2.8,y+4.3+i*4.1));tx(fU(x.t),xT,y+4.3,{a:&quot;right&quot;});y+=n.length*4.1+1.9;linea(L,y,A,[232,220,203],.2)});y+=1}
+  // Observaciones: recuadro con filete
+  const parr=[];String(P.acla||&quot;&quot;).split(&quot;\n&quot;).forEach(s=>s.trim()&amp;&amp;parr.push(s.trim()));
+  if(R.cli&amp;&amp;c.cred>0)parr.push(&quot;Del total, &quot;+fU(c.cred)+&quot; son créditos fiscales. Recuperarlos depende de tu situación: consultalo con tu contador.&quot;);
+  parr.push(&quot;Los impuestos se confirman con el código de aduana definitivo de cada producto.&quot;+(tc?&quot; Los pesos son de referencia.&quot;:&quot;&quot;));
+  const ren=[];parr.forEach((s,i)=>{const et=i?&quot;&quot;:&quot;Observaciones: &quot;,w0=et?an(et,9,1):0;let l=&quot;&quot;,sg=w0;const W=A-L-9;for(const w of corta(s,W,9).join(&quot; &quot;).split(/\s+/)){const p=l?l+&quot; &quot;+w:w;if(l&amp;&amp;sg+an(p,9)>W){ren.push([l,sg,et&amp;&amp;sg?et:&quot;&quot;]);l=w;sg=0}else l=p}ren.push([l,sg,et&amp;&amp;sg?et:&quot;&quot;])});
+  // Si es corto va entero, con la firma. Solo se parte cuando es muy largo.
+  y+=3;if(ren.length<=20)sal(ren.length*4.7+5+(P.firma?17:0));let i=0;while(i<ren.length){if(y+Math.min(ren.length-i,3)*4.7+6>FIN){d.addPage();y=14}const k=Math.min(ren.length-i,Math.floor((FIN-y-6)/4.7)),h=k*4.7+5;caja(y,h,CL);d.setFillColor(...TE);d.rect(L,y,.9,h,&quot;F&quot;);
+    for(let j=0;j<k;j++){const[s,sg,et]=ren[i+j],yy=y+6+j*4.7;if(et)tx(et,L+4.5,yy,{s:9,b:1});tx(s,L+4.5+sg,yy,{s:9})}y+=h;i+=k}
+  if(P.firma){sal(19);y+=6;linea(155,y,A,TE,.7);y+=5.4;tx(P.firma,A,y,{s:10.5,a:&quot;right&quot;});if(P.cargo){y+=4.8;tx(P.cargo.toUpperCase(),A,y,{s:8.5,b:1,a:&quot;right&quot;,c:TE})}}
+  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);linea(L,285.5,A,[222,210,196],.2);tx(&quot;Enlace Import · Instagram @enlace.import&quot;,L,290,{s:8,c:GR});tx([P.vali&amp;&amp;&quot;Validez: &quot;+P.vali,&quot;N° &quot;+m.num,&quot;Página &quot;+i+&quot; de &quot;+n].filter(Boolean).join(&quot; · &quot;),A,290,{s:8,a:&quot;right&quot;,c:GR})}
+  return{d,nom:(tit+&quot; Enlace &quot;+(cl?cl.nombre+&quot; &quot;:P.cliN?P.cliN+&quot; &quot;:&quot;&quot;)+m.num).replace(/[\\/:*?&quot;<>|]/g,&quot;&quot;)+&quot;.pdf&quot;};
 }
 let urlPdf=&quot;&quot;,docPdf=null;
 async function verPdf(hacer){dice(&quot;Armando el PDF…&quot;);
@@ -1036,7 +1281,7 @@ const cerrarPdf=()=>{$(&quot;ver&quot;).hidden=true;$(&quot;vF&quot;).src=&quot;
 $(&quot;vC&quot;).onclick=cerrarPdf;$(&quot;vD&quot;).onclick=()=>docPdf&amp;&amp;docPdf.d.save(docPdf.nom);$(&quot;ver&quot;).onclick=e=>{if(e.target===$(&quot;ver&quot;))cerrarPdf()};
 addEventListener(&quot;keydown&quot;,e=>{if(e.key===&quot;Escape&quot;&amp;&amp;!$(&quot;ver&quot;).hidden)cerrarPdf()});
 const sirve=()=>{if(!listo())return false;return true};
-$(&quot;bPdf&quot;).onclick=()=>{if(!sirve())return;
+$(&quot;bPdf&quot;).onclick=()=>{if(!sirve())return;if(P.it.some(i=>N(i.pu)&amp;&amp;!i.ok)&amp;&amp;!confirm(&quot;Hay un código de aduana sin confirmar: los impuestos pueden cambiar. ¿Exportar igual?&quot;))return;
   const f=faltan(R).filter(x=>/precio|cambio|dólar|derecho|flete|ganando|deducir/.test(x));if(f.length&amp;&amp;!confirm(&quot;Todavía falta:\n- &quot;+f.join(&quot;\n- &quot;)+&quot;\n\n¿Hacer el PDF igual?&quot;))return;
   verPdf(()=>hacerPdf())};
 
@@ -1097,8 +1342,9 @@ pedirHist();
   <div class="modal">
     <h2 id="adj-title">Archivos y Links</h2>
     <input type="hidden" id="adj-cli-id">
+    <div id="adj-oper"></div>
     <div style="background:var(--gris);border-radius:8px;padding:12px;margin-bottom:12px">
-      <div style="font-size:12px;font-weight:600;margin-bottom:8px;color:var(--muted)">AGREGAR NUEVO</div>
+      <div style="font-size:12px;font-weight:600;margin-bottom:8px;color:var(--muted)">OTRO ARCHIVO O LINK</div>
       <label>Tipo</label>
       <select id="adj-tipo" onchange="toggleAdjTipo()" style="margin-bottom:8px;width:100%;border:1px solid var(--gris-borde);border-radius:7px;padding:8px;font-size:14px">
         <option value="link">🔗 Link / URL</option>
@@ -1536,6 +1782,7 @@ function openAdjuntosCliente(clienteId){
   document.getElementById('adj-url').value = '';
   var ef = document.getElementById('adj-edit-id'); if (ef) ef.value = '';
   var ba = document.getElementById('adj-btn-agregar'); if (ba) ba.textContent = '＋ Agregar';
+  if (c) renderOperAdj(c); else document.getElementById('adj-oper').innerHTML = '';
   renderAdjLista(clienteId);
   openOverlay('modal-adjuntos');
 }
@@ -2329,21 +2576,37 @@ window.addEventListener('message', function(e){
   var f = _comexFrame();
   if (!f || e.source !== f.contentWindow) return;
   var d = e.data || {};
-  if (d.tipo === 'enl-comex-listo') { _comexListo = true; cliMandar(); if (_comexCola) { var m = _comexCola; _comexCola = null; _comexMandar(m); } return; }
+  if (d.tipo === 'enl-comex-listo') { _comexListo = true; cliMandar(); criMandar(); if (_comexCola) { var m = _comexCola; _comexCola = null; _comexMandar(m); } return; }
   if (d.tipo === 'enl-pdf') { pdfLlego(d); return; }
-  if (d.tipo === 'enl-ncm') { ncmBuscar(d.q, d.k); return; }
+  if (d.tipo === 'enl-ncm') { ncmBuscar(d.q, d.k, d.au); return; }
+  if (d.tipo === 'enl-asis') { asisPedir(d); return; }
+  if (d.tipo === 'enl-criterio-set') { criGuardar(d.set); return; }
   if (d.tipo === 'enl-hist') { histMandar(); return; }
   if (d.tipo === 'enl-hist-accion') { histAccion(d.acc, d.cli, d.id); return; }
   if (d.tipo === 'enl-clientes') { cliMandar(); return; }
   if (d.tipo === 'enl-cli-datos') { cliDatos(d.id); return; }
+  if (d.tipo === 'enl-op-abrir') { if (String(d.ruta).indexOf('chat/' + d.id + '/') === 0) _abrirRuta(d.ruta); return; }
+  if (d.tipo === 'enl-op-cargar') { if (puedeVerAdjuntos()) openAdjuntosCliente(d.id); else toast('No tenés permiso para cargar archivos'); return; }
   if (d.tipo === 'enl-provs') { loadProv(); return; }
   if (d.tipo === 'enl-ir-clientes') { irAPagina('clientes'); return; }
   if (d.tipo !== 'enl-comex-guardar' || !d.c) return;
   cgGuardar(d);
 });
 // Códigos de aduana. Se consulta de a uno: la tabla nunca se baja entera.
-async function ncmBuscar(q, k){
-  var out = { tipo:'enl-ncm-res', k:k };
+// Criterio de Gaby: una sola fila, compartida por todas las compus. Se lee una vez al abrir Presupuesto.
+async function criLeer(){ var r = await db.from('enl_criterio').select('datos').eq('id', 1).maybeSingle(); return r.error ? null : (r.data && r.data.datos) || {}; }
+async function criMandar(){ var d = await criLeer(); if (d) _comexMandar({ tipo:'enl-criterio-res', d:d }); }
+var _criFila = Promise.resolve();
+function criGuardar(set){ _criFila = _criFila.then(async function(){
+  var ok = false;
+  try {
+    var d = await criLeer();
+    if (d) { Object.keys(set||{}).forEach(function(k){ d[k] = Object.assign({}, d[k], set[k]); }); var r = await db.from('enl_criterio').update({ datos:d, updated_at:new Date().toISOString() }).eq('id', 1).select('id'); ok = !r.error && !!(r.data||[]).length; }
+  } catch(e){}
+  _comexMandar({ tipo:'enl-criterio-res', ok:ok });
+}); }
+async function ncmBuscar(q, k, au){
+  var out = { tipo:'enl-ncm-res', k:k, au:au };
   try {
     var r = await db.rpc('enl_buscar_ncm', { p_q: String(q||'').slice(0,80) });
     if (r.error) out.error = /PGRST202|42883|42P01/.test(r.error.code||'') ? 'La tabla de códigos todavía no está cargada. Podés poner los porcentajes a mano.' : 'No se pudo buscar. Probá de nuevo.';
@@ -2539,18 +2802,38 @@ function cliMandar(){
   if (!_comexListo) return;
   _comexMandar({ tipo:'enl-clientes-res', clis: ordenarClientes(clientes||[]).filter(function(c){ return c.nombre && c.tipo !== 'Proveedor'; }).map(function(c){ return _pptoCliente(c.id); }) });
 }
-// Al elegir un cliente en el presupuesto: CUIT del último presupuesto y lo que se leyó de su proforma y packing list.
+// Al elegir un cliente en el presupuesto: su último presupuesto, lo que le contó al bot y lo que se leyó de su proforma y packing list.
+var _comexCli = ''; // el cliente que está elegido en Presupuesto
+function _cliInfo(c){
+  return { r:c.op_r||'', res:c.resumen||'', arch:Array.isArray(c.op_a) ? c.op_a : [],
+    links: puedeVerAdjuntos() ? _adjDe(c.id).filter(function(a){ return /^https?:\/\//i.test(a.url||''); }).map(function(a){ return { t:a.titulo || (a.tipo==='foto' ? 'Foto' : 'Link'), u:a.url, f:a.tipo==='foto' }; }) : [] };
+}
 async function cliDatos(id){
-  var r = await db.from('enl_clientes').select('session_id' + (_sinOp ? '' : ', operacion') + ', cuit:cotizaciones->0->p->>cuit, cont:cotizaciones->0->p->>cont, dir:cotizaciones->0->p->>dir').eq('id', id).maybeSingle();
+  _comexCli = String(id);
+  var r = await db.from('enl_clientes').select('session_id' + (_sinOp ? '' : ', operacion') + ', p:cotizaciones->0->p').eq('id', id).maybeSingle();
   if (!r.data) return;
-  var o = r.data.operacion, wa = /^wa:/.test(r.data.session_id||''), m = { tipo:'enl-cli-datos-res', id:id, cuit:r.data.cuit, cont:r.data.cont, dir:r.data.dir, op:o && o.d };
-  var pend = o && (o.falta || o.lee); m.buscando = !!pend && !m.op;
+  var u = r.data.p||{}, c = (clientes||[]).find(function(x){ return String(x.id)===String(id); }) || {}, o = r.data.operacion, wa = /^wa:/.test(r.data.session_id||''), m = { tipo:'enl-cli-datos-res', id:id, cuit:u.cuit, cont:u.cont, dir:u.dir, ult:r.data.p||null, res:c.resumen||'', op:o && o.d };
+  var pend = o && (o.falta || o.lee); m.buscando = !!pend && !m.op && (wa || _operSube);
+  if (o) { c.op_r = o.r; c.op_a = o.archivos; } m.info = _cliInfo(c);
   _comexMandar(m);
   if (_sinOp || m.op && !pend || !wa || o && !pend) return;
   // Llegó un archivo y todavía no se leyó, o la lectura falló: se pide de nuevo. Si no hay nada nuevo, no gasta.
   var d = await _leerIA({ que:'chat', cliente:id });
+  if (d.ok && d.archivos) { c.op_r = d.r; c.op_a = d.archivos; m.info = _cliInfo(c); }
   if (d.ok && d.op && JSON.stringify(d.op) === JSON.stringify(m.op||null)) return;
-  _comexMandar({ tipo:'enl-cli-datos-res', id:id, op: d.ok ? d.op : null, error: d.ok || !m.buscando ? '' : d.error, fin:true });
+  _comexMandar({ tipo:'enl-cli-datos-res', id:id, info:m.info, op: d.ok ? d.op : null, error: d.ok || !m.buscando ? '' : d.error, fin:true });
+}
+// Asistente del presupuesto: un pedido a la IA por cada mensaje, con tope diario en el servidor.
+async function asisPedir(d){
+  var out = { tipo:'enl-asis-res', n:d.n };
+  try {
+    var ss = await db.auth.getSession(), tok = ss && ss.data && ss.data.session ? ss.data.session.access_token : SUPA_KEY;
+    var r = await fetch(SUPA_URL + '/functions/v1/enl-asistente-ppto', { method:'POST', headers:{ 'content-type':'application/json', 'authorization':'Bearer '+tok, 'apikey':SUPA_KEY }, body: JSON.stringify({ m:d.m, e:d.e, h:d.h }) });
+    var j = await r.json().catch(function(){ return {}; });
+    if (r.ok && j.ok) { out.ok = true; out.respuesta = j.respuesta; out.cambios = j.cambios; }
+    else out.error = r.status === 404 ? 'El asistente todavía no está activado.' : j.error || 'No me salió. Probá de nuevo.';
+  } catch(e){ out.error = 'No hay conexión. Probá de nuevo.'; }
+  _comexMandar(out);
 }
 async function _leerIA(cuerpo){
   try {
@@ -2635,7 +2918,7 @@ async function cgGuardar(d){
   histMandar();
   toast(d.env ? '📤 Presupuesto enviado' : '🧮 Guardado en la ficha de ' + (fila.nombre||'el cliente'));
 }
-function _pptoCliente(id){ var c = (clientes||[]).find(function(x){ return String(x.id)===String(id); }) || {}; return { id:id, nombre:c.nombre||'', provincia:c.provincia||'', dato:c.telefono||c.contacto||c.email||'', dir:[c.direccion,c.provincia].filter(Boolean).join(', '), ppto:!!(c.cz_prod||c.cz_t) }; }
+function _pptoCliente(id){ var c = (clientes||[]).find(function(x){ return String(x.id)===String(id); }) || {}; return { id:id, nombre:c.nombre||'', provincia:c.provincia||'', dato:c.telefono||c.contacto||c.email||'', mail:c.email||'', dir:[c.direccion,c.provincia].filter(Boolean).join(', '), ppto:!!(c.cz_prod||c.cz_t), op:!!(c.op_r && Array.isArray(c.op_a) && c.op_a.length) }; }
 // 📄 de la tarjeta: abre el PDF del último presupuesto guardado, sin salir de Clientes.
 var _pdfPide = 0, _pdfUrl = '', _pdfDoc = null;
 async function pdfTarjeta(id){
@@ -2681,6 +2964,44 @@ async function pptoDesdeFicha(i, copia){
   irAPagina('comex');
   _comexMandar({ tipo:'enl-comex-abrir', cli:_pptoCliente(id), p:q.p, m: copia ? {} : { id:q.id, num:q.num, f:q.f, fe:q.fe||null } });
 }
+// Proforma y packing list: lo que mandó por WhatsApp entra solo; lo que llegó por mail se carga en el 📎 y se lee igual.
+var _operSube = false;
+function renderOperAdj(c, aviso, listo){
+  if (document.getElementById('adj-cli-id').value !== String(c.id)) return; // ya se abrió otro cliente
+  document.getElementById('adj-oper').innerHTML = '<div style="background:var(--marca-light);border:1px solid var(--marca-badge);border-radius:8px;padding:12px;margin-bottom:12px"><div style="font-size:14px;font-weight:600">📦 Proforma, factura o packing list</div>' +
+    (_opTarjeta(c) || '<div style="font-size:13px;color:var(--muted);margin-top:2px">En PDF, foto o Excel. Después aparece en Presupuesto al tocar el nombre.</div>') +
+    (aviso ? '<div role="status" style="font-size:13px;line-height:1.45;margin-top:10px">' + aviso + '</div>' : '') +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button type="button" class="btn ' + (listo ? 'btn-secondary' : 'btn-primary') + '" style="flex:1 1 140px" onclick="document.getElementById(\'oper-file\').click()"' + (_operSube ? ' disabled' : '') + '>' + (_operSube ? 'Leyendo…' : 'Elegir archivo') + '</button>' +
+    (listo ? '<button type="button" class="btn btn-primary" style="flex:1 1 140px" onclick="operIrPpto(' + Number(c.id) + ')">🧮 Ir a Presupuesto</button>' : '') + '</div>' +
+    '<input type="file" id="oper-file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.xlsx,.csv,image/*" multiple hidden onchange="operSubir(this)"></div>';
+}
+function operIrPpto(id){ closeModal('modal-adjuntos'); if (document.getElementById('page-comex').hidden) pptoNuevo(id); }
+async function operSubir(inp){
+  var fs = [].slice.call(inp.files), id = document.getElementById('adj-cli-id').value, c = (clientes||[]).find(function(x){ return String(x.id) === id; }); inp.value = '';
+  if (!fs.length || !c || _operSube) return;
+  var dice = function(t, l){ renderOperAdj(c, t, l); };
+  if (fs.length > 4) return dice('Subí hasta 4 archivos por vez.');
+  var malo = fs.find(function(f){ return !/^image\//.test(f.type) && !/\.(pdf|jpe?g|png|webp|heic|xlsx|csv)$/i.test(f.name); });
+  if (malo) return dice('«' + escHtml(malo.name) + '» no se puede leer. Guardalo como PDF y subilo de nuevo.');
+  _operSube = true; dice('Tarda unos segundos. Podés seguir usando el CRM.');
+  var msj, listo = false;
+  try {
+    var arch = [], total = 0;
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i], b = f, nom = f.name;
+      if (/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(nom)) { b = await _achicarFoto(f, 2000); nom = nom.replace(/\.\w+$/, '') + '.jpg'; }
+      total += b.size; if (b.size > 6.5e6 || total > 12e6) throw new Error('peso');
+      arch.push({ nombre: nom.length > 80 ? nom.slice(0, 70) + nom.slice(nom.lastIndexOf('.')) : nom, mt: b.type, data: await _base64(b) });
+    }
+    var d = await _leerIA({ que:'chat', cliente:c.id, subidos:arch });
+    if (d.ok) {
+      c = (clientes||[]).find(function(x){ return String(x.id) === id; }) || c; c.op_r = d.r; c.op_a = d.archivos; renderClientes(); if (_comexListo) cliMandar();
+      listo = !!d.op; msj = (d.avisos||[]).map(escHtml).join('<br>') || '✓ Leída y guardada.';
+      if (_comexListo && _comexCli === id) _comexMandar({ tipo:'enl-cli-datos-res', id:c.id, info:_cliInfo(c), op:d.op || null, fin:true });
+    } else { msj = '⚠ ' + escHtml(d.error); if (_comexListo && _comexCli === id) _comexMandar({ tipo:'enl-cli-datos-res', id:c.id, error:d.error, fin:true }); }
+  } catch(e){ msj = e.message === 'peso' ? 'Pesa demasiado. Subí hasta 6 MB por archivo y 12 MB en total.' : '⚠ No se pudo abrir el archivo. Probá con un PDF.'; }
+  _operSube = false; dice(msj, listo);
+}
 async function renderCotizFicha(c){
   var box = document.getElementById('cli-cotiz'), nuevo = '<button type="button" class="btn btn-primary" style="width:100%;margin-bottom:10px" onclick="pptoDesdeFicha(null)">🧮 Nuevo presupuesto</button>';
   _fichaCz = { id:String(c.id), arr:[] };
@@ -2695,7 +3016,7 @@ async function renderCotizFicha(c){
     var d = new Date(q.f), fe = isNaN(d) ? '' : d.toLocaleDateString('es-AR');
     return '<div style="border:1px solid var(--gris-borde);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:13px;line-height:1.45">' +
       '<div style="display:flex;justify-content:space-between;gap:8px"><b>' + escHtml(q.prod||'Producto') + '</b><b style="white-space:nowrap">' + _usd(q.t) + '</b></div>' +
-      '<div style="color:var(--muted);font-size:12px;margin-bottom:7px">' + escHtml((q.num?q.num+' · ':'') + fe) + (q.fe ? ' · enviado el ' + escHtml(new Date(q.fe).toLocaleDateString('es-AR')) : ' · sin enviar') + '</div>' +
+      '<div style="color:var(--muted);font-size:12px;margin-bottom:7px">' + escHtml((q.num?q.num+' · ':'') + fe) + (q.fe ? ' · enviado el ' + escHtml(new Date(q.fe).toLocaleDateString('es-AR')) : '') + '</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px">' + (q.p ? b('Abrir','pptoDesdeFicha('+i+')') + b('Duplicar','pptoDesdeFicha('+i+',true)') : '') + b('Copiar resumen','cotizCopiar('+i+')') + b('Borrar','cotizBorrar('+i+')') + '</div></div>';
   }).join('') + nuevo;
 }
@@ -3391,7 +3712,7 @@ function clearVozCli(){_vcText='';_vcActive=false;if(_vcRec)try{_vcRec.abort();}
 // ── INICIO ──
 async function init(){
   llenarSelectTipos();
-  irAPagina('softrade'); // se entra siempre por Prospectos
+  irAPagina('mercado'); // se entra siempre por la primera solapa
   setSyncState('ok');
   try { await Promise.all([loadClientes(), loadAdjuntos()]); } catch(e){ setSyncState('error'); }
   // Realtime + respaldo: se arman UNA SOLA VEZ por carga de página. init() corre en cada login; sin
@@ -3647,7 +3968,7 @@ async function datosCli(id){
   if (x.op) (Array.isArray(x.op.items) ? x.op.items : []).forEach(function(i){ sumar(i.d, String(i.hs||'').replace(/\D/g,''), !x.op.moneda || x.op.moneda === 'USD' ? num(i.pu) : 0, 'proforma'); });
   const m = String(x.resumen||'').match(/Producto: (.+)/), n = String(x.notas||'').match(/Importa: ([^.\n]+)/);
   if (!P.length) [[m, 'lo que contó'], [n, 'Prospectos']].forEach(function(y){ if (y[0]) y[0][1].split(/[,;+\/]| y /).slice(0,8).forEach(function(t){ sumar(t, '', 0, y[1]); }); });
-  return cGuard[id] = { id:c.id, nombre:c.nombre, prods:P.slice(0,20) };
+  return cGuard[id] = { id:c.id, nombre:c.nombre, prods:P.slice(0,20), op:x.op||null };
 }
 // Primero por código de aduana. Si no hay, por nombre: todas las palabras y, si no aparece, las dos primeras o la primera.
 // Lo habitual: el precio del medio y la franja donde cae la mitad de las compras. Un precio raro no lo mueve, como sí pasa con el promedio.
@@ -3808,7 +4129,7 @@ function pintarOper(){
 }
 function operNueva(){
   const l = (clientes||[]).filter(function(c){ return c.nombre && c.tipo !== 'Proveedor'; }).sort(function(a,b){ return a.nombre.localeCompare(b.nombre); });
-  $('hub-modal-c').innerHTML = '<h2>Nueva operación</h2><label>Cliente<select id="on-c"><option value="">Escribir el nombre</option>' + l.map(function(c){ return '<option value="' + c.id + '">' + E(c.nombre) + (c.cz_prod || c.cz_t ? ' · con presupuesto' : '') + '</option>'; }).join('') + '</select></label><label id="on-nl">Nombre<input id="on-n" type="text"></label><p class="hub-n">Si el cliente tiene un presupuesto guardado, se traen el proveedor, los productos y los valores.</p><div class="modal-actions"><button type="button" class="btn btn-secondary" data-cerrar>Cancelar</button><button type="button" class="btn btn-primary" data-ocrear>Crear</button></div>';
+  $('hub-modal-c').innerHTML = '<h2>Nueva operación</h2><label>Cliente<select id="on-c"><option value="">Escribir el nombre</option>' + l.map(function(c){ return '<option value="' + c.id + '">' + E(c.nombre) + (c.cz_prod || c.cz_t ? ' · con presupuesto' : '') + '</option>'; }).join('') + '</select></label><label id="on-nl">Nombre<input id="on-n" type="text"></label><p class="hub-n">Se completa con su presupuesto. Si todavía no tiene, con lo que mandó o contó por WhatsApp.</p><div class="modal-actions"><button type="button" class="btn btn-secondary" data-cerrar>Cancelar</button><button type="button" class="btn btn-primary" data-ocrear>Crear</button></div>';
   $('on-c').onchange = function(){ $('on-nl').hidden = !!this.value; }; openOverlay('hub-modal');
 }
 async function delPresupuesto(id){
@@ -3820,8 +4141,11 @@ async function operCrear(){
   const id = $('on-c').value, c = id && clientes.find(function(x){ return String(x.id) === id; }), nom = c ? c.nombre : $('on-n').value.trim(); if (!nom) return toast('Elegí un cliente o escribí el nombre');
   const d = { canal:'PENDIENTE', fechas:[], chk:{}, docs:[], hist:[{ e:'OC_EMITIDA', f:hoy() }], cost:{ iva:21, unid:1 } }, b = id ? await delPresupuesto(id) : null;
   if (b) { Object.assign(d, { prov:b.p.prov||'', fac:b.p.fact||'', po:b.p.oc||'', prod:b.its.map(function(i){ return i.d; }).filter(Boolean).slice(0,3).join(', '), ppto:b.q.num||'' }); Object.assign(d.cost, { fob:Math.round(b.fob*100)/100, flete:b.flete||'', seguro:b.seg||'', tc:num(b.p.tc)||'', unid:b.its.reduce(function(a,i){ return a+num(i.qty); },0)||1 }); if (b.p.emb) d.fechas.push({ t:'ETD', p:b.p.emb }); if (b.p.arr) d.fechas.push({ t:'ETA', p:b.p.arr }); d.sim = simDe(b); }
+  // Sin presupuesto: se usa lo que mandó o contó por WhatsApp.
+  const k = id && !b ? await datosCli(id) : null, o = k && k.op;
+  if (k) { d.prod = k.prods.map(function(i){ return i.d; }).slice(0,3).join(', '); if (o) { Object.assign(d, { prov:o.proveedor||'', fac:o.nro||'', po:o.orden||'' }); const its = o.items||[]; d.cost.unid = its.reduce(function(a,i){ return a+num(i.qty); },0)||1; if (o.moneda === 'USD') Object.assign(d.cost, { fob:Math.round(its.reduce(function(a,i){ return a+num(i.qty)*num(i.pu); },0)*100)/100||'', flete:o.flete||'', seguro:o.seguro||'' }); } }
   const r = await db.from('enl_operaciones').insert({ cliente:nom, cliente_id:id ? +id : null, d:d }).select().single(); if (r.error || !r.data) return toast('⚠ No se pudo crear');
-  closeModal('hub-modal'); alDia(r.data); opA = r.data; opT = 'datos'; pintarOper(); window.scrollTo(0,0); toast(b ? 'Creada con los datos del presupuesto ✓' : 'Creada ✓');
+  closeModal('hub-modal'); alDia(r.data); opA = r.data; opT = 'datos'; pintarOper(); window.scrollTo(0,0); toast(b ? 'Creada con los datos del presupuesto ✓' : d.prod || d.prov ? 'Creada con lo que mandó el cliente ✓' : 'Creada ✓');
 }
 function alDia(o){ const x = { id:o.id, cliente:o.cliente, cliente_id:o.cliente_id, estado:o.estado, updated_at:o.updated_at, po:o.d.po, fac:o.d.fac, prod:o.d.prod, canal:o.d.canal, fechas:o.d.fechas }, i = (oper||[]).findIndex(function(y){ return y.id === o.id; }); if (i < 0) (oper = oper||[]).unshift(x); else oper[i] = x; }
 async function operLeer(id){ const r = await db.from('enl_operaciones').select('*').eq('id', id).maybeSingle(); if (r.error || !r.data) { toast('⚠ No se pudo abrir'); return null; } return r.data; }

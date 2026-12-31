@@ -70,7 +70,7 @@ const dib={ // íconos de 100 x 100, a trazo
 const lado=409.6;[...Object.keys(dib),''].forEach((n,i)=>{const x=i*lado,y=900,h=410;g.save();g.beginPath();g.rect(x,y,lado,h);g.clip();g.fillStyle='#cda06c';g.fillRect(x,y,lado,h);
  for(let k=0;k<90;k++){g.fillStyle=k%2?'#ffffff0d':'#5a34100b';g.fillRect(x+(k*73.7)%lado,y,2+k%3,h)}
  g.fillStyle='#e4c79c';g.fillRect(x,y+h/2-26-(n?152:0),lado,n?44:52);g.strokeStyle='#8a6234';g.lineWidth=7;g.strokeRect(x+2,y+2,lado-4,h-4);
- if(n){g.save();g.translate(x+lado/2-62,y+122);g.scale(1.24,1.24);g.strokeStyle='#3a2210';g.lineWidth=7;g.lineJoin=g.lineCap='round';g.stroke(new Path2D(dib[n]));g.restore();g.fillStyle='#3a2210';g.textAlign='center';g.font='700 66px "Instrument Sans", Arial, sans-serif';g.fillText(n,x+lado/2,y+338);g.textAlign='left'}
+ if(n){g.save();g.translate(x+lado/2-62,y+122);g.scale(1.24,1.24);g.strokeStyle='#3a2210';g.lineWidth=7;g.lineJoin=g.lineCap='round';g.stroke(new Path2D(dib[n]));g.restore();g.fillStyle='#3a2210';g.textAlign='center';g.font='700 66px "Instrument Sans", Arial, sans-serif';g.fillText(window.ENLACE?.cajas?.[n]||n,x+lado/2,y+338);g.textAlign='left'}
  g.restore()});
 g.fillStyle='#ffffffe8';g.font='600 25px "Instrument Sans", Arial, sans-serif';g.fillText('ENLACE IMPORT',.18*2048+118,1424+92);
 // ---- programas
@@ -104,7 +104,7 @@ const pintar=()=>{if(muerto)return;const w=cv.clientWidth,h=cv.clientHeight,r=Ma
  const M=[giro(0,0,0,0),giro(-ab*2.2,L,0,A-.02),giro(ab*2.25,L,0,-A+.02)];for(let i=0;i<4;i++)M.push(giro(0,2.86+sal*[.0,.2,.34,.12][i],.18+(i<2?1.06:0),i%2?-.555:.555));M.push(M[0]);
  // tamaño fijo: la cámara compensa el giro para que el contenedor cerrado ocupe siempre lo mismo que abierto
  const fv=.42,asp=w/h,ag=Math.min(1,Math.abs(gx)),base=Math.max(3.85/asp,2.35)/Math.tan(fv/2);
- const cam=(g,q,k,dis)=>{const n=mez(.68,1.06,g)+q,l=mez(.2,.24,g),c=[mez(0,1.3,g*(1-k)),mez(1.12,1.2,g),0],e=[c[0]+Math.sin(n)*Math.cos(l)*dis,c[1]+Math.sin(l)*dis,Math.cos(n)*Math.cos(l)*dis];return{e,V:por(lente(fv,asp,1,60),mirar(e,c))}};
+ const cam=(g,q,k,dis)=>{const n=mez(.68,1.06,g)+q,l=mez(.2,.24,g),c=[mez(0,1.3,g*(1-k)),mez(1.12,.88,g),0],e=[c[0]+Math.sin(n)*Math.cos(l)*dis,c[1]+Math.sin(l)*dis,Math.cos(n)*Math.cos(l)*dis];return{e,V:por(lente(fv,asp,1,60),mirar(e,c))}};
  const talla=V=>{let a=9,b=-9,c=9,d=-9;for(const X of[-L,L])for(const Y of[0,H])for(const Z of[-A,A]){const f=i=>V[i]*X+V[i+4]*Y+V[i+8]*Z+V[i+12],q=f(3),u=f(0)/q,v=f(1)/q;a=Math.min(a,u);b=Math.max(b,u);c=Math.min(c,v);d=Math.max(d,v)}return Math.sqrt((b-a)*(d-c))};
  const fin=talla(cam(1,0,0,base).V);let dis=base;for(let i=0;i<4;i++)dis*=talla(cam(gi,0,0,dis).V)/fin;
  const{e,V}=cam(gi,gx,ag,dis*(1+.3*suave(ag)));
@@ -115,7 +115,7 @@ const pintar=()=>{if(muerto)return;const w=cv.clientWidth,h=cv.clientHeight,r=Ma
  gl.uniform2f(u.R,W,K);gl.uniform1f(u.piso,1);gl.uniformMatrix4fv(u.M,false,M[7]);gl.depthMask(false);gl.bindVertexArray(mallas[7].a);gl.drawArrays(gl.TRIANGLES,0,6);gl.depthMask(true);gl.uniform1f(u.piso,0);
  mallas.forEach((m,i)=>{if(i===7)return;gl.uniformMatrix4fv(u.M,false,M[i]);gl.bindVertexArray(m.a);gl.drawArrays(gl.TRIANGLES,0,m.n)})};
 // solo dibuja mientras algo se mueve
-let agarrado=0,ax=0;const seguir=()=>{x+=(meta-x)*.11;if(!agarrado){gx+=vel;vel*=.93}const q=Math.abs(meta-x)<.001&&Math.abs(vel)<.0004;if(q){x=meta;vel=0;corre=0}pintar();if(!q)requestAnimationFrame(seguir)};
+let agarrado=0,ax=0;const seguir=()=>{x+=(meta-x)*.2;if(!agarrado){gx+=vel;vel*=.93}const q=Math.abs(meta-x)<.001&&Math.abs(vel)<.0004;if(q){x=meta;vel=0;corre=0}pintar();if(!q)requestAnimationFrame(seguir)};
 const andar=()=>{if(!corre&&visto){corre=1;requestAnimationFrame(seguir)}};
 const medir=()=>{const b=caja.getBoundingClientRect(),h=innerHeight;meta=quieto?1:lim((h*.86-(b.top+b.height/2))/(h*.42));if(quieto)x=1;if(cv.clientWidth!==ancho||Math.abs(meta-x)>.001){ancho=cv.clientWidth;andar()}};
 cv.addEventListener('pointerdown',e=>{agarrado=1;ax=e.clientX;vel=0;cv.setPointerCapture(e.pointerId);cv.classList.add('ag')});

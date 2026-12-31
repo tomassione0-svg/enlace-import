@@ -23,6 +23,21 @@
 5. Controlamos la carga: Verificamos que haya llegado lo que se pidió antes de la entrega.
 6. Entregamos con factura: La mercadería llega a tu depósito, lista para usar o vender.
 
+## Servicios
+- Investigación de mercado: Análisis de la competencia, búsqueda de proveedores y estudio de la partida arancelaria con registros de importación.
+- Desarrollo de proveedores internacionales: Buscamos fábricas, las evaluamos y comparamos sus cotizaciones. Si ya tenés una, la verificamos.
+- Compras en China: Negociamos con la fábrica, desarrollamos tu marca, seguimos la producción y juntamos la carga de varios proveedores en un solo envío.
+- Control de calidad en origen: Visitamos y verificamos la fábrica, revisamos muestras y controlamos el pedido antes del embarque.
+- Despacho de aduana: Preparamos la documentación y hacemos el despacho de importación o de exportación, también con regímenes especiales.
+- Clasificación y costos: Vemos la posición arancelaria, el valor en aduana, los impuestos, los permisos y los posibles beneficios antes de que compres.
+- Flete internacional: Barco, avión o camión, puerta a puerta, con seguro y seguimiento del embarque.
+- Certificaciones y permisos: Analizamos qué necesita tu producto y hacemos los trámites ante cada organismo.
+- Zona Franca La Plata: Guardás la mercadería en depósito y la retirás de a partes. Los impuestos de cada parte se pagan al retirarla.
+- Pagos y cobros del exterior: Te orientamos con las normas del Banco Central para pagarle a tu proveedor o cobrar una exportación.
+- Tu área de comercio exterior: Seguimos tus operaciones, los costos y los reportes como si fuéramos parte de tu equipo.
+- Vender en otros países: Te acompañamos a exportar y a entrar en un mercado nuevo: normas, registros, logística y socios en destino.
+- Capacitación y viajes a China: Cursos para tu equipo, mentorías y viajes en grupo reducido, con traductora.
+
 ## Casos reales
 - Módulos habitacionales: 5 contenedores, una sola operación. Mover cinco contenedores a la vez y que todo llegara junto hasta el terreno. Visitamos la fábrica, elegimos al proveedor, resolvimos las certificaciones en origen y coordinamos el viaje, la aduana y la grúa. Los módulos se descargaron y se entregaron en destino.
 - Botas de presoterapia: de una idea a una marca propia. Un cliente que arrancaba de cero y quería vender con su propia marca. Encontramos la fábrica, desarrollamos la marca con el proveedor y resolvimos los permisos locales antes de vender. Hoy importa todos los meses, por avión y por barco.
@@ -39,18 +54,19 @@
 - 300 sillas de camping para vender de a poco. Una carga chica, para vender de a partes. Juntamos la mercadería en origen y viajó en un contenedor compartido hasta Zona Franca. Se retira a medida que se vende. Los impuestos se pagan al retirar.
 
 ## Páginas
-- [Importación llave en mano para pymes argentinas | Enlace Import](index.html): Importá productos de cualquier rubro y desde cualquier país. Buscamos la fábrica, hacemos la importación, controlamos la carga y la entregamos con factura.
-- [Cómo trabajamos | Enlace Import](como-trabajamos.html): Los seis pasos de una importación con Enlace, qué hacés vos, qué hacemos nosotros, cómo cuidamos tu compra y cuándo conviene importar.
-- [Casos reales de importación | Enlace Import](casos.html): Módulos habitacionales, maquinaria, piedra natural, colchones y productos con marca propia: qué trajimos y cómo resolvimos cada importación.
-- [Importar equipos de estética en Argentina | Enlace Import](estetica.html): Traemos aparatología, camillas y mobiliario para tu centro de estética. Vemos si necesita autorización, coordinamos la muestra y entregamos con factura.
-- [Importar maquinaria agrícola en Argentina | Enlace Import](agro.html): Traemos implementos, repuestos y herramientas para el agro. Buscamos la fábrica, revisamos medidas y materiales, y entregamos con factura.
-- [Importar equipos para minería en Argentina | Enlace Import](mineria.html): Traemos equipos, repuestos y accesorios para minería. Revisamos fichas técnicas y medidas, juntamos proveedores en una sola carga y entregamos con factura.
-- [Importar paneles solares e inversores en Argentina | Enlace](energia.html): Traemos paneles solares, baterías, inversores y accesorios para tu empresa. Revisamos fichas técnicas y certificados, y entregamos con factura.
-- [Cuánto cuesta importar un producto a Argentina | Enlace](cuanto-cuesta-importar.html): Qué compone el costo de importar a Argentina: producto, flete, aduana, impuestos, gastos locales y entrega. Y qué datos hacen falta para calcularlo.
-- [Calculadora de costos de importación en Argentina | Enlace](calculadora.html): Calculá cuánto te sale cada unidad importada, puesta en tu depósito: flete, derechos, tasa e IVA. Comparalo con lo que pagás hoy. Gratis y sin dejar datos.
-- [Buscar un producto por foto para importar | Enlace](buscar-por-foto.html): Subí una foto del producto y encontrá quién lo vende, con qué nombre y a qué precio se publica. Después calculá cuánto cuesta importarlo. Gratis.
-- [Cómo importar sin ser importador en Argentina | Enlace](importar-sin-ser-importador.html): Si no estás inscripto como importador, una empresa puede hacer la importación por vos. Compará las dos opciones y mirá cuándo conviene cada una.
-- [Preguntas frecuentes sobre importar | Enlace Import](preguntas.html): Respuestas claras sobre importar a Argentina: qué hace falta, cuánto cuesta, contenedor compartido, etiquetado, Zona Franca y factura.
+- [Importación llave en mano para pymes argentinas | Enlace Import](https://enlaceimport.com.ar/): Importá productos de cualquier rubro y desde cualquier país. Buscamos la fábrica, hacemos la importación, controlamos la carga y la entregamos con factura.
+- [Servicios de comercio exterior en Argentina | Enlace Import](https://enlaceimport.com.ar/servicios.html): Investigación de mercado, búsqueda de proveedores, flete, despacho de aduana, certificaciones y Zona Franca. Contratá la operación completa o una parte.
+- [Cómo trabajamos | Enlace Import](https://enlaceimport.com.ar/como-trabajamos.html): Los seis pasos de una importación con Enlace, qué hacés vos, qué hacemos nosotros, cómo cuidamos tu compra y cuándo conviene importar.
+- [Casos reales de importación | Enlace Import](https://enlaceimport.com.ar/casos.html): Módulos habitacionales, maquinaria, piedra natural, colchones y productos con marca propia: qué trajimos y cómo resolvimos cada importación.
+- [Importar equipos de estética en Argentina | Enlace Import](https://enlaceimport.com.ar/estetica.html): Traemos aparatología, camillas y mobiliario para tu centro de estética. Vemos si necesita autorización, coordinamos la muestra y entregamos con factura.
+- [Importar maquinaria agrícola en Argentina | Enlace Import](https://enlaceimport.com.ar/agro.html): Traemos implementos, repuestos y herramientas para el agro. Buscamos la fábrica, revisamos medidas y materiales, y entregamos con factura.
+- [Importar equipos para minería en Argentina | Enlace Import](https://enlaceimport.com.ar/mineria.html): Traemos equipos, repuestos y accesorios para minería. Revisamos fichas técnicas y medidas, juntamos proveedores en una sola carga y entregamos con factura.
+- [Importar paneles solares e inversores en Argentina | Enlace](https://enlaceimport.com.ar/energia.html): Traemos paneles solares, baterías, inversores y accesorios para tu empresa. Revisamos fichas técnicas y certificados, y entregamos con factura.
+- [Cuánto cuesta importar un producto a Argentina | Enlace](https://enlaceimport.com.ar/cuanto-cuesta-importar.html): Qué compone el costo de importar a Argentina: producto, flete, aduana, impuestos, gastos locales y entrega. Y qué datos hacen falta para calcularlo.
+- [Calculadora de costos de importación en Argentina | Enlace](https://enlaceimport.com.ar/calculadora.html): Calculá cuánto te sale cada unidad importada, puesta en tu depósito: flete, derechos, tasa e IVA. Comparalo con lo que pagás hoy. Gratis y sin dejar datos.
+- [Buscar un producto por foto para importar | Enlace](https://enlaceimport.com.ar/buscar-por-foto.html): Subí una foto del producto y encontrá quién lo vende, con qué nombre y a qué precio se publica. Después calculá cuánto cuesta importarlo. Gratis.
+- [Cómo importar sin ser importador en Argentina | Enlace](https://enlaceimport.com.ar/importar-sin-ser-importador.html): Si no estás inscripto como importador, una empresa puede hacer la importación por vos. Compará las dos opciones y mirá cuándo conviene cada una.
+- [Preguntas frecuentes sobre importar | Enlace Import](https://enlaceimport.com.ar/preguntas.html): Respuestas claras sobre importar a Argentina: qué hace falta, cuánto cuesta, contenedor compartido, etiquetado, Zona Franca y factura.
 
 ## Preguntas frecuentes
 

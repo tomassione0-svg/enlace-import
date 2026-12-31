@@ -115,8 +115,8 @@ const pintar=()=>{if(muerto)return;const w=cv.clientWidth,h=cv.clientHeight,r=Ma
  gl.uniform2f(u.R,W,K);gl.uniform1f(u.piso,1);gl.uniformMatrix4fv(u.M,false,M[7]);gl.depthMask(false);gl.bindVertexArray(mallas[7].a);gl.drawArrays(gl.TRIANGLES,0,6);gl.depthMask(true);gl.uniform1f(u.piso,0);
  mallas.forEach((m,i)=>{if(i===7)return;gl.uniformMatrix4fv(u.M,false,M[i]);gl.bindVertexArray(m.a);gl.drawArrays(gl.TRIANGLES,0,m.n)})};
 // solo dibuja mientras algo se mueve
-let agarrado=0,ax=0;const seguir=()=>{x+=(meta-x)*.2;if(!agarrado){gx+=vel;vel*=.93}const q=Math.abs(meta-x)<.001&&Math.abs(vel)<.0004;if(q){x=meta;vel=0;corre=0}pintar();if(!q)requestAnimationFrame(seguir)};
-const andar=()=>{if(!corre&&visto){corre=1;requestAnimationFrame(seguir)}};
+let agarrado=0,ax=0;let antes=0;const seguir=t=>{const dt=Math.min(50,Math.max(1,t-antes));antes=t;x+=(meta-x)*(1-Math.exp(-dt/110));if(!agarrado){gx+=vel;vel*=.93}const q=Math.abs(meta-x)<.001&&Math.abs(vel)<.0004;if(q){x=meta;vel=0;corre=0}pintar();if(!q)requestAnimationFrame(seguir)};
+const andar=()=>{if(!corre&&visto){corre=1;antes=performance.now();requestAnimationFrame(seguir)}};
 const medir=()=>{const b=caja.getBoundingClientRect(),h=innerHeight;meta=quieto?1:lim((h*.86-(b.top+b.height/2))/(h*.42));if(quieto)x=1;if(cv.clientWidth!==ancho||Math.abs(meta-x)>.001){ancho=cv.clientWidth;andar()}};
 cv.addEventListener('pointerdown',e=>{agarrado=1;ax=e.clientX;vel=0;cv.setPointerCapture(e.pointerId);cv.classList.add('ag')});
 cv.addEventListener('pointermove',e=>{if(!agarrado)return;const d=(ax-e.clientX)*.008;ax=e.clientX;gx+=d;vel=d*.6;caja.classList.add('girado');andar()});

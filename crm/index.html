@@ -176,6 +176,7 @@ body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);
 .prov{background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:10px;padding:13px 14px;margin-bottom:10px;font-size:13px;line-height:1.5}.prov .c{display:flex;justify-content:space-between;gap:10px}.prov h3{font-size:15px;font-weight:600;margin:0;overflow-wrap:anywhere}.prov .p{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}.prov .m{color:var(--muted);overflow-wrap:anywhere}.prov .b{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.prov .b>*{font:500 12px inherit;font-family:inherit;border:1px solid var(--gris-borde);border-radius:7px;background:#fff;color:var(--texto);padding:6px 10px;cursor:pointer;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pil{font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;background:var(--gris);white-space:nowrap}.pil.rev{background:var(--amber-light);color:var(--amber)}
 .docf{display:flex;align-items:center;gap:4px;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:8px;margin-bottom:6px}.docf button{background:none;border:0;cursor:pointer;font-family:inherit;color:var(--texto)}.docf .a{flex:1;min-width:0;display:flex;gap:10px;align-items:center;text-align:left;padding:11px 12px;font-size:13.5px;font-weight:500;overflow-wrap:anywhere}.docf small{display:block;font-weight:400;color:var(--muted);font-size:12px}.docf .e{padding:11px 14px;font-size:16px;color:var(--muted)}
+.pap-q{margin:4px 0 12px}.modal .pap-q label{display:flex;align-items:center;gap:9px;margin:0;padding:7px 0;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--texto);cursor:pointer}.modal .pap-q label[hidden]{display:none}.modal .pap-q input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--marca)}#modal-pap a.btn{text-decoration:none}#modal-pap [hidden]{display:none}#modal-pap textarea{min-height:220px;line-height:1.45}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.dos>label{min-width:0}.modal label[hidden]{display:none}
 /* Solapas del Hub */
 .hub-t{overflow-x:auto;background:var(--card-bg);border:1px solid var(--gris-borde);border-radius:10px;-webkit-overflow-scrolling:touch}.hub-alto{max-height:380px;overflow-y:auto}.hub-t table{width:100%;border-collapse:collapse;font-size:12.5px}.hub-t th,.hub-t td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--gris-borde);vertical-align:top;min-width:70px}.hub-t th{font-size:11px;color:var(--muted);position:sticky;top:0;background:var(--card-bg);white-space:nowrap}.hub-t .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.hub-t input{width:20px;height:20px;accent-color:var(--marca)}.hub-t td:first-child,.hub-t th:first-child{min-width:0}
@@ -529,11 +530,12 @@ details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13
 
   <fieldset><legend><span>📦 Productos</span></legend>
     <div id=&quot;items&quot;></div>
-    <div class=&quot;dosb&quot;><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bIt&quot;>＋ Agregar producto</button><button type=&quot;button&quot; id=&quot;bNu&quot;>Borrar todo</button></div><p id=&quot;pyv&quot; class=&quot;note&quot;></p></fieldset>
+    <div class=&quot;dosb&quot;><button type=&quot;button&quot; class=&quot;add&quot; id=&quot;bIt&quot;>＋ Agregar producto</button><button type=&quot;button&quot; id=&quot;bNu&quot;>Borrar todo</button><button type=&quot;button&quot; id=&quot;bPa&quot; hidden>✉ Pedir papeles al proveedor</button></div><p id=&quot;pyv&quot; class=&quot;note&quot;></p></fieldset>
 
   <fieldset><legend><span>🚢 Viaje</span></legend><div class=&quot;grid&quot;>
     <label>Proveedor<input id=&quot;prov&quot; type=&quot;text&quot; list=&quot;lprov&quot; placeholder=&quot;Elegí uno de la lista o escribilo&quot;><datalist id=&quot;lprov&quot;></datalist></label>
     <label>Origen<input id=&quot;pais&quot; type=&quot;text&quot;></label>
+    <label id=&quot;lco&quot; hidden>Certificado de origen Mercosur<select id=&quot;co&quot;><option value=&quot;&quot;>Elegir</option><option value=&quot;si&quot;>Sí, lo manda el proveedor</option><option value=&quot;no&quot;>No lo tiene</option></select><small id=&quot;coT&quot;></small></label>
     <label>Cómo viaja<select id=&quot;modo&quot;><option>Marítimo</option><option>Aéreo</option><option>Terrestre</option></select></label>
     <label id=&quot;lcar&quot;>Contenedor<select id=&quot;carga&quot;><option value=&quot;&quot;>Elegir</option><option value=&quot;completo&quot;>Completo, solo esta carga</option><option value=&quot;compartido&quot;>Compartido con otros</option></select><small id=&quot;carT&quot;></small></label>
     <label>Quién importa<select id=&quot;quien&quot;><option value=&quot;enlace&quot;>Enlace</option><option value=&quot;cliente&quot;>El cliente, con su CUIT</option></select></label>
@@ -621,7 +623,7 @@ details.box{padding:0 14px}details.box summary{padding:13px 0}table{font-size:13
 <script>
 {
 const PROV=[&quot;CABA&quot;,&quot;Buenos Aires&quot;,&quot;Catamarca&quot;,&quot;Chaco&quot;,&quot;Chubut&quot;,&quot;Córdoba&quot;,&quot;Corrientes&quot;,&quot;Entre Ríos&quot;,&quot;Formosa&quot;,&quot;Jujuy&quot;,&quot;La Pampa&quot;,&quot;La Rioja&quot;,&quot;Mendoza&quot;,&quot;Misiones&quot;,&quot;Neuquén&quot;,&quot;Río Negro&quot;,&quot;Salta&quot;,&quot;San Juan&quot;,&quot;San Luis&quot;,&quot;Santa Cruz&quot;,&quot;Santa Fe&quot;,&quot;Santiago del Estero&quot;,&quot;Tierra del Fuego&quot;,&quot;Tucumán&quot;];
-const TXT=[&quot;cliN&quot;,&quot;modo&quot;,&quot;inc&quot;,&quot;quien&quot;,&quot;tdoc&quot;,&quot;cuit&quot;,&quot;cont&quot;,&quot;dir&quot;,&quot;firma&quot;,&quot;cargo&quot;,&quot;fecha&quot;,&quot;tcf&quot;,&quot;oc&quot;,&quot;expo&quot;,&quot;impo&quot;,&quot;desp&quot;,&quot;proc&quot;,&quot;adu&quot;,&quot;tran&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;,&quot;jur&quot;,&quot;prov&quot;,&quot;fact&quot;,&quot;pais&quot;,&quot;dest&quot;,&quot;mon&quot;,&quot;pro&quot;,&quot;vali&quot;,&quot;acla&quot;,&quot;carga&quot;];
+const TXT=[&quot;cliN&quot;,&quot;modo&quot;,&quot;inc&quot;,&quot;quien&quot;,&quot;tdoc&quot;,&quot;cuit&quot;,&quot;cont&quot;,&quot;dir&quot;,&quot;firma&quot;,&quot;cargo&quot;,&quot;fecha&quot;,&quot;tcf&quot;,&quot;oc&quot;,&quot;expo&quot;,&quot;impo&quot;,&quot;desp&quot;,&quot;proc&quot;,&quot;adu&quot;,&quot;tran&quot;,&quot;doct&quot;,&quot;emb&quot;,&quot;arr&quot;,&quot;jur&quot;,&quot;prov&quot;,&quot;fact&quot;,&quot;pais&quot;,&quot;dest&quot;,&quot;mon&quot;,&quot;pro&quot;,&quot;vali&quot;,&quot;acla&quot;,&quot;carga&quot;,&quot;co&quot;];
 const NUM=[&quot;bul&quot;,&quot;ajI&quot;,&quot;ajD&quot;,&quot;cx&quot;,&quot;tc&quot;,&quot;gor&quot;,&quot;fcot&quot;,&quot;tar&quot;,&quot;fad&quot;,&quot;segp&quot;,&quot;segf&quot;,&quot;sim&quot;,&quot;marg&quot;,&quot;fee&quot;,&quot;impv&quot;,&quot;zfs&quot;,&quot;zfn&quot;,&quot;zfm&quot;,&quot;zfi&quot;,&quot;zft&quot;,&quot;zfa&quot;,&quot;zfr&quot;,&quot;zfo&quot;,&quot;zfq&quot;,&quot;zff&quot;];
 const ITN=[&quot;qty&quot;,&quot;pu&quot;,&quot;kg&quot;,&quot;m3&quot;,&quot;die&quot;,&quot;te&quot;,&quot;iva&quot;,&quot;ivaa&quot;,&quot;gan&quot;,&quot;iibb&quot;];
 const itNuevo=()=>({d:&quot;&quot;,sku:&quot;&quot;,ob:&quot;&quot;,bu:false,ncm:&quot;&quot;,qty:&quot;&quot;,pu:&quot;&quot;,kg:&quot;&quot;,m3:&quot;&quot;,die:&quot;&quot;,te:3,iva:21,ivaa:20,gan:6,iibb:2.5,merc:false,av:&quot;&quot;,ok:false});
@@ -646,7 +648,7 @@ function puerto(p){
 }
 const hoy=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const firmaDe=k=>{try{return localStorage.getItem(&quot;enlace-&quot;+k)||&quot;&quot;}catch(e){return&quot;&quot;}};
-const nuevo=()=>({cliN:&quot;&quot;,tdoc:&quot;Presupuesto&quot;,cuit:&quot;&quot;,cont:&quot;&quot;,dir:&quot;&quot;,firma:firmaDe(&quot;firma&quot;),cargo:firmaDe(&quot;cargo&quot;),fecha:hoy(),tcf:&quot;&quot;,oc:&quot;&quot;,expo:&quot;&quot;,impo:&quot;&quot;,desp:&quot;&quot;,proc:&quot;&quot;,adu:&quot;&quot;,tran:&quot;&quot;,doct:&quot;&quot;,emb:&quot;&quot;,arr:&quot;&quot;,jur:&quot;&quot;,bul:&quot;&quot;,ajI:&quot;&quot;,ajD:&quot;&quot;,ben:false,quien:&quot;enlace&quot;,prov:&quot;&quot;,fact:&quot;&quot;,pais:&quot;China&quot;,dest:&quot;&quot;,mon:&quot;USD&quot;,inc:&quot;FOB&quot;,pro:&quot;v&quot;,modo:&quot;Marítimo&quot;,vali:&quot;&quot;,acla:&quot;&quot;,au:{},
+const nuevo=()=>({cliN:&quot;&quot;,tdoc:&quot;Presupuesto&quot;,cuit:&quot;&quot;,cont:&quot;&quot;,dir:&quot;&quot;,firma:firmaDe(&quot;firma&quot;),cargo:firmaDe(&quot;cargo&quot;),fecha:hoy(),tcf:&quot;&quot;,oc:&quot;&quot;,expo:&quot;&quot;,impo:&quot;&quot;,desp:&quot;&quot;,proc:&quot;&quot;,adu:&quot;&quot;,tran:&quot;&quot;,doct:&quot;&quot;,emb:&quot;&quot;,arr:&quot;&quot;,jur:&quot;&quot;,bul:&quot;&quot;,ajI:&quot;&quot;,ajD:&quot;&quot;,ben:false,quien:&quot;enlace&quot;,prov:&quot;&quot;,fact:&quot;&quot;,pais:&quot;China&quot;,dest:&quot;&quot;,mon:&quot;USD&quot;,inc:&quot;FOB&quot;,pro:&quot;v&quot;,modo:&quot;Marítimo&quot;,vali:&quot;&quot;,acla:&quot;&quot;,co:&quot;&quot;,au:{},
   cx:&quot;&quot;,tc:&quot;&quot;,gor:&quot;&quot;,fcot:&quot;&quot;,tar:&quot;&quot;,fad:&quot;&quot;,segp:1,segf:&quot;&quot;,sim:10,marg:&quot;&quot;,fee:&quot;&quot;,impv:4.5,it:[itNuevo()],carga:&quot;&quot;,zfs:3,zfn:3,...zfRec(),g:gasNuevos()});
 const KEY=&quot;enlace-ppto-v2&quot;;
 const $=i=>document.getElementById(i);
@@ -657,11 +659,15 @@ const fA=x=>&quot;$ &quot;+Math.round(x||0).toLocaleString(&quot;es-AR&quot;);
 // Tope de la tasa de estadística por operación (Decreto 1140/2024). Igual que la calculadora de la web.
 const tope=b=>b<1e4?180:b<1e5?3e3:b<1e6?3e4:15e4;
 
+// Mercosur: con certificado de origen no paga derecho ni tasa de estadística. El azúcar (1701) quedó afuera del acuerdo.
+// Depende del país: si después cambia el origen, la rebaja se cae sola.
+const esMer=p=>/\b(brasil|brazil|uruguay|paraguay)\b/.test(norm(p.pais)), azucar=i=>dig(i.ncm).startsWith(&quot;1701&quot;);
+const libre=(p,i)=>!!i.merc||(p.co===&quot;si&quot;&amp;&amp;esMer(p)&amp;&amp;!azucar(i));
 // Condiciones de compra cuyo precio ya trae el flete.
 const YAF=[&quot;CFR&quot;,&quot;CIF&quot;,&quot;DAP&quot;,&quot;DDP&quot;], ivaDe=x=>x.i===true?21:N(x.i);
 // Toda la cuenta. Recibe el presupuesto tal como se guarda y no toca la pantalla.
 function calc(p){
-  const cx=p.mon===&quot;USD&quot;?1:N(p.cx), its=p.it.map(i=>({...i,vm:N(i.qty)*N(i.pu)*cx}));
+  const cx=p.mon===&quot;USD&quot;?1:N(p.cx), its=p.it.map(i=>({...i,merc:libre(p,i),vm:N(i.qty)*N(i.pu)*cx}));
   const S=(a,k)=>a.reduce((s,x)=>s+(typeof k===&quot;function&quot;?k(x):x[k]),0);
   const V=S(its,&quot;vm&quot;), kg=S(its,i=>N(i.kg)), m3=S(its,i=>N(i.m3));
   const cob=p.modo===&quot;Marítimo&quot;?Math.max(kg/1000,m3):p.modo===&quot;Aéreo&quot;?Math.max(kg,m3*167):0;
@@ -744,7 +750,9 @@ function render(){
   numerar();$(&quot;nroB&quot;).textContent=&quot;#&quot;+meta.num;if(document.activeElement!==$(&quot;num&quot;))$(&quot;num&quot;).value=meta.num;
   $(&quot;ban&quot;).hidden=!(meta.gu||meta.de);$(&quot;banT&quot;).innerHTML=meta.gu?`Editando el presupuesto <b>${esc(meta.num)}</b>${meta.fe?&quot; · enviado el &quot;+new Date(meta.fe).toLocaleDateString(&quot;es-AR&quot;):&quot;&quot;}${sucio?&quot; · con cambios sin guardar&quot;:&quot;&quot;}`:`Presupuesto nuevo, copiado de <b>${esc(meta.de||&quot;&quot;)}</b>`; $(&quot;cliN&quot;).readOnly=!!meta.gu; $(&quot;cliT&quot;).textContent=meta.gu?&quot;Está guardado en la ficha de este cliente. Para otro cliente, copialo desde «Importar desde presupuesto guardado».&quot;:cliente?&quot;Está en el CRM.&quot;:P.cliN.trim()?&quot;Cliente nuevo: al guardar se crea la ficha.&quot;:&quot;&quot;; $(&quot;impo&quot;).placeholder=cli?(P.cliN||&quot;El cliente&quot;):&quot;Enlace&quot;;
   $(&quot;lcx&quot;).hidden=P.mon===&quot;USD&quot;; $(&quot;monN&quot;).textContent=P.mon;
-  $(&quot;lgor&quot;).hidden=P.inc!==&quot;EXW&quot;;
+  $(&quot;lgor&quot;).hidden=P.inc!==&quot;EXW&quot;; $(&quot;bPa&quot;).hidden=!pad;
+  const mer=esMer(P); $(&quot;lco&quot;).hidden=!mer; if(mer){const ah=r.V>0?calc({...P,co:&quot;no&quot;}).costo-calc({...P,co:&quot;si&quot;}).costo:0;
+    $(&quot;coT&quot;).textContent=P.co===&quot;si&quot;?(ah>0?&quot;No paga derecho ni tasa de estadística: baja el costo &quot;+fU(ah)+&quot;.&quot;:&quot;No paga derecho ni tasa de estadística.&quot;)+(P.it.some(azucar)?&quot; El azúcar no entra.&quot;:&quot;&quot;):P.co===&quot;no&quot;?&quot;Paga derecho y tasa como cualquier otro origen.&quot;:ah>0?&quot;Con el certificado, el costo baja &quot;+fU(ah)+&quot;. Preguntale al proveedor.&quot;:&quot;Con el certificado no paga derecho ni tasa. Preguntale al proveedor.&quot;;}
   $(&quot;incTip&quot;).textContent={EXW:&quot;Se retira en la fábrica. Se suman gastos en origen, flete y seguro.&quot;,FOB:&quot;Cargado en el puerto de origen. Se suman flete y seguro.&quot;,CFR:&quot;El precio ya incluye el flete. Se suma el seguro.&quot;,CIF:&quot;El precio ya incluye flete y seguro.&quot;,DAP:&quot;Incluye todo hasta destino. En «Flete, seguro y valor en aduana», deducí lo que corresponda para llegar al valor en aduana.&quot;,DDP:&quot;Incluye derechos y gastos. En «Flete, seguro y valor en aduana», deducí lo que corresponda para llegar al valor en aduana.&quot;}[P.inc];
   const nf=(x,d)=>x.toLocaleString(&quot;es-AR&quot;,{maximumFractionDigits:d});
   $(&quot;pyv&quot;).textContent=r.kg||r.m3?&quot;Total: &quot;+nf(r.kg,2)+&quot; kg · &quot;+nf(r.m3,3)+&quot; m³&quot;:&quot;&quot;; $(&quot;ltar&quot;).hidden=P.modo===&quot;Terrestre&quot;;
@@ -789,7 +797,8 @@ function faltan(r){
   if(P.mon!==&quot;USD&quot;&amp;&amp;!N(P.cx)) f.push(&quot;Falta el cambio de &quot;+P.mon+&quot; a dólares.&quot;);
   if(!N(P.tc)) f.push(&quot;Falta el dólar.&quot;);
   if(P.it.some(i=>!String(i.ncm).trim())) f.push(&quot;Falta el código de aduana.&quot;); const sc=P.it.filter(i=>String(i.ncm).trim()&amp;&amp;!i.ok).length;if(sc&amp;&amp;!meta.gu) f.push(sc===1?&quot;Falta que Gaby confirme un código de aduana.&quot;:&quot;Falta que Gaby confirme &quot;+sc+&quot; códigos de aduana.&quot;);
-  if(P.it.some(i=>String(i.die).trim()===&quot;&quot;&amp;&amp;!i.merc)) f.push(&quot;Falta el derecho de importación (si es cero, poné 0).&quot;);
+  if(P.it.some(i=>String(i.die).trim()===&quot;&quot;&amp;&amp;!libre(P,i))) f.push(&quot;Falta el derecho de importación (si es cero, poné 0).&quot;);
+  if(!meta.gu&amp;&amp;!P.co&amp;&amp;esMer(P)&amp;&amp;!P.it.every(i=>i.merc||azucar(i))) f.push(&quot;Falta saber si trae certificado de origen Mercosur.&quot;);
   if(P.it.length>1&amp;&amp;r.porValor&amp;&amp;P.pro!==&quot;v&quot;) f.push(&quot;A un producto le falta el dato para repartir: se repartió por valor.&quot;);
   if(!YAF.includes(P.inc)&amp;&amp;!r.flete) f.push(&quot;Falta el flete.&quot;);
   if((P.inc===&quot;DAP&quot;||P.inc===&quot;DDP&quot;)&amp;&amp;!N(P.ajD)) f.push(&quot;Con &quot;+P.inc+&quot; falta deducir los gastos para llegar al valor en aduana.&quot;);
@@ -866,7 +875,7 @@ function confirmar(i){i.ok=true;abierto.delete(i);if(i.d)mandarCri({ncm:{[norm(i
 function pintarRev(r){
   document.querySelectorAll(&quot;#items .rv&quot;).forEach(w=>{const i=P.it[w.dataset.r];if(!i||w.contains(document.activeElement)&amp;&amp;document.activeElement.tagName===&quot;INPUT&quot;)return;
     const c=cand.get(i)||{},ab=abierto.has(i)||(!i.ncm&amp;&amp;(c.rows||[]).length>0),va=i.ncm&amp;&amp;String(i.die)!==&quot;&quot;;
-    w.innerHTML=`<div class=&quot;l&quot;><div><span class=&quot;lb&quot;>Código de aduana</span><div class=&quot;cd&quot;>${i.ncm?`<b>${esc(i.ncm)}</b>${va?` · paga ${nr(i.die)}% de derecho`:&quot;&quot;}${i.nd?`<small>${esc(i.nd)}</small>`:&quot;&quot;}`:i.d?&quot;Todavía sin código&quot;:&quot;Aparece solo cuando pongas qué es&quot;}</div></div>
+    w.innerHTML=`<div class=&quot;l&quot;><div><span class=&quot;lb&quot;>Código de aduana</span><div class=&quot;cd&quot;>${i.ncm?`<b>${esc(i.ncm)}</b>${va?(libre(P,i)?&quot; · con certificado de origen, no paga derecho&quot;:` · paga ${nr(i.die)}% de derecho`):&quot;&quot;}${i.nd?`<small>${esc(i.nd)}</small>`:&quot;&quot;}`:i.d?&quot;Todavía sin código&quot;:&quot;Aparece solo cuando pongas qué es&quot;}</div></div>
       <div class=&quot;bt&quot;>${i.ok?'<span class=&quot;ok&quot; style=&quot;align-self:center&quot;>✓ Confirmado</span>':va?'<button type=&quot;button&quot; class=&quot;si&quot; data-rc>✓ Está bien</button>':&quot;&quot;}${i.d||i.ncm?`<button type=&quot;button&quot; data-ro>${ab?&quot;Cerrar&quot;:i.ncm?&quot;Cambiar&quot;:&quot;Elegir&quot;}</button>`:&quot;&quot;}</div></div>
       ${va&amp;&amp;!i.ok?'<p class=&quot;avi&quot;>Es una sugerencia: que la mire Gaby. Cuando toquen «Está bien», queda guardado para la próxima.</p>':&quot;&quot;}${i.av?`<p class=&quot;avi&quot;>${esc(i.av)}</p>`:&quot;&quot;}
       ${ab?`<div class=&quot;op&quot;><div class=&quot;bq&quot;><input type=&quot;text&quot; aria-label=&quot;Buscar código de ${esc(i.d)}&quot; placeholder=&quot;Escribí qué es o el código&quot;><button type=&quot;button&quot; data-rb>Buscar</button></div><div class=&quot;nres&quot;>${c.esp?&quot;<p>Buscando…</p>&quot;:c.error?`<p>${esc(c.error)}</p>`:(c.rows||[]).map((y,j)=>`<button type=&quot;button&quot; data-re=&quot;${j}&quot;><b>${esc(y.sim)} · derecho ${esc(y.die)}% · IVA ${esc(y.iva)}%</b>${esc(y.d)}</button>`).join(&quot;&quot;)||&quot;<p>No hay resultados. Probá con otra palabra.</p>&quot;}</div></div>`:&quot;&quot;}`});
@@ -883,7 +892,7 @@ $(&quot;items&quot;).addEventListener(&quot;keydown&quot;,e=>{if(e.key===&quot;E
 $(&quot;items&quot;).addEventListener(&quot;change&quot;,e=>{if(e.target.dataset.k===&quot;d&quot;){autoCod();render()}});
 // Lleva al campo que falta, abriendo lo que esté cerrado.
 function ir(s){const e=document.querySelector(s);if(!e)return;for(let p=e.closest(&quot;details&quot;);p;p=p.parentElement.closest(&quot;details&quot;))p.open=true;e.scrollIntoView({block:&quot;center&quot;});e.focus({preventScroll:true})}
-const IR=[[/^Falta el cliente/,&quot;#cliN&quot;],[/cantidad o sin precio/,()=>{const k=P.it.findIndex(i=>!(N(i.qty)>0&amp;&amp;N(i.pu)>0));return `[data-i=&quot;${k}&quot;] [data-k=${N(P.it[k].qty)>0?&quot;pu&quot;:&quot;qty&quot;}]`}],[/cambio de/,&quot;#cx&quot;],[/^Falta el dólar/,&quot;#tc&quot;],[/confirme/,()=>`[data-r=&quot;${P.it.findIndex(i=>i.ncm&amp;&amp;!i.ok)}&quot;] button`],[/código de aduana/,()=>`[data-r=&quot;${P.it.findIndex(i=>!i.ncm)}&quot;] button`],[/permisos/,()=>`[data-r=&quot;${P.it.findIndex(i=>i.av)}&quot;] button`],[/derecho/,()=>`[data-i=&quot;${P.it.findIndex(i=>String(i.die).trim()===&quot;&quot;&amp;&amp;!i.merc)}&quot;] [data-k=die]`],[/^Falta el flete/,&quot;#fcot&quot;],[/deducir/,&quot;#ajD&quot;],[/completo o compartido/,&quot;#carga&quot;],[/^Falta el costo de/,()=>`[data-g=&quot;${P.g.findIndex(x=>x.r===&quot;puerto&quot;)}&quot;] [data-k=m]`],[/despachante/,()=>`[data-g=&quot;${P.g.findIndex(x=>/despachante/i.test(x.n))}&quot;] [data-k=m]`],[/peso o el volumen/,'[data-i=&quot;0&quot;] [data-k=kg]'],[/gastos en destino/,'[data-g=&quot;0&quot;] [data-k=m]'],[/ganando/,&quot;#marg&quot;]];
+const IR=[[/certificado de origen/,&quot;#co&quot;],[/^Falta el cliente/,&quot;#cliN&quot;],[/cantidad o sin precio/,()=>{const k=P.it.findIndex(i=>!(N(i.qty)>0&amp;&amp;N(i.pu)>0));return `[data-i=&quot;${k}&quot;] [data-k=${N(P.it[k].qty)>0?&quot;pu&quot;:&quot;qty&quot;}]`}],[/cambio de/,&quot;#cx&quot;],[/^Falta el dólar/,&quot;#tc&quot;],[/confirme/,()=>`[data-r=&quot;${P.it.findIndex(i=>i.ncm&amp;&amp;!i.ok)}&quot;] button`],[/código de aduana/,()=>`[data-r=&quot;${P.it.findIndex(i=>!i.ncm)}&quot;] button`],[/permisos/,()=>`[data-r=&quot;${P.it.findIndex(i=>i.av)}&quot;] button`],[/derecho/,()=>`[data-i=&quot;${P.it.findIndex(i=>String(i.die).trim()===&quot;&quot;&amp;&amp;!libre(P,i))}&quot;] [data-k=die]`],[/^Falta el flete/,&quot;#fcot&quot;],[/deducir/,&quot;#ajD&quot;],[/completo o compartido/,&quot;#carga&quot;],[/^Falta el costo de/,()=>`[data-g=&quot;${P.g.findIndex(x=>x.r===&quot;puerto&quot;)}&quot;] [data-k=m]`],[/despachante/,()=>`[data-g=&quot;${P.g.findIndex(x=>/despachante/i.test(x.n))}&quot;] [data-k=m]`],[/peso o el volumen/,'[data-i=&quot;0&quot;] [data-k=kg]'],[/gastos en destino/,'[data-g=&quot;0&quot;] [data-k=m]'],[/ganando/,&quot;#marg&quot;]];
 $(&quot;falta&quot;).onclick=e=>{const b=e.target.closest(&quot;[data-f]&quot;);if(!b)return;const x=IR.find(x=>x[0].test(b.textContent));if(x)ir(typeof x[1]===&quot;function&quot;?x[1]():x[1])};
 
 // ── Asistente: se escribe o se dicta, y completa los mismos casilleros que se llenan a mano. Las cuentas las sigue haciendo calc() ──
@@ -895,7 +904,7 @@ const asVe=(k,v)=>v===&quot;&quot;||v==null?&quot;vacío&quot;:({modo:{},carga:{
 const asDi=(h,c=&quot;&quot;)=>{const d=document.createElement(&quot;div&quot;);d.className=c;d.innerHTML=h;$(&quot;asL&quot;).append(d);$(&quot;asL&quot;).scrollTop=1e6;return d};
 // Lo mínimo para entender el pedido. No viajan el nombre, el contacto ni el CUIT del cliente.
 function asEstado(){const r=R,o={},k2=x=>+x.toFixed(2);for(const c in AS){if([&quot;cuit&quot;,&quot;contacto&quot;,&quot;direccion&quot;].includes(c))continue;const v=P[AS[c][0]];if(v!==&quot;&quot;&amp;&amp;v!=null)o[c]=v}
-  o.productos=P.it.map((i,k)=>({n:k+1,descripcion:i.d,cantidad:i.qty,precio:i.pu,kg:i.kg,m3:i.m3,codigo:i.ncm,confirmado:!!i.ok,derecho:i.die,iva:i.iva,aviso:i.av||undefined}));
+  o.productos=P.it.map((i,k)=>({n:k+1,descripcion:i.d,cantidad:i.qty,precio:i.pu,kg:i.kg,m3:i.m3,codigo:i.ncm,confirmado:!!i.ok,derecho:i.die,iva:i.iva,aviso:i.av||undefined,sin_derecho_por_certificado_de_origen:libre(P,i)||undefined}));
   o.gastos=P.g.map(x=>({nombre:x.n,valor:x.m,unidad:{CIF:&quot;% del CIF&quot;,WM:&quot;USD por m3 o tonelada&quot;,WMP:&quot;pesos por m3 o tonelada&quot;,ARS:&quot;pesos&quot;}[x.mo]||&quot;USD&quot;,eventual:x.r===&quot;ev&quot;||undefined}));
   o.cuentas={mercaderia:k2(r.V),flete:k2(r.flete),seguro:k2(r.seg),valor_en_aduana:k2(r.cif),derecho:k2(r.di),tasa_estadistica:k2(r.te),iva_aduana:k2(r.iva),percepciones:k2(r.ivaa+r.gan+r.iibb),gastos_argentina:k2(r.gs),costo_real:k2(r.costo),ganancia_enlace:k2(r.ganE),[r.cli?&quot;total_que_desembolsa_el_cliente&quot;:&quot;precio_final_con_iva&quot;]:k2(r.final)};
   o.falta=faltan(r);o.hay_cliente=!!P.cliN;return o}
@@ -990,6 +999,7 @@ document.addEventListener(&quot;click&quot;,e=>{
   if(it&amp;&amp;&quot;del&quot; in b.dataset){P.it.splice(it.dataset.i,1);pintarItems();cambio()}
   else if(g&amp;&amp;&quot;del&quot; in b.dataset){P.g.splice(g.dataset.g,1);pintarGastos();cambio()}
 });
+$(&quot;bPa&quot;).onclick=()=>pad.postMessage({tipo:&quot;enl-papeles&quot;,prov:P.prov,pais:P.pais,co:P.co,items:P.it.filter(i=>i.d).map(i=>({d:i.d,se:/seguridad el[eé]ctrica/i.test(i.av||&quot;&quot;),ok:!!i.ok}))},&quot;*&quot;);
 $(&quot;bIt&quot;).onclick=()=>{P.it.push(itNuevo());pintarItems();cambio();$(&quot;items&quot;).lastElementChild.querySelector(&quot;input&quot;).focus()};
 $(&quot;bGa&quot;).onclick=()=>{P.g.push({n:&quot;&quot;,m:&quot;&quot;,mo:&quot;USD&quot;,i:0});pintarGastos();cambio();$(&quot;gastos&quot;).lastElementChild.querySelector(&quot;input&quot;).focus()};
 $(&quot;bGe2&quot;).onclick=()=>{P.g.push(gas(&quot;&quot;,{r:&quot;ev&quot;}));pintarGastos();cambio();$(&quot;gastosE&quot;).lastElementChild.querySelector(&quot;input&quot;).focus()};
@@ -1459,6 +1469,20 @@ pedirHist();
     <label>Incoterm habitual<select name="incoterm"><option value="">Sin definir</option><option>EXW</option><option>FOB</option><option>CFR</option><option>CIF</option><option>DAP</option><option>DDP</option></select></label><label>País<input name="pais" type="text"></label></div><label>Dirección<input name="direccion" type="text"></label>
     <label>Notas<textarea name="notas"></textarea></label>
     <div class="modal-actions"><button type="button" class="btn btn-delete" id="prov-borrar" style="margin-right:auto" onclick="provBorrar()">Eliminar</button><button type="button" class="btn btn-secondary" onclick="closeModal('modal-prov')">Cancelar</button><button class="btn btn-primary">Guardar</button></div>
+  </form>
+</div></div>
+<!-- ══ MODAL PEDIR PAPELES ══ -->
+<div class="modal-overlay" id="modal-pap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="pap-tit">
+  <h2 id="pap-tit">Pedir papeles al proveedor</h2>
+  <p id="pap-quien" class="hub-n"></p>
+  <form id="pap-form" onsubmit="event.preventDefault()">
+    <label>Producto<input name="prod" type="text"></label>
+    <p id="pap-ing" class="hub-n">Va en inglés: escribí el producto en inglés.</p>
+    <div class="pap-q"><label><input type="checkbox" name="clas"> Datos para el código de aduana</label><label><input type="checkbox" name="seg"> Certificado de seguridad, si es eléctrico</label><label><input type="checkbox" name="ori"> Certificado de origen Mercosur</label></div>
+    <label>Idioma<select name="idi"><option value="en">Inglés</option><option value="es">Español</option></select></label>
+    <label>Asunto<input name="asu" type="text"></label>
+    <label>Mensaje<textarea name="txt" rows="12"></textarea></label>
+    <div class="modal-actions" style="flex-wrap:wrap"><button type="button" class="btn btn-secondary" style="margin-right:auto" onclick="closeModal('modal-pap')">Cerrar</button><a id="pap-wa" class="btn btn-secondary" target="_blank" rel="noopener">WhatsApp</a><a id="pap-mail" class="btn btn-secondary">Abrir en el mail</a><button type="button" class="btn btn-primary" onclick="papCopiar()">Copiar</button></div>
   </form>
 </div></div>
 <!-- ══ MODAL DOCUMENTO ══ -->
@@ -2588,6 +2612,7 @@ window.addEventListener('message', function(e){
   if (d.tipo === 'enl-op-abrir') { if (String(d.ruta).indexOf('chat/' + d.id + '/') === 0) _abrirRuta(d.ruta); return; }
   if (d.tipo === 'enl-op-cargar') { if (puedeVerAdjuntos()) openAdjuntosCliente(d.id); else toast('No tenés permiso para cargar archivos'); return; }
   if (d.tipo === 'enl-provs') { loadProv(); return; }
+  if (d.tipo === 'enl-papeles') { papDesdePpto(d); return; }
   if (d.tipo === 'enl-ir-clientes') { irAPagina('clientes'); return; }
   if (d.tipo !== 'enl-comex-guardar' || !d.c) return;
   cgGuardar(d);
@@ -2648,7 +2673,7 @@ function renderProv(){
       f('Productos:', p.productos) + f('Rubro:', [p.rubro, p.tipo].filter(Boolean).join(' · ')) + f('Condiciones:', [p.minimo && 'mínimo ' + p.minimo, p.incoterm, p.plazo].filter(Boolean).join(' · ')) + f('WeChat:', p.wechat) + f('', [p.direccion, p.pais].filter(Boolean).join(' · ')) + (p.notas ? '<div class="m" style="margin-top:4px">' + escHtml(p.notas) + '</div>' : '') +
       '<div class="b">' + (t ? '<a href="tel:' + escHtml(t) + '">📞 ' + escHtml(p.telefono) + '</a>' : '') + (p.email ? '<a href="mailto:' + escHtml(encodeURIComponent(p.email).replace('%40','@')) + '">✉ ' + escHtml(p.email) + '</a>' : '') + (web ? '<a href="' + web + '" target="_blank" rel="noopener">🌐 Web</a>' : '') +
       (p.fotos||[]).map(function(x, i){ return '<button type="button" onclick="provFoto(' + p.id + ',' + i + ')">📷 Ver tarjeta' + (p.fotos.length > 1 ? ' ' + (i+1) : '') + '</button>'; }).join('') +
-      '<button type="button" onclick="provAbrir(' + p.id + ')">✎ ' + (p.revisar ? 'Revisar' : 'Editar') + '</button></div></div>';
+      '<button type="button" onclick="papDeProv(' + p.id + ')">📄 Pedir papeles</button><button type="button" onclick="provAbrir(' + p.id + ')">✎ ' + (p.revisar ? 'Revisar' : 'Editar') + '</button></div></div>';
   }).join('') || _vacio(provs.length ? 'No hay proveedores con esa búsqueda.' : 'Todavía no hay proveedores. Subí las fotos de las tarjetas.');
 }
 async function _firmar(ruta){ var r = await db.storage.from('enl-documentos').createSignedUrl(ruta, 600); return r.error ? '' : r.data.signedUrl; }
@@ -2684,6 +2709,48 @@ async function provBorrar(){
   if (sobra.length) await db.storage.from('enl-documentos').remove(sobra);
   closeModal('modal-prov'); renderProv(); toast('Eliminado');
 }
+// ══ PEDIR PAPELES ══ Los textos son las plantillas de Gaby. No usa IA ni guarda nada: arma el mensaje y lo manda la persona.
+const PAP = {
+  en:{ hola:'Hello', ini:'We are preparing the import of', gen:'your product', fin:'Any additional information that may help is welcome.\n\nBest regards,\nEnlace Import', asu:'Documents required', y:' and ',
+    clas:'To classify the product correctly, please send us:\n- Full technical catalog of the product (PDF)\n- Detailed description: composition and materials\n- Function, application and end use\n- Technical specifications: dimensions, weight, power, etc.\n- Product photos (at least 3 angles)\n- If it is a set or kit: detail of each component\n- Primary and retail packaging\n- HS code used by you at origin',
+    seg:'Please confirm whether you have the following certification documents:\n- CB Certificate or Safety Certificate issued by an accredited certification body (ISO/IEC 17065), member of IAF, based on EN/IEC 60335 or the applicable standards, according to certification systems No. 2, 3, 4 or 5 of ISO/IEC 17067. The issue date must not be older than 2 years; otherwise, a market surveillance letter or a new certificate will be required.\n- CB Test Report or Safety Test Report issued by an accredited testing laboratory (ISO/IEC 17025), member of ILAC, based on EN/IEC 60335 or the applicable standards related to the certificate above.\n- Rating label in Spanish (if available)\n- User manual in Spanish (if available)',
+    ori:'Please confirm whether you can issue the Mercosur Certificate of Origin for this product, and send us a sample or a previous one.' },
+  es:{ hola:'Hola', ini:'Estamos preparando la importación de', gen:'su producto', fin:'Cualquier información adicional que pueda servir es bienvenida.\n\nSaludos,\nEnlace Import', asu:'Documentación necesaria', y:' y ',
+    clas:'Para clasificar bien el producto necesitamos:\n- Catálogo técnico completo del producto (PDF)\n- Descripción detallada: composición y materiales\n- Función, aplicación y uso final\n- Características técnicas: dimensiones, peso, potencia, etc.\n- Fotos del producto (al menos 3 ángulos)\n- Si es un set o kit: detalle de cada componente\n- Embalaje primario y de comercialización\n- Código arancelario (HS) que usan en origen',
+    seg:'Necesitamos confirmar si cuentan con esta documentación de certificación:\n- Certificado CB o Certificado de Seguridad emitido por un organismo de certificación acreditado (ISO/IEC 17065), miembro de la IAF, basado en la norma EN/IEC 60335 o las normas aplicables, según los sistemas de certificación n.° 2, 3, 4 o 5 de la norma ISO/IEC 17067. La fecha de emisión no debe tener más de 2 años; si no, hace falta una carta de vigilancia del mercado o un certificado nuevo.\n- Informe de prueba CB o informe de prueba de seguridad emitido por un laboratorio acreditado (ISO/IEC 17025), miembro de ILAC, basado en EN/IEC 60335 o las normas aplicables al certificado anterior.\n- Etiqueta de datos técnicos en español (si está disponible)\n- Manual de usuario en español (si está disponible)',
+    ori:'Necesitamos confirmar si pueden emitir el Certificado de Origen Mercosur para este producto, y que nos manden un modelo o uno anterior.' } };
+const _papF = document.getElementById('pap-form').elements;
+var _papP = null, _papAuto = '';
+const _esMer = function(p){ return /\b(brasil|brazil|uruguay|paraguay)\b/.test(sinTildes(p||'')); };
+function papAbrir(p, x){
+  _papP = p; const mer = _esMer(x.pais);
+  document.getElementById('pap-quien').textContent = p.nombre ? 'Para ' + [p.nombre, p.contacto].filter(Boolean).join(' · ') + (p.id && !p.email ? '. No tiene mail cargado.' : '') : 'Sin proveedor elegido: el mensaje sirve para cualquiera.';
+  _papF.prod.value = x.prod; _papF.clas.checked = x.clas; _papF.seg.checked = x.seg; _papF.ori.checked = mer && x.ori; _papF.ori.parentElement.hidden = !mer;
+  _papF.idi.value = /\b(espana|chile|uruguay|paraguay|peru|colombia|mexico|bolivia|ecuador|brasil|brazil)\b/.test(sinTildes(x.pais||'')) ? 'es' : 'en';
+  _papF.txt.value = _papAuto = ''; papArmar(); openOverlay('modal-pap');
+}
+function papDeProv(id){ var p = provs.find(function(x){ return x.id === id; }); if (p) papAbrir(p, { prod:p.productos||'', pais:p.pais, clas:true, seg:false, ori:true }); }
+async function papDesdePpto(d){
+  if (!provs) await loadProv();
+  var n = sinTildes(d.prov||'').trim(), p = n && (provs||[]).find(function(x){ return sinTildes(x.nombre).trim() === n; }), l = d.items||[];
+  papAbrir(p || { nombre:d.prov||'' }, { prod:l.map(function(i){ return i.d; }).join(', '), pais:d.pais || (p && p.pais), clas:!l.length || l.some(function(i){ return !i.ok; }), seg:l.some(function(i){ return i.se; }), ori:d.co !== 'no' });
+}
+function papArmar(){
+  var t = PAP[_papF.idi.value], q = ['clas','seg','ori'].filter(function(k){ return _papF[k].checked; }), pr = _papF.prod.value.trim();
+  document.getElementById('pap-ing').hidden = _papF.idi.value !== 'en';
+  if (_papF.txt.value !== _papAuto && !confirm('Cambiaste el mensaje a mano. ¿Armarlo de nuevo?')) return papLinks();
+  _papF.asu.value = t.asu + (pr ? ': ' + pr : '');
+  _papF.txt.value = q.length ? t.hola + (_papP.contacto ? ' ' + _papP.contacto : '') + ',\n\n' + t.ini + ' ' + (pr || t.gen) + '.\n\n' + q.map(function(k){ return t[k]; }).join('\n\n') + '\n\n' + t.fin : '';
+  _papAuto = _papF.txt.value; papLinks();
+}
+function papLinks(){
+  var x = _papF.txt.value, tel = String(_papP.telefono||'').replace(/\D/g,''), w = document.getElementById('pap-wa'), m = document.getElementById('pap-mail');
+  w.hidden = !x || !/^\s*\+/.test(_papP.telefono||'') || tel.length < 9; w.href = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(x);
+  m.hidden = !x; m.href = 'mailto:' + encodeURIComponent(_papP.email||'').replace('%40','@') + '?subject=' + encodeURIComponent(_papF.asu.value) + '&body=' + encodeURIComponent(x.replace(/\n/g,'\r\n'));
+}
+function papCopiar(){ if (!_papF.txt.value) return toast('Elegí qué pedir'); navigator.clipboard.writeText(_papF.txt.value).then(function(){ toast('Copiado ✓'); }, function(){ _papF.txt.select(); toast('No se pudo copiar solo: quedó marcado, copialo a mano'); }); }
+document.getElementById('pap-form').addEventListener('change', function(e){ if (/^(prod|clas|seg|ori|idi)$/.test(e.target.name)) papArmar(); });
+document.getElementById('pap-form').addEventListener('input', function(e){ if (/^(asu|txt)$/.test(e.target.name)) papLinks(); });
 // Foto → la lee la IA → queda la tarjeta armada, con el cartel "Revisar". Si la empresa ya estaba, se completa en vez de repetirla.
 async function _achicarFoto(f, max){
   var im = await createImageBitmap(f), e = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');

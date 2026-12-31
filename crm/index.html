@@ -1621,6 +1621,28 @@ const TIPOS = [
       "nunca import"
     ],
     "grupo": 2
+  },
+  {
+    "valor": "Buscar la fábrica",
+    "palabras": [
+      "buscar la fabrica"
+    ],
+    "grupo": 3
+  },
+  {
+    "valor": "Investigación de mercado",
+    "palabras": [
+      "investigacion de mercado"
+    ],
+    "grupo": 4
+  },
+  {
+    "valor": "Servicio de comex",
+    "palabras": [
+      "necesito un servicio",
+      "servicio de comex"
+    ],
+    "grupo": 5
   }
 ];
 const TIPO_INDEFINIDO = 'No sé todavía';
@@ -2111,8 +2133,19 @@ function setSelectValuePreservingOption(selectEl, value, notas = '') {
   selectEl.value = option.value;
 }
 
+// El servicio puntual que pidió: lo escribe la web en las notas ("Servicio: X.") y Mara en el resumen ("Servicio: X").
+function servicioCliente(c) {
+  const m=((c.notas||'')+'\n'+(c.resumen||'')).match(/(?:^|[\s•])Servicio: ([^.·\n]+)/g);
+  return m ? m[m.length-1].replace(/^[\s•]*Servicio: /,'').trim() : '';
+}
 function tipoClienteDisplay(c) {
-  return normalizarTipoCliente(c.tipo, c.notas) || 'Sin especificar';
+  const t=normalizarTipoCliente(c.tipo, c.notas);
+  if ((!t || t==='Sin especificar') && servicioCliente(c)) return 'Servicio de comex';
+  return t || 'Sin especificar';
+}
+function servicioTarjeta(c) {
+  const s=servicioCliente(c), t=tipoClienteDisplay(c);
+  return !s || s===t || t==='Buscar la fábrica' ? '' : ' · 🧩 <b>'+escHtml(s)+'</b>';
 }
 function leadFuenteTag(c) {
   var f = c.fuente || c._fuente || '';
@@ -3167,7 +3200,7 @@ function renderClientes() {
       <div style="flex:1;min-width:0">
         <div class="cliente-name">${escHtml(c.nombre||'—')}</div>
         <div class="cliente-meta">📱 ${escHtml(c.telefono||c.contacto||'—')}${c.email?` · ✉️ ${escHtml(c.email)}`:''}</div>
-        <div class="cliente-meta">🏷️ ${escHtml(tipoClienteDisplay(c))}${c.provincia?` · 📍 ${escHtml(c.provincia)}`:''}${c.direccion?` · 📌 ${escHtml(c.direccion)}`:''}</div>
+        <div class="cliente-meta">🏷️ ${escHtml(tipoClienteDisplay(c))}${servicioTarjeta(c)}${c.provincia?` · 📍 ${escHtml(c.provincia)}`:''}${c.direccion?` · 📌 ${escHtml(c.direccion)}`:''}</div>
         ${_fechaIngreso(c)}
         ${_pptoSeguimiento(c)}${_segCampanita(c)}${_segUltimoAviso(c)}
         ${_cardCuerpo(c)}

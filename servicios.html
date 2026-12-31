@@ -748,9 +748,18 @@ const wap=$('#wap');if(wap){const wf=$('form',wap),er=$('.wap-e',wap);let desde=
   if(!C.whatsapp){er.textContent='Boceto: falta cargar el número. Se abriría WhatsApp con: "'+t+'"';return}
   const a=document.createElement('a');a.href=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;a.target='_blank';a.rel='noopener';a.dataset.directo=1;document.body.append(a);a.click();a.remove();cerrar()}}
 $('.cerrar').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+// El celular se escribe de mil formas (011 15…, +54 9…, 221 15…): se guarda siempre como 549 + área + número, que es como llega por WhatsApp.
+// Así el bot reconoce a la misma persona y no arma otra ficha. Los de otro país quedan como los escribieron. '' = falta el código de área.
+const AREA3=/^(22[013]|23[067]|249|26[01346]|280|29[14789]|336|34[12358]|35[138]|36[24]|37[069]|38[01357]|38[78])/;
+function telLimpio(x){const mas=/^\s*(\+|00)/.test(x);let n=x.replace(/\D/g,'').replace(/^00/,'');
+ if(mas&&!n.startsWith('54'))return n;
+ let r=n;if(r.startsWith('54')&&r.length>=12)r=r.slice(2);r=r.replace(/^0/,'');if(r.startsWith('9')&&r.length>=11)r=r.slice(1);r=r.replace(/^0/,'');
+ const k=r.startsWith('11')?2:AREA3.test(r)?3:4;if(r.length===12&&r.substr(k,2)==='15')r=r.slice(0,k)+r.slice(k+2);
+ if(r.length===10)return /^(11|[23])/.test(r)?'549'+r:r.startsWith('15')?'':n;
+ return n}
 f.onsubmit=async e=>{e.preventDefault();const v=n=>String(f.elements[n].value||'').trim(),er=$('.err',f);
  if(v('web'))return;if(fpaso===1&&!v('producto')){er.textContent=v('tipo')==='idea'?'Contanos a qué se dedica tu negocio.':v('tipo')==='servicio'?'Contanos para qué lo necesitás.':'Contanos qué querés traer.';f.elements.producto.focus();return}if(fpaso<2)return irA(fpaso+1,1);
- const d={nombre:v('nombre'),telefono:v('tel'),email:v('mail'),proyecto:servEs==='Investigación de mercado'?servEs:CAM[v('tipo')][0],provincia:v('destino'),mensaje:`${CAM[v('tipo')][1]}${servEs?'. Servicio: '+servEs:''}. ${v('producto')}${v('cantidad')?' · Cantidad: '+v('cantidad'):''}${v('rubro')?' · Rubro: '+v('rubro'):''}${v('cuando')?' · Para cuándo: '+v('cuando'):''}${C.idioma?' · Escribe en '+C.idioma:''}${codigo&&v('producto').startsWith(codigo[0].trim())?` · Código de aduana sugerido, a confirmar: ${codigo[1]}`:''}`},dig=d.telefono.replace(/\D/g,'');
+ const d={nombre:v('nombre'),telefono:v('tel'),email:v('mail'),proyecto:servEs==='Investigación de mercado'?servEs:CAM[v('tipo')][0],provincia:v('destino'),mensaje:`${CAM[v('tipo')][1]}${servEs?'. Servicio: '+servEs:''}. ${v('producto')}${v('cantidad')?' · Cantidad: '+v('cantidad'):''}${v('rubro')?' · Rubro: '+v('rubro'):''}${v('cuando')?' · Para cuándo: '+v('cuando'):''}${C.idioma?' · Escribe en '+C.idioma:''}${codigo&&v('producto').startsWith(codigo[0].trim())?` · Código de aduana sugerido, a confirmar: ${codigo[1]}`:''}`},dig=telLimpio(d.telefono);
  if(!v('producto')){er.textContent=v('tipo')==='idea'?'Contanos a qué se dedica tu negocio.':v('tipo')==='servicio'?'Contanos para qué lo necesitás.':'Contanos qué querés traer.';irA(1);f.elements.producto.focus();return}
  if(!d.nombre||dig.length<10){er.textContent='Completá tu nombre y un teléfono con código de área.';(d.nombre?f.elements.tel:f.elements.nombre).focus();return}
  if(d.email&&!/^\S+@\S+\.\S+$/.test(d.email)){er.textContent='Revisá el mail.';f.elements.mail.focus();return}

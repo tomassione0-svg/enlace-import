@@ -1222,6 +1222,8 @@ const largo=f=>{const [a,m,d]=String(f||hoy()).slice(0,10).split(&quot;-&quot;);
 const MA=[59,42,32],GR=[122,100,85],TE=[180,68,24],CL=[253,243,234],L=13,A=197;
 const incN=p=>({CFR:&quot;CFR / CPT&quot;,CIF:&quot;CIF / CIP&quot;}[p.inc]||p.inc);
 // Barras por sección, subtotales, totales a la derecha, observaciones y firma.
+// Sin número cargado en marca.json, el PDF sale sin el WhatsApp.
+const TELP=&quot;&quot;;
 async function hacerPdf(P=window.__ppto.P,R=window.__ppto.R,cl=cliente,m=meta){
   await cargarPdf();numero(m);
   const c=paraCliente(P,R),tc=N(P.tc),tit=P.tdoc||&quot;Presupuesto&quot;,d=new jspdf.jsPDF({unit:&quot;mm&quot;,format:&quot;a4&quot;}),FIN=280;let y=0;
@@ -1241,7 +1243,7 @@ async function hacerPdf(P=window.__ppto.P,R=window.__ppto.R,cl=cliente,m=meta){
   pol([[-126,-234],[108,0],[-126,234],[-360,0]]);pol([[126,-234],[360,0],[126,234],[-108,0]]);
   d.setFillColor(233,100,44);d.lines([[108*e,108*e],[-108*e,108*e],[-108*e,-108*e]],X,Y-108*e,[1,1],&quot;F&quot;,true);
   tx(&quot;Enlace Import&quot;,L+18.5,17.9,{s:20,b:1});
-  tx(&quot;Importamos por vos, sin intermediarios&quot;,L,26.4,{s:9,b:1,c:TE});tx(&quot;Instagram: @enlace.import&quot;,L,30.8,{s:9,c:GR});
+  tx(&quot;Importamos por vos, sin intermediarios&quot;,L,26.4,{s:9,b:1,c:TE});tx(&quot;enlaceimport.com.ar · info@enlaceimport.com.ar&quot;+(TELP?&quot; · WhatsApp &quot;+TELP:&quot;&quot;),L,30.8,{s:9,c:GR});
   tx(tit,A,21.2,{s:17.5,b:1,a:&quot;right&quot;});
   const der=(k,v,yy)=>{tx(v,A,yy,{s:9.5,b:1,a:&quot;right&quot;});tx(k,A-an(v,9.5,1),yy,{s:9.5,c:GR,a:&quot;right&quot;})};
   der(&quot;N° &quot;,m.num,26.8);der(&quot;Fecha: &quot;,largo(P.fecha||m.f),30.9);
@@ -1277,7 +1279,7 @@ async function hacerPdf(P=window.__ppto.P,R=window.__ppto.R,cl=cliente,m=meta){
   y+=3;if(ren.length<=20)sal(ren.length*4.7+5+(P.firma?17:0));let i=0;while(i<ren.length){if(y+Math.min(ren.length-i,3)*4.7+6>FIN){d.addPage();y=14}const k=Math.min(ren.length-i,Math.floor((FIN-y-6)/4.7)),h=k*4.7+5;caja(y,h,CL);d.setFillColor(...TE);d.rect(L,y,.9,h,&quot;F&quot;);
     for(let j=0;j<k;j++){const[s,sg,et]=ren[i+j],yy=y+6+j*4.7;if(et)tx(et,L+4.5,yy,{s:9,b:1});tx(s,L+4.5+sg,yy,{s:9})}y+=h;i+=k}
   if(P.firma){sal(19);y+=6;linea(155,y,A,TE,.7);y+=5.4;tx(P.firma,A,y,{s:10.5,a:&quot;right&quot;});if(P.cargo){y+=4.8;tx(P.cargo.toUpperCase(),A,y,{s:8.5,b:1,a:&quot;right&quot;,c:TE})}}
-  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);linea(L,285.5,A,[222,210,196],.2);tx(&quot;Enlace Import · Instagram @enlace.import&quot;,L,290,{s:8,c:GR});tx([P.vali&amp;&amp;&quot;Validez: &quot;+P.vali,&quot;N° &quot;+m.num,&quot;Página &quot;+i+&quot; de &quot;+n].filter(Boolean).join(&quot; · &quot;),A,290,{s:8,a:&quot;right&quot;,c:GR})}
+  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);linea(L,285.5,A,[222,210,196],.2);tx(&quot;Enlace Import · enlaceimport.com.ar · Instagram @enlace.import&quot;,L,290,{s:8,c:GR});tx([P.vali&amp;&amp;&quot;Validez: &quot;+P.vali,&quot;N° &quot;+m.num,&quot;Página &quot;+i+&quot; de &quot;+n].filter(Boolean).join(&quot; · &quot;),A,290,{s:8,a:&quot;right&quot;,c:GR})}
   return{d,nom:(tit+&quot; Enlace &quot;+(cl?cl.nombre+&quot; &quot;:P.cliN?P.cliN+&quot; &quot;:&quot;&quot;)+m.num).replace(/[\\/:*?&quot;<>|]/g,&quot;&quot;)+&quot;.pdf&quot;};
 }
 let urlPdf=&quot;&quot;,docPdf=null;
